@@ -39,10 +39,13 @@ test("inventory columns keep names visible, discard on Escape, and apply on OK",
     await openStory(page, "modules-table--inventory");
     const grid = page.getByRole("grid", { name: "Inventory" });
     const columnsButton = page.getByRole("button", { name: "Columns" });
+    const itemName = grid.getByRole("gridcell", { name: "Kraft packing tape", exact: true });
+    const supplier = grid.getByRole("gridcell", { name: "Northstar Packaging", exact: true });
 
     await expect(grid.getByRole("columnheader", { name: "Name" })).toBeVisible();
     await expect(grid.getByRole("columnheader", { name: "Supplier" })).toBeVisible();
-    await expect(grid.getByRole("row").filter({ hasText: "Kraft packing tape" })).toBeVisible();
+    await expect(itemName).toBeVisible();
+    await expect(supplier).toBeVisible();
 
     await columnsButton.click();
     const chooser = page.getByRole("dialog", { name: "Columns" });
@@ -52,7 +55,8 @@ test("inventory columns keep names visible, discard on Escape, and apply on OK",
     await expect(chooser).toHaveCount(0);
     await expect(grid.getByRole("columnheader", { name: "Name" })).toBeVisible();
     await expect(grid.getByRole("columnheader", { name: "Supplier" })).toBeVisible();
-    await expect(grid.getByRole("row").filter({ hasText: "Kraft packing tape" })).toBeVisible();
+    await expect(itemName).toBeVisible();
+    await expect(supplier).toBeVisible();
 
     await columnsButton.click();
     const reopenedChooser = page.getByRole("dialog", { name: "Columns" });
@@ -62,7 +66,8 @@ test("inventory columns keep names visible, discard on Escape, and apply on OK",
 
     await expect(grid.getByRole("columnheader", { name: "Name" })).toBeVisible();
     await expect(grid.getByRole("columnheader", { name: "Supplier" })).toHaveCount(0);
-    await expect(grid.getByRole("row").filter({ hasText: "Kraft packing tape" })).toBeVisible();
+    await expect(itemName).toBeVisible();
+    await expect(supplier).toHaveCount(0);
 });
 
 test("table selection persists while paging through the directory", async ({ page }) => {
