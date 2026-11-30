@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { briefs, getBriefs, patternChoices, pilotIds, type CaseId } from "./briefs";
 import { expectations } from "./expectations";
 import { reviewedSources } from "./reviewed-sources";
-import { changedSources, parseAnswers, publicExports, scoreAnswers, validateCatalog } from "./selection";
+import { parseAnswers, publicExports, scoreAnswers, validateCatalog } from "./selection";
 
 const pilot = getBriefs(true);
 const pilotAnswers = [
@@ -19,6 +19,11 @@ const wrongControlExamples: readonly { id: CaseId; component: string; reason: st
     { id: "ui-025", component: "Steps", reason: "A progress summary does not own wizard validation or navigation." },
     { id: "ui-036", component: "Dropdown", reason: "The generic disclosure does not implement table row actions or selection callbacks." },
     { id: "ui-039", component: "AccountScreen", reason: "Personal account settings do not edit or remove a product." },
+    { id: "ui-042", component: "Badge", reason: "A visual status span does not expose independent selected state." },
+    { id: "ui-043", component: "Badge", reason: "A plain label has no remove callback or keyboard operation." },
+    { id: "ui-044", component: "Button", reason: "One button has no separate secondary-action trigger." },
+    { id: "ui-045", component: "Menu", reason: "Menu selects values through buttons but does not render real route links in a fixed mobile bar." },
+    { id: "ui-047", component: "Tabs", reason: "The current tabs have no arrow-key or roving-tabindex behavior." },
 ];
 
 describe("selection cases", () => {
@@ -37,18 +42,27 @@ describe("selection cases", () => {
         const ids = full.map((item) => item.id);
         const patterns = new Set(Object.values(expectations).map((item) => item.pattern));
 
-        expect(full).toHaveLength(40);
+        expect([...full]).toEqual([...briefs]);
+        expect(full.length).toBeGreaterThan(pilot.length);
         expect(new Set(ids).size).toBe(full.length);
         expect(ids[0]).toBe("ui-001");
-        expect(ids.at(-1)).toBe("ui-040");
         expect(ids.slice(0, 3)).toEqual([...pilotIds]);
-        expect(Object.keys(expectations)).toHaveLength(full.length);
+        expect(ids).toContain("ui-041");
+        expect(ids).toContain("ui-047");
+        expect(Object.keys(expectations)).toEqual(ids);
         expect([...patterns].sort()).toEqual([...patternChoices].sort());
         expect(new Set(patternChoices).size).toBe(patternChoices.length);
     });
 
-    test("keeps all reviewed capability gaps linked to evidence and review leads", () => {
-        const gapIds: CaseId[] = ["ui-002", "ui-003", "ui-025"];
+    test("fingerprints every cited current source, including supported cases", () => {
+        validateCatalog();
+        const evidence = [...new Set(Object.values(expectations).flatMap((item) => item.evidence))].sort();
+        expect(Object.keys(reviewedSources).sort()).toEqual(evidence);
+        for (const hash of Object.values(reviewedSources)) expect(hash).toMatch(/^[a-f0-9]{64}$/);
+    });
+
+    test("keeps capability gaps linked to evidence and review leads", () => {
+        const gapIds: CaseId[] = ["ui-002", "ui-003", "ui-025", "ui-042", "ui-043", "ui-044", "ui-045", "ui-047"];
         for (const id of gapIds) {
             const watchedExports = "watchExports" in expectations[id] && Array.isArray(expectations[id].watchExports)
                 ? expectations[id].watchExports
@@ -56,17 +70,12 @@ describe("selection cases", () => {
             expect(expectations[id].components).toEqual([]);
             expect(expectations[id].evidence.length).toBeGreaterThan(0);
             expect(watchedExports.length).toBeGreaterThan(0);
-            for (const path of expectations[id].evidence) expect(reviewedSources[path]).toBeDefined();
         }
-        expect(changedSources()).toEqual(new Set());
     });
 
-    test("accepts a value control and two supported pilot gaps at the reviewed revision", () => {
-        const results = scoreAnswers({ answers: pilotAnswers }, pilot);
-        for (const result of results) {
-            const sourceChanged = result.evidence.some((path) => changedSources().has(path));
-            expect(result.verdict).toBe(sourceChanged ? "needs-review" : "match");
-        }
+    test("accepts the pilot answers when grading-unit evidence is clean", () => {
+        const results = scoreAnswers({ answers: pilotAnswers }, pilot, publicExports, new Set());
+        expect(results.map((result) => result.verdict)).toEqual(["match", "match", "match"]);
     });
 
     test("rejects independent look-alikes against the complete interaction brief", () => {
@@ -79,9 +88,29 @@ describe("selection cases", () => {
                     component: example.component,
                     reason: example.reason,
                 }],
-            }, [brief])[0];
+            }, [brief], publicExports, new Set())[0];
             expect(result?.verdict, example.id).toBe("mismatch");
         }
+    });
+
+    test("accepts both Fieldset and its exact FormGroup wrapper", () => {
+        const brief = briefs.find((item) => item.id === "ui-009")!;
+        for (const component of ["Fieldset", "FormGroup"]) {
+            const result = scoreAnswers({
+                answers: [{ id: "ui-009", pattern: "form-group", component, reason: "Both exports provide the same field group." }],
+            }, [brief], publicExports, new Set())[0];
+            expect(result?.verdict).toBe("match");
+        }
+    });
+
+    test("flags a changed supported source for review without making clean grading tests drift-sensitive", () => {
+        const avatarBrief = briefs.find((item) => item.id === "ui-041")!;
+        const avatarEvidence = expectations["ui-041"].evidence[0]!;
+        const result = scoreAnswers({
+            answers: [{ id: "ui-041", pattern: "avatar", component: "Avatar", reason: "The export derives initials from the supplied name." }],
+        }, [avatarBrief], publicExports, new Set([avatarEvidence]))[0];
+        expect(result?.verdict).toBe("needs-review");
+        expect(result?.evidence).toContain(avatarEvidence);
     });
 
     test("recognizes an exported disclosure falsely claimed as a toolbar action menu", () => {
