@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
+import { fileURLToPath } from "node:url";
 
-const storybookUrl = "http://127.0.0.1:6006";
+const storybookUrl = "http://127.0.0.1:6127";
 
 export default defineConfig({
     testDir: ".",
@@ -25,9 +26,10 @@ export default defineConfig({
         },
     ],
     webServer: {
-        command: "bun run storybook --ci",
+        command: "bunx --no-install storybook dev --host 127.0.0.1 --port 6127 --ci --no-open --exact-port",
+        cwd: fileURLToPath(new URL("../", import.meta.url)),
         url: storybookUrl,
-        reuseExistingServer: !process.env.CI,
+        reuseExistingServer: false,
         timeout: 120_000,
     },
 });
