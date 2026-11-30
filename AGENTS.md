@@ -40,6 +40,16 @@ The catalog is where a screen is tried. The app holds workspaces, clients, and p
 
 ## Validate component choices and behavior
 
+### When adding a story
+
+1. Put the story beside its component or workflow pattern. Use the module’s existing `stories/` folder and Storybook title when they fit. For a visual example of covered behavior, reuse the existing tests and open the exact story at 375px and 1440px. Check both themes when appearance changes.
+2. When the story introduces an interaction or state the tests do not cover, extend the closest Playwright spec in `packages/ui/validation/`. Open the exact Storybook ID, perform the user’s action, and assert the visible outcome or focus at both configured widths. The catalog check opens one example per title, so a sibling can pass while the new story is broken.
+3. When a story changes which component someone should choose or fills a known gap, add or revise a neutral brief in `packages/ui/validation/briefs.ts`. Match its stable case ID in `expectations.ts` to the public export and evidence. Run `bun run packages/ui/validation/run.ts coverage` and review affected claims before updating changed source hashes in `reviewed-sources.ts`.
+
+Run `bun run validate:ui` from the repository root.
+
+### Checking a component choice
+
 From the repository root, run `bun run packages/ui/validation/run.ts briefs --pilot` to get the pilot. Use the public entrypoint, component source and stories to decide which ready-made export supplies the full interaction. Enter JSON null for a gap and give the evidence for your choice. Save all answers before scoring them.
 
 Run `bun run packages/ui/validation/run.ts score answers.json --pilot` to see the expected and observed choices. A changed source or newly available candidate needs review. The report is advisory. Run `bun run validate:ui` for the required type, catalog and browser checks. Omit `--pilot` to use the full case set.
