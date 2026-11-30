@@ -1,0 +1,33 @@
+import { defineConfig, devices } from "@playwright/test";
+
+const storybookUrl = "http://127.0.0.1:6006";
+
+export default defineConfig({
+    testDir: ".",
+    testMatch: "*.spec.ts",
+    fullyParallel: true,
+    forbidOnly: Boolean(process.env.CI),
+    retries: process.env.CI ? 1 : 0,
+    reporter: process.env.CI ? "github" : "list",
+    use: {
+        baseURL: storybookUrl,
+        browserName: "chromium",
+        trace: "retain-on-failure",
+    },
+    projects: [
+        {
+            name: "mobile-375",
+            use: { ...devices["Desktop Chrome"], viewport: { width: 375, height: 812 } },
+        },
+        {
+            name: "desktop-1440",
+            use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
+        },
+    ],
+    webServer: {
+        command: "bun run storybook --ci",
+        url: storybookUrl,
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+    },
+});
