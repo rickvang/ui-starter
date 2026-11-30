@@ -35,6 +35,41 @@ test("table search narrows visible directory rows and count", async ({ page }) =
     await expect(page.getByText("1 of 4 records", { exact: true })).toBeVisible();
 });
 
+test("inventory columns keep names visible, discard on Escape, and apply on OK", async ({ page }) => {
+    await openStory(page, "modules-table--inventory");
+    const grid = page.getByRole("grid", { name: "Inventory" });
+    const columnsButton = page.getByRole("button", { name: "Columns" });
+    const itemName = grid.getByRole("gridcell", { name: "Kraft packing tape", exact: true });
+    const supplier = grid.getByRole("gridcell", { name: "Northstar Packaging", exact: true });
+
+    await expect(grid.getByRole("columnheader", { name: "Name" })).toBeVisible();
+    await expect(grid.getByRole("columnheader", { name: "Supplier" })).toBeVisible();
+    await expect(itemName).toBeVisible();
+    await expect(supplier).toBeVisible();
+
+    await columnsButton.click();
+    const chooser = page.getByRole("dialog", { name: "Columns" });
+    await chooser.getByRole("checkbox", { name: "Supplier" }).uncheck();
+    await page.keyboard.press("Escape");
+
+    await expect(chooser).toHaveCount(0);
+    await expect(grid.getByRole("columnheader", { name: "Name" })).toBeVisible();
+    await expect(grid.getByRole("columnheader", { name: "Supplier" })).toBeVisible();
+    await expect(itemName).toBeVisible();
+    await expect(supplier).toBeVisible();
+
+    await columnsButton.click();
+    const reopenedChooser = page.getByRole("dialog", { name: "Columns" });
+    await expect(reopenedChooser.getByRole("checkbox", { name: "Supplier" })).toBeChecked();
+    await reopenedChooser.getByRole("checkbox", { name: "Supplier" }).uncheck();
+    await reopenedChooser.getByRole("button", { name: "OK" }).click();
+
+    await expect(grid.getByRole("columnheader", { name: "Name" })).toBeVisible();
+    await expect(grid.getByRole("columnheader", { name: "Supplier" })).toHaveCount(0);
+    await expect(itemName).toBeVisible();
+    await expect(supplier).toHaveCount(0);
+});
+
 test("table selection persists while paging through the directory", async ({ page }) => {
     await openStory(page, "modules-table--select-and-act");
     const grid = page.getByRole("grid", { name: "Directory selection" });
