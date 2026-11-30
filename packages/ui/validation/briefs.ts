@@ -17,8 +17,8 @@ export const briefs = [
     { id: "ui-006", task: "A person chooses exactly one access level from three labeled options. The options should be announced as one related choice group." },
     { id: "ui-007", task: "A person can independently agree to a policy. The labeled control must submit a checked value and support a disabled state." },
     { id: "ui-008", task: "A person turns email notices on or off immediately. The labeled control should expose its current on/off state and report changes." },
-    { id: "ui-009", task: "An access form groups several related fields under one visible section title, applies one density to its contents, and can show a group-level error." },
-    { id: "ui-010", task: "A settings form reports pending submission accessibly, shows a form-level error, and calls the submit handler. The caller supplies its own submit button." },
+    { id: "ui-009", task: "An access form groups several related fields under one visible section title, applies one density to its contents, and can show a group-level error. The exported field group and its exact wrapper are both acceptable." },
+    { id: "ui-010", task: "A settings form accepts caller-supplied pending and error state, reports pending submission accessibly, shows the supplied form-level error, and calls the submit handler. The caller supplies its own submit button." },
     { id: "ui-011", task: "A toolbar needs one keyboard-operable action with primary, secondary, quiet, and destructive visual treatments plus a disabled state." },
     { id: "ui-012", task: "A compact, noninteractive label marks each record as neutral, successful, warning, or dangerous. It is only a status indicator." },
     { id: "ui-013", task: "After saving a form, show a success message beside the work with a title and supporting text; it should remain in the page flow." },
@@ -31,7 +31,7 @@ export const briefs = [
     { id: "ui-020", task: "Open a quick edit panel near the top-right without taking the full height. It has a title, scrollable body, close control, and Escape handling." },
     { id: "ui-021", task: "On a narrow screen, show a modal task panel that rises from the bottom, caps its height, and closes from its close control or Escape." },
     { id: "ui-022", task: "Attach a small filter panel to its trigger while keeping the page usable. Outside click and Escape request that the panel close." },
-    { id: "ui-023", task: "Give a focused or hovered control a short, noninteractive hint that is announced as a tooltip and placed within the viewport." },
+    { id: "ui-023", task: "Give a focused or hovered control a short, noninteractive visual hint with a tooltip role, placed within the viewport." },
     { id: "ui-024", task: "An existing accessible button already owns the open state. Animate its extra content between hidden and shown, with a reduced-motion option; the content should not implement its own trigger." },
     { id: "ui-025", task: "A project creation flow has dependent steps, validates each step before advancing, retains answers, supports Back and Next, and submits only after review. The request is for one ready-made exported control, not a story to copy." },
     { id: "ui-026", task: "Switch between peer sections on the same page. Each section has its own content, the active item is exposed as a tab, and the selected panel updates." },
@@ -47,8 +47,15 @@ export const briefs = [
     { id: "ui-036", task: "A directory workflow needs checkboxes for multiple records, a page-level selection control, per-row keyboard-invokable actions, and bulk actions that receive the selected IDs." },
     { id: "ui-037", task: "Rows can have nested child records and reveal additional details beneath the parent. The directory is paged and may keep its header or first column sticky." },
     { id: "ui-038", task: "Place caller-owned product, navigation, settings, header, help, and account elements around changing page content in a reusable app frame. Choose the shell layout that puts navigation in a full-height side area." },
-    { id: "ui-039", task: "Build a product-settings screen with product details, access controls, and a destructive removal flow that asks for the product name before confirming." },
-    { id: "ui-040", task: "Build a personal account screen with profile editing, sign-in password changes, notice preferences, and name-confirmed account removal." },
+    { id: "ui-039", task: "Build a product-settings screen with supplied product facts, access controls, and a destructive removal flow that asks for the product name before invoking a caller callback. Do not imply backend persistence." },
+    { id: "ui-040", task: "Build a personal account screen with supplied profile facts, sign-in password changes, notice preferences, and name-confirmed removal through a caller callback. Do not imply backend persistence." },
+    { id: "ui-041", task: "Show a compact circular identity marker that derives up to two uppercase initials from a supplied person's name. No photo or upload behavior is required." },
+    { id: "ui-042", task: "A filter row needs compact pill-shaped options that can each be selected independently, expose their current selected state, and allow several active filters." },
+    { id: "ui-043", task: "Show a recipient as a compact token with a keyboard-reachable remove control that calls back with the specific recipient to remove." },
+    { id: "ui-044", task: "A compact pill has a primary operation and a separate adjacent secondary-action trigger. Each operation has its own callback and keyboard access." },
+    { id: "ui-045", task: "On a phone, keep a destination bar fixed to the bottom across route changes. Each item must be a real route link and expose which route is current." },
+    { id: "ui-046", task: "In a records table, let people open a popup checklist for optional columns, stage several choices, Apply them, Reset to all columns, or dismiss without applying." },
+    { id: "ui-047", task: "A tablist must keep one tab stop and use Left/Right Arrow to move focus and selection between tabs, following the roving-tabindex pattern." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -58,7 +65,8 @@ export const patternChoices: readonly string[] = [
     "empty-state", "modal-confirmation", "side-drawer", "slide-in-panel", "bottom-sheet", "popover", "tooltip",
     "expandable-content", "wizard", "tabs", "navigation-menu", "breadcrumbs", "in-page-navigation", "pagination",
     "description-list", "detail-card", "data-table", "table-find", "table-selection-actions",
-    "table-expansion", "app-shell", "settings-screen", "account-screen",
+    "table-expansion", "app-shell", "settings-screen", "account-screen", "avatar", "filter-chip",
+    "removable-token", "split-button", "mobile-destination-bar", "table-view-options", "roving-tabs",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 
