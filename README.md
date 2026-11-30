@@ -14,6 +14,8 @@ bun run validate:ui # type, selection-fixture and browser checks
 
 For a blind selection trial, start with the [agent procedure](./AGENTS.md#validate-component-choices-and-behavior). Case IDs and briefs are public. Scoring compares recorded answers with this package's real exports and points to the code behind each expectation.
 
+On a fresh checkout, run `bun install --frozen-lockfile` and `bunx playwright install chromium` before `bun run validate:ui`. The command starts its own Storybook on port 6127. Browser checks run in Chromium at 375 × 812 and 1440 × 900. Use `bun run packages/ui/validation/run.ts coverage` for the selection inventory.
+
 ## Where to go
 
 | Job | Open first | Change |

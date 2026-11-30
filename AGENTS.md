@@ -44,6 +44,10 @@ From the repository root, run `bun run packages/ui/validation/run.ts briefs --pi
 
 Run `bun run packages/ui/validation/run.ts score answers.json --pilot` to see the expected and observed choices. A changed source or newly available candidate needs review. The report is advisory. Run `bun run validate:ui` for the required type, catalog and browser checks. Omit `--pilot` to use the full case set.
 
+For a feature, find the brief closest to the user's task and use `--case ui-001` (substitute its ID) on both commands. If the control is missing or you compose a solution, record where the consumer will test the complete interaction. The reason should explain what the user can do and which code or story supports that conclusion. The scorer checks the pattern and export; a reviewer evaluates the reason.
+
+After recording answers, `bun run packages/ui/validation/run.ts coverage` lists every runtime export, its selection cases and any evidence that needs review. An empty case list identifies an export without a direct selection case. The browser suite renders an example for every Storybook title at both widths and tests specific interactions in the named specs. Put route, persistence, permissions and end-to-end user outcomes in the consuming app's tests.
+
 ## Commands
 
 ```bash

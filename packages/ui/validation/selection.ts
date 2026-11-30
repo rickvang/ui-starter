@@ -18,6 +18,21 @@ type Verdict = "match" | "mismatch" | "needs-review";
 const rules: Record<CaseId, Expectation> = expectations;
 export const publicExports = new Set(Object.keys(ui));
 
+/** Inventory of selection evidence. The Playwright specs own the separate behavior evidence. */
+export function selectionCoverage() {
+    const changes = changedSources();
+    const cases = briefs.map(({ id }) => {
+        const rule = rules[id];
+        const needsReview = reviewTriggers(rule, publicExports, changes).length > 0;
+        return { id, pattern: rule.pattern, components: rule.components, needsReview, evidence: rule.evidence };
+    });
+    const exports = [...publicExports].sort().map((name) => ({
+        name,
+        cases: cases.filter((item) => item.components.includes(name)).map(({ id }) => id),
+    }));
+    return { cases, exports };
+}
+
 function sourcePath(path: string): string {
     return fileURLToPath(new URL("../" + path, import.meta.url));
 }
@@ -78,6 +93,14 @@ export function parseAnswers(input: unknown, cases: readonly Brief[]): Map<CaseI
     return answers;
 }
 
+function reviewTriggers(rule: Expectation, exports: ReadonlySet<string>, changes: ReadonlySet<string>) {
+    return [
+        ...rule.evidence.filter((path) => changes.has(path)),
+        ...(rule.watchExports ?? []).filter((name) => exports.has(name)),
+        ...rule.components.filter((name) => !exports.has(name)),
+    ];
+}
+
 export function scoreAnswers(
     input: unknown,
     cases: readonly Brief[] = briefs,
@@ -88,17 +111,15 @@ export function scoreAnswers(
     return cases.map(({ id }) => {
         const answer = answers.get(id)!;
         const rule = rules[id];
-        const stale = rule.evidence.filter((path) => changes.has(path));
-        const newlyAvailable = (rule.watchExports ?? []).filter((name) => exports.has(name));
-        const missing = rule.components.filter((name) => !exports.has(name));
+        const review = reviewTriggers(rule, exports, changes);
         const fitsComponent = answer.component === null
             ? rule.components.length === 0
             : rule.components.includes(answer.component);
         let verdict: Verdict = "match";
         let detail = rule.explanation;
-        if (stale.length || newlyAvailable.length || missing.length) {
+        if (review.length) {
             verdict = "needs-review";
-            detail = "Recheck the case against this package revision: " + [...stale, ...newlyAvailable, ...missing].join(", ");
+            detail = "Recheck the case against this package revision: " + review.join(", ");
         } else if (answer.component !== null && !exports.has(answer.component)) {
             verdict = "mismatch";
             detail = answer.component + " is not exported by @ui-starter/ui";
