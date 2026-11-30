@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { getBriefs, patternChoices } from "./briefs";
 
 const usage = "Usage: bun run packages/ui/validation/run.ts briefs [--pilot | --case ID] | score <answers.json|-> [--pilot | --case ID] | coverage";
+const pilotPatterns = ["action-menu", "command-palette", "single-select"];
 try {
     const [action, ...args] = process.argv.slice(2);
     const file = action === "score" ? args.shift() : undefined;
@@ -15,7 +16,8 @@ try {
     if (action === "briefs") {
         console.log(JSON.stringify({
             instructions: "Choose the best pattern and a ready-made @ui-starter/ui export satisfying the entire brief. Use null for a capability gap. Record answers before opening the grading key.",
-            patterns: patternChoices, format: { answers: [{ id: "<case ID>", pattern: "<listed pattern>", component: "<export or JSON null>", reason: "<your evidence>" }] },
+            patterns: filter === "--pilot" ? pilotPatterns : patternChoices,
+            format: { answers: [{ id: "<case ID>", pattern: "<listed pattern>", component: "<export or JSON null>", reason: "<your evidence>" }] },
             briefs: cases,
         }, null, 2));
     } else if (action === "score" && file) {
