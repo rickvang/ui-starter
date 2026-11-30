@@ -1,0 +1,50 @@
+import { expect, test } from "@playwright/test";
+import { openStory } from "./interaction-helpers";
+
+test("tabs switch the selected section with keyboard activation", async ({ page }) => {
+    await openStory(page, "components-tabs--default");
+    const settings = page.getByRole("tab", { name: "Settings" });
+
+    await expect(page.getByRole("tab", { name: "Members" })).toHaveAttribute("aria-selected", "true");
+    await settings.focus();
+    await settings.press("Enter");
+    await expect(settings).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByText("Project name and access.", { exact: true })).toBeVisible();
+});
+
+test("pagination changes the current page and button availability", async ({ page }) => {
+    await openStory(page, "components-pagination--default");
+    const pagination = page.getByRole("navigation", { name: "Pagination" });
+
+    await expect(pagination.getByRole("button", { name: "1" })).toHaveAttribute("aria-current", "page");
+    const next = pagination.getByRole("button", { name: "Next" });
+    await next.focus();
+    await next.press("Enter");
+    await expect(pagination.getByRole("button", { name: "2" })).toHaveAttribute("aria-current", "page");
+    await expect(pagination.getByRole("button", { name: "Previous" })).toBeEnabled();
+});
+
+test("table search narrows visible directory rows and count", async ({ page }) => {
+    await openStory(page, "modules-table--find");
+    const grid = page.getByRole("grid", { name: "Directory" });
+    const search = page.getByRole("searchbox", { name: "Search" });
+
+    await search.fill("Jordan");
+    await expect(grid.getByRole("row").filter({ hasText: "Jordan Lee" })).toBeVisible();
+    await expect(grid.getByRole("row").filter({ hasText: "Alex Kim" })).toHaveCount(0);
+    await expect(page.getByText("1 of 4 records", { exact: true })).toBeVisible();
+});
+
+test("table selection persists while paging through the directory", async ({ page }) => {
+    await openStory(page, "modules-table--select-and-act");
+    const grid = page.getByRole("grid", { name: "Directory selection" });
+    const selectAlex = page.getByRole("checkbox", { name: "Select Alex Kim" });
+
+    await selectAlex.focus();
+    await selectAlex.press("Space");
+    await expect(page.getByText("1 selected", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByRole("button", { name: "2" })).toHaveAttribute("aria-current", "page");
+    await expect(grid.getByRole("row").filter({ hasText: "Sam Patel" })).toBeVisible();
+    await expect(page.getByText("1 selected", { exact: true })).toBeVisible();
+});
