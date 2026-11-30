@@ -6,7 +6,7 @@ try {
     const [action, ...args] = process.argv.slice(2);
     const file = action === "score" ? args.shift() : undefined;
     const [filter, caseId] = args;
-    if (args.length && !(filter === "--pilot" && args.length === 1) && !(filter === "--case" && args.length === 2)) {
+    if (args.length && !(filter === "--pilot" && args.length === 1) && !(filter === "--case" && args.length === 2 && caseId)) {
         throw new Error(usage);
     }
     const pool = getBriefs(filter === "--pilot");
