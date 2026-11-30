@@ -5,6 +5,8 @@
     "scripts": {
         "dev": "bun --cwd apps/web dev",
         "storybook": "bun --cwd packages/ui storybook",
-        "typecheck": "bun --cwd packages/ui typecheck && bun --cwd apps/web typecheck"
+        "typecheck": "bun --cwd packages/ui typecheck && bun --cwd apps/web typecheck",
+        "validate:ui": "bun run typecheck && bun test packages/ui/validation/selection.test.ts && bun run validate:ui:browser",
+        "validate:ui:browser": "bun --cwd packages/ui test:browser"
     }
 }

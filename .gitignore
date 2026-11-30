@@ -1,5 +1,7 @@
 node_modules
 dist
 storybook-static
+packages/ui/test-results/
+packages/ui/playwright-report/
 *.tsbuildinfo
 .DS_Store

@@ -9,7 +9,12 @@ bun install
 bun run dev         # http://localhost:5173
 bun run storybook   # http://localhost:6006
 bun run typecheck
+bun run validate:ui # type, selection-fixture and browser checks
 ```
+
+For a blind selection trial, start with the [agent procedure](./AGENTS.md#validate-component-choices-and-behavior). Case IDs and briefs are public. Scoring compares recorded answers with this package's real exports and points to the code behind each expectation.
+
+On a fresh checkout, run `bun install --frozen-lockfile` at the root. From `packages/ui`, run `bunx --no-install playwright install chromium` to install the browser for the locked Playwright version. Back at the root, `bun run validate:ui` starts its own Storybook on port 6127. Browser checks run in Chromium at 375 × 812 and 1440 × 900. Use `bun run packages/ui/validation/run.ts coverage` for the selection inventory.
 
 ## Where to go
 
