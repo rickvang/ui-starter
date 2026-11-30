@@ -38,6 +38,12 @@ The catalog is where a screen is tried. The app holds workspaces, clients, and p
 - Run `bun run typecheck`.
 - Review the screen or story at desktop (1440px) and mobile (375px). The Storybook toolbar switches light and dark.
 
+## Validate component choices and behavior
+
+From the repository root, run `bun run packages/ui/validation/run.ts briefs --pilot` to get the pilot. Use the public entrypoint, component source and stories to decide which ready-made export supplies the full interaction. Enter JSON null for a gap and give the evidence for your choice. Save all answers before scoring them.
+
+Run `bun run packages/ui/validation/run.ts score answers.json --pilot` to see the expected and observed choices. A changed source or newly available candidate needs review. The report is advisory. Run `bun run validate:ui` for the required type, catalog and browser checks. Omit `--pilot` to use the full case set.
+
 ## Commands
 
 ```bash

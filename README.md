@@ -9,7 +9,10 @@ bun install
 bun run dev         # http://localhost:5173
 bun run storybook   # http://localhost:6006
 bun run typecheck
+bun run validate:ui # type, selection-fixture and browser checks
 ```
+
+For a blind selection trial, start with the [agent procedure](./AGENTS.md#validate-component-choices-and-behavior). Case IDs and briefs are public. Scoring compares recorded answers with this package's real exports and points to the code behind each expectation.
 
 ## Where to go
 
