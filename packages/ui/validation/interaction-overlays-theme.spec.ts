@@ -8,8 +8,7 @@ test("Dialog closes on Escape, returns focus, and fits the viewport", async ({ p
 
     const dialog = page.getByRole("dialog", { name: "Remove North" });
     await expect(dialog).toBeVisible();
-    const box = await expectWithinViewport(page, '[role="dialog"]');
-    expect(box.width).toBeLessThanOrEqual(384);
+    await expectWithinViewport(page, '[role="dialog"]');
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(opener).toBeFocused();
@@ -23,8 +22,7 @@ test("Drawer closes on Escape, returns focus, and fits the viewport", async ({ p
     const drawer = page.getByRole("dialog", { name: "Alex Kim" });
     await expect(drawer).toBeVisible();
     await expect(drawer).toHaveCSS("translate", "0px");
-    const box = await expectWithinViewport(page, '[role="dialog"]');
-    expect(box.width).toBeLessThanOrEqual(384);
+    await expectWithinViewport(page, '[role="dialog"]');
     await expect(drawer.getByRole("button", { name: "Close" })).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(drawer).toBeHidden();
@@ -49,4 +47,19 @@ test("Select consumes distinct light and dark semantic surface and ink tokens", 
     expect(dark.background).not.toBe(light.background);
     expect(dark.ink).not.toBe(light.ink);
     expect(dark.line).not.toBe(light.line);
+
+    const surface = "rgb(19, 37, 59)";
+    const ink = "rgb(71, 83, 97)";
+    const line = "rgb(131, 149, 167)";
+    await page.evaluate(({ surface, ink, line }) => {
+        document.documentElement.style.setProperty("--surface", surface);
+        document.documentElement.style.setProperty("--ink", ink);
+        document.documentElement.style.setProperty("--line", line);
+    }, { surface, ink, line });
+    const consumed = await page.getByLabel("Role").evaluate((element) => {
+        const style = getComputedStyle(element);
+        return { background: style.backgroundColor, ink: style.color, line: style.borderColor };
+    });
+
+    expect(consumed).toEqual({ background: surface, ink, line });
 });

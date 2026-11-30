@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 export async function openStory(page: Page, storyId: string, theme?: "light" | "dark") {
     const query = new URLSearchParams({ viewMode: "story", id: storyId });
@@ -21,4 +21,24 @@ export async function expectWithinViewport(page: Page, selector: string) {
         throw new Error(`${selector} exceeds the ${viewport.width}×${viewport.height} viewport: ${JSON.stringify(box)}`);
     }
     return box;
+}
+
+export async function visibleHeightWithinClips(locator: Locator) {
+    return locator.evaluate((element) => {
+        const content = element.getBoundingClientRect();
+        let top = content.top;
+        let bottom = content.bottom;
+
+        for (let ancestor = element.parentElement; ancestor; ancestor = ancestor.parentElement) {
+            const style = getComputedStyle(ancestor);
+            if (style.overflowY === "visible") {
+                continue;
+            }
+            const clip = ancestor.getBoundingClientRect();
+            top = Math.max(top, clip.top);
+            bottom = Math.min(bottom, clip.bottom);
+        }
+
+        return Math.max(0, bottom - top);
+    });
 }

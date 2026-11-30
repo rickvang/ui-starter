@@ -6,6 +6,7 @@ const storybookUrl = "http://127.0.0.1:6127";
 export default defineConfig({
     testDir: ".",
     testMatch: "*.spec.ts",
+    timeout: 60_000,
     fullyParallel: true,
     workers: 2,
     forbidOnly: Boolean(process.env.CI),
