@@ -301,4 +301,11 @@ export const expectations = {
         watchExports: ["RovingTabs", "KeyboardTabs"],
         explanation: "Tabs provides role=tab buttons and click selection but no Left/Right Arrow handling or roving tabindex, so it does not meet this keyboard interaction contract.",
     },
+    "ui-048": {
+        pattern: "checkable-menu",
+        components: [],
+        evidence: ["src/components/navigation/dropdown.tsx", "src/components/modules/table/table-menu.tsx", "src/index.ts"],
+        watchExports: ["CheckboxMenu", "DropdownMenu", "CheckableMenu"],
+        explanation: "Dropdown discloses text. Table has an internal checkbox chooser for its own columns. A map would need to compose its own trigger, checkable content and focus handling.",
+    },
 } satisfies Record<CaseId, Expectation>;

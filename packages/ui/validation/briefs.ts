@@ -17,7 +17,7 @@ export const briefs = [
     { id: "ui-006", task: "A person chooses exactly one access level from three labeled options. The options should be announced as one related choice group." },
     { id: "ui-007", task: "A person can independently agree to a policy. The labeled control must submit a checked value and support a disabled state." },
     { id: "ui-008", task: "A person turns email notices on or off immediately. The labeled control should expose its current on/off state and report changes." },
-    { id: "ui-009", task: "An access form groups several related fields under one visible section title, applies one density to its contents, and can show a group-level error. The exported field group and its exact wrapper are both acceptable." },
+    { id: "ui-009", task: "An access form groups several related fields under one visible section title, applies one density to its contents, and can show a group-level error." },
     { id: "ui-010", task: "A settings form accepts caller-supplied pending and error state, reports pending submission accessibly, shows the supplied form-level error, and calls the submit handler. The caller supplies its own submit button." },
     { id: "ui-011", task: "A toolbar needs one keyboard-operable action with primary, secondary, quiet, and destructive visual treatments plus a disabled state." },
     { id: "ui-012", task: "A compact, noninteractive label marks each record as neutral, successful, warning, or dangerous. It is only a status indicator." },
@@ -56,6 +56,7 @@ export const briefs = [
     { id: "ui-045", task: "On a phone, keep a destination bar fixed to the bottom across route changes. Each item must be a real route link and expose which route is current." },
     { id: "ui-046", task: "In a records table, let people open a popup checklist for optional columns, stage several choices, Apply them, Reset to all columns, or dismiss without applying." },
     { id: "ui-047", task: "A tablist must keep one tab stop and use Left/Right Arrow to move focus and selection between tabs, following the roving-tabindex pattern." },
+    { id: "ui-048", task: "On a map, a View options button opens a popup. Keyboard users can toggle two independent map layers, hear each item's checked state, and return focus to the trigger on Escape. The control must work without rendering a table." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -66,7 +67,7 @@ export const patternChoices: readonly string[] = [
     "expandable-content", "wizard", "tabs", "navigation-menu", "breadcrumbs", "in-page-navigation", "pagination",
     "description-list", "detail-card", "data-table", "table-find", "table-selection-actions",
     "table-expansion", "app-shell", "settings-screen", "account-screen", "avatar", "filter-chip",
-    "removable-token", "split-button", "mobile-destination-bar", "table-view-options", "roving-tabs",
+    "removable-token", "split-button", "mobile-destination-bar", "table-view-options", "roving-tabs", "checkable-menu",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 

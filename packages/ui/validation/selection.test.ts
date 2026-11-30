@@ -24,6 +24,7 @@ const wrongControlExamples: readonly { id: CaseId; component: string; reason: st
     { id: "ui-044", component: "Button", reason: "One button has no separate secondary-action trigger." },
     { id: "ui-045", component: "Menu", reason: "Menu selects values through buttons but does not render real route links in a fixed mobile bar." },
     { id: "ui-047", component: "Tabs", reason: "The current tabs have no arrow-key or roving-tabindex behavior." },
+    { id: "ui-048", component: "Table", reason: "The column chooser belongs to the table and cannot serve as a standalone map control." },
 ];
 
 describe("selection cases", () => {
@@ -62,7 +63,7 @@ describe("selection cases", () => {
     });
 
     test("keeps capability gaps linked to evidence and review leads", () => {
-        const gapIds: CaseId[] = ["ui-002", "ui-003", "ui-025", "ui-042", "ui-043", "ui-044", "ui-045", "ui-047"];
+        const gapIds = briefs.filter(({ id }) => !expectations[id].components.length).map(({ id }) => id);
         for (const id of gapIds) {
             const watchedExports = "watchExports" in expectations[id] && Array.isArray(expectations[id].watchExports)
                 ? expectations[id].watchExports
