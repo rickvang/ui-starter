@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openStory } from "./interaction-helpers";
+import { expectWithinViewport, openStory } from "./interaction-helpers";
 
 test("tabs switch the selected section with keyboard activation", async ({ page }) => {
     await openStory(page, "components-tabs--default");
@@ -22,6 +22,30 @@ test("pagination changes the current page and button availability", async ({ pag
     await next.press("Enter");
     await expect(pagination.getByRole("button", { name: "2" })).toHaveAttribute("aria-current", "page");
     await expect(pagination.getByRole("button", { name: "Previous" })).toBeEnabled();
+});
+
+test("shipment review opens at the end, moves back, then advances to the last page", async ({ page }) => {
+    await openStory(page, "components-pagination--shipment-review-final-page");
+    const pagination = page.getByRole("navigation", { name: "Pagination" });
+
+    await expect(page.getByText("Page 3 of 3", { exact: true })).toBeVisible();
+    await expect(page.getByText("Last page", { exact: true })).toBeVisible();
+    await expect(pagination.getByRole("button", { name: "3" })).toHaveAttribute("aria-current", "page");
+    await expect(pagination.getByRole("button", { name: "Next" })).toBeDisabled();
+    await expectWithinViewport(page, 'nav[aria-label="Pagination"]');
+
+    await pagination.getByRole("button", { name: "Previous" }).click();
+    await expect(page.getByText("Page 2 of 3", { exact: true })).toBeVisible();
+    await expect(page.getByText("SH-1043", { exact: true })).toBeVisible();
+    await expect(pagination.getByRole("button", { name: "2" })).toHaveAttribute("aria-current", "page");
+    await expect(pagination.getByRole("button", { name: "Next" })).toBeEnabled();
+
+    await pagination.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByText("Page 3 of 3", { exact: true })).toBeVisible();
+    await expect(page.getByText("Last page", { exact: true })).toBeVisible();
+    await expect(page.getByText("SH-1045", { exact: true })).toBeVisible();
+    await expect(pagination.getByRole("button", { name: "3" })).toHaveAttribute("aria-current", "page");
+    await expect(pagination.getByRole("button", { name: "Next" })).toBeDisabled();
 });
 
 test("table search narrows visible directory rows and count", async ({ page }) => {
