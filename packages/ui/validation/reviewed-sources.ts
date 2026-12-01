@@ -72,7 +72,7 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/navigation/dropdown.tsx": "8e651a8dce3d8e407ff0dffee9f3d06466ff37afbbd99e383a0fb5b4d0cf6c06",
     "src/components/navigation/menu.stories.tsx": "4f113a266f63aeef2210628a77b65eba8874a84ae83579b000a5b07cd62dc7bf",
     "src/components/navigation/menu.tsx": "f720ec32d870c2e99bda046f475f270dc8ba55284f57d18aebef480301dbec5e",
-    "src/components/navigation/pagination.stories.tsx": "8c67932f1bff9a9daa57a6873a025e13b0ec02585f46f101044e306c7f856369",
+    "src/components/navigation/pagination.stories.tsx": "8c4b2bc43f2de96569e8287d5fb590435e619a9bc1f6716bb6d078e1c7cbdb08",
     "src/components/navigation/pagination.tsx": "4da5937a867caa008948df9435836a7a874acaeb68a22c920fdc2acfd222bda2",
     "src/components/navigation/steps.tsx": "43334f20fb9499def654176f3b781069b600fa561a6922be94eed1a1bdc2cc78",
     "src/components/navigation/tabs.stories.tsx": "d6cfdcff392c7cade103adee84d7c4ccb8cbdac0153c868c4a75d4f6c45f94a0",
