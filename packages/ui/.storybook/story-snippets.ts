@@ -59,7 +59,9 @@ export const detailGroupSnippet = librarySnippet(
 
 export const fieldSnippet = librarySnippet(
     "Field",
-    '<Field label="Project name" hint="Shown on the project home." />',
+    `<Field label="Project name" hint="Shown on the project home." htmlFor="project-name">
+    <input id="project-name" className="rounded-md border border-line bg-canvas px-spacing-03 py-spacing-02 text-sm" />
+</Field>`,
     "ProjectNameField",
 );
 
@@ -182,36 +184,39 @@ export const breadcrumbSnippet = librarySnippet(
 
 export const dropdownSnippet = librarySnippet(
     "Dropdown",
-    `<Dropdown label="Actions" items={[{ id: "edit", label: "Edit" }, { id: "remove", label: "Remove" }]} />`,
+    `<Dropdown label="Actions" items={["Edit", "Remove"]} />`,
     "RowActionsDropdown",
 );
 
 export const menuSnippet = librarySnippet(
     "Menu",
-    `<Menu
-    label="Account"
-    items={[
-        { id: "profile", label: "Profile" },
-        { id: "sign-out", label: "Sign out" },
-    ]}
-/>`,
+    `<nav aria-label="Account">
+    <Menu items={[
+        { value: "profile", label: "Profile" },
+        { value: "sign-out", label: "Sign out" },
+    ]} />
+</nav>`,
     "AccountMenu",
 );
 
-export const paginationSnippet = librarySnippet(
-    "Pagination",
-    '<Pagination page={2} pageCount={8} onPageChange={() => undefined} />',
-    "MembersPagination",
-);
+export const paginationSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { Pagination } from "@ui-starter/ui";
+
+export function MembersPagination() {
+    const [page, setPage] = useState(2);
+
+    return <Pagination total={8} page={page} onPageChange={setPage} />;
+}`;
 
 export const stepsSnippet = librarySnippet(
     "Steps",
     `<Steps
     current={1}
     items={[
-        { label: "Project" },
-        { label: "Members" },
-        { label: "Review" },
+        "Project",
+        "Members",
+        "Review",
     ]}
 />`,
     "OnboardingSteps",
@@ -355,8 +360,8 @@ export function RemoveProductDialog() {
 export const dividerSnippet = librarySnippet("Divider", '<Divider />', "SectionDivider");
 
 export const flexSnippet = librarySnippet(
-    "Flex",
-    `<Flex gap="md" align="center">
+    "Badge, Button, Flex",
+    `<Flex gap="md">
     <Badge variant="success">Active</Badge>
     <Button variant="secondary">Edit</Button>
 </Flex>`,
@@ -364,8 +369,8 @@ export const flexSnippet = librarySnippet(
 );
 
 export const gridSnippet = librarySnippet(
-    "Grid",
-    `<Grid columns={3} gap="md">
+    "Badge, Grid",
+    `<Grid columns={3}>
     <Badge variant="neutral">Draft</Badge>
     <Badge variant="success">Active</Badge>
     <Badge variant="warning">Review</Badge>
@@ -374,17 +379,17 @@ export const gridSnippet = librarySnippet(
 );
 
 export const masonrySnippet = librarySnippet(
-    "Masonry",
-    `<Masonry columns={2} gap="md">
-    <Message tone="info">North saved your changes.</Message>
-    <Message tone="warning">Review required.</Message>
+    "Masonry, Message",
+    `<Masonry>
+    <Message title="Saved" tone="success">North saved your changes.</Message>
+    <Message title="Review required" tone="danger">A review is needed before publishing.</Message>
 </Masonry>`,
     "NoticeMasonry",
 );
 
 export const spaceSnippet = librarySnippet(
-    "Space",
-    `<Space direction="horizontal" size="md">
+    "Button, Space",
+    `<Space gap="md">
     <Button>Save</Button>
     <Button variant="secondary">Cancel</Button>
 </Space>`,
@@ -393,10 +398,10 @@ export const spaceSnippet = librarySnippet(
 
 export const splitterSnippet = librarySnippet(
     "Splitter",
-    `<Splitter>
-    <div className="p-spacing-04">Members</div>
-    <div className="p-spacing-04">Details</div>
-</Splitter>`,
+    `<Splitter
+    start={<div>Members</div>}
+    end={<div>Details</div>}
+/>`,
     "MembersSplitter",
 );
 
@@ -485,7 +490,7 @@ export const articleGridSnippet = patternSnippet(
 );
 
 export const stackSnippet = librarySnippet(
-    "Stack",
+    "Stack, TextField",
     `<Stack gap="md">
     <TextField label="Project name" />
     <TextField label="Region" />
@@ -508,7 +513,7 @@ export function AppLayout() {
 export const formSummarySnippet = projectFormSnippet;
 
 export const formPendingSnippet = librarySnippet(
-    "Button, Fieldset, Form, FormSubmit, TextField",
+    "Fieldset, Form, FormSubmit, TextField",
     `<Form label="Project" onSubmit={() => undefined} pending>
     <Fieldset title="Project" className="w-full max-w-md">
         <TextField label="Project name" defaultValue="Studio" />
@@ -537,13 +542,15 @@ export function InviteSlideIn() {
 }`;
 
 export const detailCardSnippet = moduleSnippet(
-    "DetailCard",
+    "Button, DetailCard",
     `<DetailCard
     title="North"
     status="Active"
     statusVariant="success"
-    actions={[{ id: "edit", label: "Edit" }]}
-/>`,
+    action={<Button variant="secondary">Edit</Button>}
+>
+    <p>Open projects and members.</p>
+</DetailCard>`,
     "ProductDetailCard",
 );
 
@@ -560,9 +567,17 @@ export const formGroupModuleSnippet = moduleSnippet(
 );
 
 export const shellSnippet = moduleSnippet(
-    "Shell",
-    `<Shell frame="standard" product="North" domain="members" header={<header>North</header>}>
-    <main className="p-spacing-05">Members</main>
+    "Menu, Shell",
+    `<Shell
+    frame="side-header"
+    product={<span>North</span>}
+    navigation={<Menu items={[{ value: "members", label: "Members" }]} defaultValue="members" />}
+    settings={<button type="button">Settings</button>}
+    header={<header>Members</header>}
+    help={null}
+    user={null}
+>
+    <main className="p-spacing-05">Member directory</main>
 </Shell>`,
     "MembersShell",
 );
@@ -624,7 +639,7 @@ export const tableExpandSnippet = `${membersTableSnippet.replace(
 
 export const tableSelectActSnippet = membersTableSnippet.replace(
     "defaultValue=\"alex\"",
-    'selectionMode="multiple" defaultValue={["alex"]}',
+    'selectable="multiple" defaultValue="alex"',
 );
 
 export const tableStatesSnippet = membersTableSnippet.replace(
@@ -634,12 +649,12 @@ export const tableStatesSnippet = membersTableSnippet.replace(
 
 export const tableLongListSnippet = membersTableSnippet.replace(
     'items={members}',
-    "items={members} virtualized",
+    "items={members} virtualize",
 );
 
 export const tableWideStickySnippet = membersTableSnippet.replace(
     'items={members}',
-    "items={members} stickyHeader stickyNameColumn",
+    "items={members} stickyHeader stickyColumn",
 );
 
 export const patternsOverviewSnippet = patternSnippet(
@@ -652,7 +667,7 @@ export const patternsOverviewSnippet = patternSnippet(
 );
 
 export const modifyingRecordSnippet = patternSnippet(
-    "Button, Form, FormSubmit, TextField",
+    "Form, FormSubmit, TextField",
     `<Form label="Project" onSubmit={() => undefined}>
     <TextField label="Project name" defaultValue="Studio" />
     <FormSubmit>Save</FormSubmit>
@@ -666,41 +681,71 @@ export const inlineEditSnippet = patternSnippet(
     "InlineProjectName",
 );
 
-export const wizardSnippet = patternSnippet(
-    "Button, Steps, TextField",
-    `<Steps current={0} items={[{ label: "Project" }, { label: "Members" }]} />
-<TextField label="Project name" />
-<Button>Continue</Button>`,
-    "CreateProjectWizard",
-);
+export const wizardSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { Button, Steps, TextField } from "@ui-starter/ui";
+
+export function CreateProjectWizard() {
+    const [current, setCurrent] = useState(0);
+
+    return (
+        <section className="flex max-w-md flex-col gap-spacing-04">
+            <Steps current={current} items={["Project", "Members"]} />
+            {current === 0 ? <TextField label="Project name" /> : <p>Choose the project members.</p>}
+            <Button onClick={() => setCurrent((step) => Math.min(step + 1, 1))} disabled={current === 1}>
+                Continue
+            </Button>
+        </section>
+    );
+}`;
 
 export const onboardingSnippet = wizardSnippet;
 
 export const taskManagementSnippet = patternSnippet(
     "Table, type TableColumn, type TableItem",
-    `<Table
-    label="Tasks"
-    items={[{ id: "1", name: "Review", status: "Open", statusVariant: "warning", values: {} }]}
-    columns={[{ id: "name", header: "Name", kind: "name" }, { id: "status", header: "Status", kind: "status" }]}
-/>`,
+    `<>{(() => {
+    const columns: TableColumn[] = [
+    { id: "name", header: "Name", kind: "name" },
+    { id: "status", header: "Status", kind: "status" },
+];
+const tasks: TableItem[] = [
+    { id: "1", name: "Review", status: "Open", statusVariant: "warning" },
+];
+
+return <Table label="Tasks" items={tasks} columns={columns} />;
+})()}</>`,
     "TaskBoardTable",
 );
 
-export const planningSnippet = patternSnippet(
-    "TextArea",
-    `<TextArea
-    label="Source"
-    hint="JSON. Illustration and assumption stay in the file."
-    value={sourceText}
-    onChange={(event) => setSourceText(event.target.value)}
-/>`,
-    "PlanningSource",
-);
+export const planningSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { TextArea } from "@ui-starter/ui";
+
+export function PlanningSource() {
+    const [sourceText, setSourceText] = useState('{"name":"North"}');
+
+    return (
+        <TextArea
+            label="Source"
+            hint="Edit the JSON source for this planning example."
+            value={sourceText}
+            onChange={(event) => setSourceText(event.target.value)}
+        />
+    );
+}`;
 
 export const visualizationPageSnippet = patternSnippet(
-    "Layout, Shell",
-    `<Shell frame="standard" product="North" domain="insights" header={<header>North</header>}>
-    <main className="p-spacing-05">{/* charts */}</main>
+    "Menu, Shell",
+    `<Shell
+    frame="side-header"
+    product={<span>North</span>}
+    navigation={<Menu items={[{ value: "insights", label: "Insights" }]} defaultValue="insights" />}
+    settings={<button type="button">Settings</button>}
+    header={<header>North insights</header>}
+    help={null}
+    user={null}
+>
+    <main className="p-spacing-05">Charts and project trends</main>
 </Shell>`,
     "InsightsPage",
 );
