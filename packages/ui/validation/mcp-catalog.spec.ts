@@ -21,7 +21,11 @@ interface ToolResult {
 }
 
 interface ComponentManifest {
-    components?: Record<string, { import?: string }>;
+    components?: Record<string, {
+        import?: string;
+        subcomponents?: Record<string, { import?: string }>;
+        stories: Array<{ id: string; snippet?: string; description?: string }>;
+    }>;
 }
 
 interface ImportClaims {
@@ -90,22 +94,22 @@ function publicImportClaims(text: string): ImportClaims {
 
 function expectPublicImports(text: string, label: string, exportedTypes: ReadonlySet<string>) {
     const claims = publicImportClaims(text);
-    expect(claims.runtime.length, `${label} should expose a discoverable runtime package import`).toBeGreaterThan(0);
     for (const name of claims.runtime) expect(publicExports, `${label} claims runtime export ${name}`).toContain(name);
     for (const name of claims.types) expect(exportedTypes, `${label} claims type export ${name}`).toContain(name);
+    return claims.runtime;
 }
 
-/*
- * The manifest lists component examples, not every public runtime export. Utilities and hooks remain part
- * of the package API without being presented as visual components.
- */
 function validateManifestImports(manifest: ComponentManifest, exportedTypes: ReadonlySet<string>) {
-    const components = Object.entries(manifest.components ?? {});
-    expect(components.length, "Storybook should publish a discoverable component family").toBeGreaterThan(0);
-    for (const [id, component] of components) {
-        expect(component.import, `Manifest component ${id} should identify its package import`).toBeTruthy();
-        expectPublicImports(component.import ?? "", `Manifest component ${id}`, exportedTypes);
+    const discovered = new Set<string>();
+    for (const [id, component] of Object.entries(manifest.components ?? {})) {
+        const entries = [component.import, ...Object.values(component.subcomponents ?? {}).map((item) => item.import)];
+        for (const story of component.stories) entries.push(story.snippet, story.description);
+        for (const source of entries) {
+            if (!source) continue;
+            for (const name of expectPublicImports(source, id, exportedTypes)) discovered.add(name);
+        }
     }
+    expect([...discovered].sort(), "Every public control, hook and utility should have a real catalog import").toEqual([...publicExports].sort());
 }
 
 test("Storybook MCP initializes, looks up docs, and discovers every canonical story", async ({ request }, testInfo) => {
@@ -137,7 +141,7 @@ test("Storybook MCP initializes, looks up docs, and discovers every canonical st
 
     const listing = (await rpc("tools/list")) as { tools?: Array<{ name: string }> };
     const toolNames = new Set((listing.tools ?? []).map((tool) => tool.name));
-    for (const name of ["docs-list", "docs-show", "docs-show-story"]) expect(toolNames, `MCP tool ${name}`).toContain(name);
+    for (const name of ["docs-list", "docs-show", "docs-show-story", "stories-find-by-component", "stories-preview"]) expect(toolNames, `MCP tool ${name}`).toContain(name);
 
     const [indexResponse, manifestResponse, listResult] = await Promise.all([
         request.get("/index.json"),
@@ -169,8 +173,9 @@ test("Storybook MCP initializes, looks up docs, and discovers every canonical st
     expect(compositionText).toContain("Wizard");
 
     validateManifestImports(manifest, exportedTypes);
-    expectPublicImports(componentText, "Component story docs", exportedTypes);
-    expectPublicImports(compositionText, "Composition story docs", exportedTypes);
+    expect(expectPublicImports(componentText, "Component story docs", exportedTypes)).toContain("TextField");
+    expect(expectPublicImports(compositionText, "Composition story docs", exportedTypes)).toEqual(expect.arrayContaining(["Steps", "Button", "TextField", "Select"]));
+    expect(compositionText, "The lookup should return the consumer example displayed in the story").toContain("export function");
 
     expect(discoverableIds, "docs-list should preserve every published story ID, including siblings that share a title").toEqual(indexedIds);
 });
