@@ -13,6 +13,7 @@ import { Tabs } from "../navigation/tabs";
 
 export const inviteRules = ["owners", "members"] as const;
 
+/** Invitation access choice shown in SettingsScreen: "owners" displays Owners and "members" displays Members. */
 export type InviteRule = (typeof inviteRules)[number];
 
 /** The product-specific values shown and edited by SettingsScreen. */
@@ -21,7 +22,7 @@ export type SettingsFacts = {
     name: string;
     /** Optional description shown in the Product section. */
     description: string;
-    /** Who may invite people to this product. */
+    /** Who may invite people: "owners" displays Owners, or "members" displays Members. */
     invite: InviteRule;
     /** Whether members may create projects. */
     membersCanCreate: boolean;

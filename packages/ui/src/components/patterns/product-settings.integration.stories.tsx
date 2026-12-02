@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button, Menu, SettingsScreen, Shell, ShellBar } from "@ui-starter/ui";
+import { useState } from "react";
+import { Button, Menu, SettingsScreen, Shell, ShellBar, type SettingsFacts } from "@ui-starter/ui";
 
 const meta = {
     title: "Patterns/Product settings integration",
@@ -16,32 +17,26 @@ const meta = {
 
 export default meta;
 
-type Story = StoryObj<typeof meta>;
+type Story = Omit<StoryObj<typeof meta>, "args">;
 
 export const ProductSettingsInShell: Story = {
     name: "Product settings in the shell",
-    args: {
-        facts: { name: "North", description: "The open work for this product.", invite: "owners", membersCanCreate: false },
-        removed: false,
-        onChange: () => undefined,
-        onRemove: () => undefined,
+    render: function ProductSettingsInShell() {
+        const [facts, setFacts] = useState<SettingsFacts>({ name: "North", description: "The open work for this product.", invite: "owners", membersCanCreate: false });
+        const [removed, setRemoved] = useState(false);
+
+        return (
+            <Shell
+                frame="side-header"
+                product={<span>North</span>}
+                navigation={<Menu items={[{ value: "projects", label: "Projects" }, { value: "members", label: "Members" }]} defaultValue="projects" />}
+                settings={<Button variant="ghost">Settings</Button>}
+                header={<ShellBar title="Settings" helpTitle="Product settings" helpBody="Change product details and access." name="Alex Kim" />}
+                help={null}
+                user={null}
+            >
+                <SettingsScreen facts={facts} removed={removed} onChange={setFacts} onRemove={() => setRemoved(true)} />
+            </Shell>
+        );
     },
-    render: () => (
-        <Shell
-            frame="side-header"
-            product={<span>North</span>}
-            navigation={<Menu items={[{ value: "projects", label: "Projects" }, { value: "members", label: "Members" }]} defaultValue="projects" />}
-            settings={<Button variant="ghost">Settings</Button>}
-            header={<ShellBar title="Settings" helpTitle="Product settings" helpBody="Change product details and access." name="Alex Kim" />}
-            help={null}
-            user={null}
-        >
-            <SettingsScreen
-                facts={{ name: "North", description: "The open work for this product.", invite: "owners", membersCanCreate: false }}
-                removed={false}
-                onChange={() => undefined}
-                onRemove={() => undefined}
-            />
-        </Shell>
-    ),
 };

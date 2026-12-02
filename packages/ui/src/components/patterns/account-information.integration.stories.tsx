@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AccountScreen, Button, Menu, Shell, ShellBar } from "@ui-starter/ui";
+import { useState } from "react";
+import { AccountScreen, Button, Menu, Shell, ShellBar, type AccountFacts } from "@ui-starter/ui";
 
 const meta = {
     title: "Patterns/Account information integration",
@@ -16,40 +17,34 @@ const meta = {
 
 export default meta;
 
-type Story = StoryObj<typeof meta>;
+type Story = Omit<StoryObj<typeof meta>, "args">;
 
 export const AccountInformationInShell: Story = {
     name: "Account information in the shell",
-    args: {
-        facts: { name: "Alex Kim", email: "alex@north.example", emailNotices: true, language: "english" },
-        removed: false,
-        onChange: () => undefined,
-        onRemove: () => undefined,
+    render: function AccountInformationInShell() {
+        const [facts, setFacts] = useState<AccountFacts>({ name: "Alex Kim", email: "alex@north.example", emailNotices: true, language: "english" });
+        const [removed, setRemoved] = useState(false);
+
+        return (
+            <Shell
+                frame="side-header"
+                product={<span>North</span>}
+                navigation={<Menu items={[{ value: "projects", label: "Projects" }, { value: "members", label: "Members" }]} defaultValue="projects" />}
+                settings={<Button variant="ghost">Settings</Button>}
+                header={
+                    <ShellBar
+                        title="Account"
+                        helpTitle="Account"
+                        helpBody="Profile and preferences that belong to the person."
+                        name="Alex Kim"
+                        accountCurrent
+                    />
+                }
+                help={null}
+                user={null}
+            >
+                <AccountScreen facts={facts} removed={removed} onChange={setFacts} onRemove={() => setRemoved(true)} />
+            </Shell>
+        );
     },
-    render: () => (
-        <Shell
-            frame="side-header"
-            product={<span>North</span>}
-            navigation={<Menu items={[{ value: "projects", label: "Projects" }, { value: "members", label: "Members" }]} defaultValue="projects" />}
-            settings={<Button variant="ghost">Settings</Button>}
-            header={
-                <ShellBar
-                    title="Account"
-                    helpTitle="Account"
-                    helpBody="Profile and preferences that belong to the person."
-                    name="Alex Kim"
-                    accountCurrent
-                />
-            }
-            help={null}
-            user={null}
-        >
-            <AccountScreen
-                facts={{ name: "Alex Kim", email: "alex@north.example", emailNotices: true, language: "english" }}
-                removed={false}
-                onChange={() => undefined}
-                onRemove={() => undefined}
-            />
-        </Shell>
-    ),
 };
