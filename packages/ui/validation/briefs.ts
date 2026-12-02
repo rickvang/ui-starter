@@ -66,6 +66,10 @@ export const briefs = [
     { id: "ui-055", task: "Review a shipment’s label and signed receipt at a readable size. Move between the attachments with the keyboard, close the expanded viewer, and return to the opener." },
     { id: "ui-056", task: "Select precisely one reporting interval using an inline strip of two or three labelled options. Arrow keys must change the submitted setting and skip unavailable choices." },
     { id: "ui-057", task: "Read earlier support messages, send a multiline reply, stop an in-progress response or retry a failed one while keeping an unsent draft and the reader’s place." },
+    { id: "ui-058", task: "Browse nested document folders with one keyboard tab stop. Arrow keys, Home, End and typeahead move among visible nodes; expand or collapse branches, select a node and clear the selection." },
+    { id: "ui-059", task: "A labelled toolbar presents document actions with one tab stop. Arrow keys move through enabled actions in the correct direction for the page, and invoking an action calls its callback." },
+    { id: "ui-060", task: "A narrow toolbar must measure its available width and keep clipped actions reachable in a More menu. Resize it and continue to operate actions by keyboard with focus restored safely." },
+    { id: "ui-061", task: "A long set of peer document-detail tabs should fit a narrow header. Keep one selected tab visible, expose the remaining tabs in an accessible overflow menu, and update the selected panel when one is chosen." },
     { id: "ui-075", task: "A support specialist selects text in a saved source note, marks it as important, inserts a link and previews the formatted result before saving the original Markdown." },
     { id: "ui-076", task: "Read a support handoff with headings, automatically linked HTTPS references, a list and fenced JSON; the original source remains available to its owner." },
 ] as const;
@@ -83,6 +87,7 @@ export const patternChoices: readonly string[] = [
     "attachment-review", "segmented-setting",
     "conversation",
     "edit-markdown-note", "read-markdown-note",
+    "tree", "toolbar", "toolbar-overflow", "tab-overflow",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 
