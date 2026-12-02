@@ -1173,3 +1173,10 @@ export function ReportFilters({ initial, onApply }: { initial: DateRange; onAppl
         <Button type="submit">Apply dates</Button>
     </form>;
 }`;
+
+export const splitActionSnippet = `import { SplitButton } from "@ui-starter/ui";
+
+export function ReportExport({ onExport }: { onExport: (format: "csv" | "json") => void }) {
+    return <SplitButton label="Export CSV" menuLabel="Other formats" onAction={() => onExport("csv")}
+        items={[{ id: "json", kind: "action", label: "Export JSON", onSelect: () => onExport("json") }]} />;
+}`;

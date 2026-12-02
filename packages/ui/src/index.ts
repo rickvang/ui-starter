@@ -110,3 +110,5 @@ export { DestinationNav } from "./components/navigation/destination-nav";
 export type { Destination, DestinationNavProps } from "./components/navigation/destination-nav";
 export { DateRangeField } from "./components/modules/date-range-field";
 export type { DateRange, DateRangeFieldProps } from "./components/modules/date-range-field";
+export { SplitButton } from "./components/navigation/split-button";
+export type { SplitButtonProps } from "./components/navigation/split-button";
