@@ -89,3 +89,67 @@ test("command palette announces empty results, skips disabled commands, and clos
     await expect(dialog).toHaveCount(0);
     await expect(trigger).toBeFocused();
 });
+
+test("command palette ignores composing Enter and Escape, and closes on immediate Escape", async ({ page }) => {
+    await openStory(page, "modules-command-palette--default");
+    const trigger = page.getByRole("button", { name: "Commands" });
+    const dialog = page.getByRole("dialog", { name: "Command palette" });
+    const search = dialog.getByRole("combobox", { name: "Search commands" });
+
+    await trigger.click();
+    await expect(search).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+
+    await trigger.click();
+    await expect(search).toBeFocused();
+    await search.dispatchEvent("compositionstart");
+    await search.dispatchEvent("keydown", { key: "Enter", code: "Enter", keyCode: 229, isComposing: true });
+    await expect(dialog).toBeVisible();
+    await expect(page.getByRole("status").first()).toHaveText("No command has run.");
+    await search.dispatchEvent("keydown", { key: "Escape", code: "Escape", keyCode: 229, isComposing: true });
+    await expect(dialog).toBeVisible();
+    await search.dispatchEvent("compositionend");
+    await expect(search).toBeFocused();
+});
+
+test("command palette scrolls keyboard-active results into the listbox", async ({ page }) => {
+    await openStory(page, "modules-command-palette--default");
+    await page.getByRole("button", { name: "Commands" }).click();
+
+    const dialog = page.getByRole("dialog", { name: "Command palette" });
+    const search = dialog.getByRole("combobox", { name: "Search commands" });
+    const listbox = dialog.getByRole("listbox", { name: "Commands" });
+    await search.fill("audit");
+    await expect(listbox.getByRole("option")).toHaveCount(18);
+
+    for (let index = 0; index < 17; index += 1) {
+        await page.keyboard.press("ArrowDown");
+    }
+
+    await expect(search).toHaveAttribute("aria-activedescendant", /export-audit-18$/);
+    await expect.poll(() => listbox.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+    const activeOptionIsVisible = await listbox.evaluate((element) => {
+        const activeOption = element.querySelector('[aria-selected="true"]');
+        if (!activeOption) return false;
+        const listBounds = element.getBoundingClientRect();
+        const optionBounds = activeOption.getBoundingClientRect();
+        return optionBounds.top >= listBounds.top && optionBounds.bottom <= listBounds.bottom;
+    });
+    expect(activeOptionIsVisible).toBe(true);
+});
+
+test("command palette leaves Home and End available for search text editing", async ({ page }) => {
+    await openStory(page, "modules-command-palette--default");
+    await page.getByRole("button", { name: "Commands" }).click();
+
+    const search = page.getByRole("dialog", { name: "Command palette" }).getByRole("combobox", { name: "Search commands" });
+    await search.fill("project");
+    await page.keyboard.press("Home");
+    await page.keyboard.type("x");
+    await expect(search).toHaveValue("xproject");
+    await page.keyboard.press("End");
+    await page.keyboard.type("y");
+    await expect(search).toHaveValue("xprojecty");
+});

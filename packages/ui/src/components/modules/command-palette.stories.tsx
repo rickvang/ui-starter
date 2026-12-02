@@ -10,6 +10,13 @@ function CommandPaletteExample() {
         { id: "open-project-settings", label: "Open project settings", description: "Change project details and access.", keywords: ["edit"], onSelect: () => setResult("Project settings") },
         { id: "invite-member", label: "Invite member", description: "Add someone to the workspace.", keywords: ["people"], onSelect: () => setResult("Invite member") },
         { id: "sync", label: "Sync workspace", description: "Unavailable while offline.", disabled: true, onSelect: () => setResult("Sync workspace") },
+        ...Array.from({ length: 18 }, (_, index) => ({
+            id: `export-audit-${index + 1}`,
+            label: `Export audit log ${index + 1}`,
+            description: "Download workspace activity history.",
+            keywords: ["audit", "download"],
+            onSelect: () => setResult(`Export audit log ${index + 1}`),
+        })),
     ];
 
     return (
