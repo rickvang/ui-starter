@@ -382,7 +382,7 @@ export const expectations = {
     "ui-077": {
         pattern: "compare-series",
         components: ["ComparisonBars"],
-        evidence: ["src/components/modules/comparison-bars.tsx","src/components/patterns/shipment-comparison.stories.tsx"],
+        evidence: ["src/components/modules/comparison-bars.tsx","src/components/patterns/shipment-comparison.stories.tsx","src/components/patterns/dispatch-health.stories.tsx"],
         explanation: "ComparisonBars uses one signed scale, labels each series and supplies a native data table with the same values.",
     },
 } satisfies Record<CaseId, Expectation>;

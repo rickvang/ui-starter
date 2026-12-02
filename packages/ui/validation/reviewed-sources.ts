@@ -105,6 +105,7 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/navigation/steps.tsx": "43334f20fb9499def654176f3b781069b600fa561a6922be94eed1a1bdc2cc78",
     "src/components/navigation/tabs.stories.tsx": "96d61ec569d2e3aff3e1b90ba69a969f80e98ad4de840ffa9a222ac828fb9db4",
     "src/components/navigation/tabs.tsx": "647ed5fc78bebeb76f25d4f88b5aa9fa1acda4bfcfa972035297607ff3a6921d",
+    "src/components/patterns/dispatch-health.stories.tsx": "48a2eb7fb49cd2615cf8a015a729d9632fd40646f3a0917d0b66804854841f87",
     "src/components/patterns/review-attachments.stories.tsx": "f69cd4cebe057e0188c7c168400602f223265759f197ec2af22f7dabc7e3099c",
     "src/components/patterns/shipment-comparison.stories.tsx": "0f99110504e67c796200385ed303fb945963872136d0e874eb021ca367a63e7d",
     "src/components/patterns/support-conversation.stories.tsx": "10cb6eb6006a1902449f27b5db7e5a78a267b23f3f940b564b10966e327b0b9c",

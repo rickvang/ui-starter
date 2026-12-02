@@ -30,3 +30,19 @@ test("both chart series resolve to distinct roles in each color mode", async ({ 
     }
     expect(all[0]).not.toEqual(all[1]);
 });
+
+test("dispatch counts, cohort progress and held shipments follow the selected hub", async ({ page }) => {
+    await openStory(page, "patterns-dispatch-health--cohort-review");
+    const hub = page.getByRole("combobox", { name: "Dispatch hub" });
+    await expect(hub).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText("2 of 5 booked shipments delivered.")).toBeVisible();
+    await hub.selectOption("North");
+    await expect(page.getByRole("progressbar", { name: "Delivered shipments" })).toHaveAttribute("max", "2");
+    await expect(page.getByText("1 of 2 booked shipments delivered.")).toBeVisible();
+    const link = page.getByRole("link", { name: "Review 1 held shipment" });
+    await link.focus(); await link.press("Enter");
+    await expect(page.getByRole("heading", { name: "Held shipments", exact: true })).toBeFocused();
+    const grid = page.getByRole("grid", { name: "Held shipments by hub" });
+    await expect(grid.getByText("N-42")).toBeVisible();
+    await expect(grid.getByText("S-83")).toHaveCount(0);
+});

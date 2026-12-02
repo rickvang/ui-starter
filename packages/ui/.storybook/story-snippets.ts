@@ -1293,3 +1293,5 @@ export const controlHeightsSnippet = librarySnippet(
 );
 
 export { comparisonBarsSnippet, shipmentComparisonSnippet } from "./comparison-examples";
+
+export { dispatchHealthSnippet } from "./comparison-examples";
