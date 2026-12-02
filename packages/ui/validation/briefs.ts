@@ -66,12 +66,17 @@ export const briefs = [
     { id: "ui-055", task: "Review a shipment’s label and signed receipt at a readable size. Move between the attachments with the keyboard, close the expanded viewer, and return to the opener." },
     { id: "ui-056", task: "Select precisely one reporting interval using an inline strip of two or three labelled options. Arrow keys must change the submitted setting and skip unavailable choices." },
     { id: "ui-057", task: "Read earlier support messages, send a multiline reply, stop an in-progress response or retry a failed one while keeping an unsent draft and the reader’s place." },
+    { id: "ui-058", task: "Browse nested document folders with one keyboard tab stop. Arrow keys, Home, End and typeahead move among visible nodes; expand or collapse branches, select a node and clear the selection." },
+    { id: "ui-059", task: "A labelled toolbar presents document actions with one tab stop. Arrow keys move through enabled actions in the correct direction for the page, and invoking an action calls its callback." },
+    { id: "ui-060", task: "A narrow toolbar must measure its available width and keep clipped actions reachable in a More menu. Resize it and continue to operate actions by keyboard with focus restored safely." },
+    { id: "ui-061", task: "A long set of peer document-detail tabs should fit a narrow header. Keep one selected tab visible, expose the remaining tabs in an accessible overflow menu, and update the selected panel when one is chosen." },
     { id: "ui-069", task: "See which reviewers are available, then expose the names and availability of everyone beyond the first two." },
     { id: "ui-070", task: "Pin a queue independently, then choose exactly one layout from a labelled keyboard-operable group and observe the applied choice." },
     { id: "ui-071", task: "Open record actions by touch, keyboard, or the context-menu key. Move into a nested menu, toggle an option, choose one radio action, skip disabled commands, and return focus when done." },
     { id: "ui-072", task: "A dispatcher releasing a reservation must hear why it matters, start on the safe action, and return to the opener on dismissal." },
     { id: "ui-073", task: "Inspect a short interactive preview on hover, keyboard focus, or touch, use its link, and close it without losing focus." },
     { id: "ui-074", task: "Reach real workspace administration sections through collapsible grouped side links or a featured multi-column disclosure while retaining usable navigation at mobile width." },
+    { id: "ui-078", task: "A repository report must preserve a deep folder hierarchy, sort siblings by name or newest descendant revision, prune unrelated branches while searching, show each folder's latest descendant revision, and open a selected file in an adjustable inspector. Choose one ready-made export only if it owns the complete interaction." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -87,6 +92,7 @@ export const patternChoices: readonly string[] = [
     "attachment-review", "segmented-setting",
     "conversation",
     "reviewer-group", "pressed-exclusive-controls", "urgent-acknowledgement", "interactive-hover-card", "grouped-navigation",
+    "tree", "toolbar", "toolbar-overflow", "tab-overflow", "repository-review",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 

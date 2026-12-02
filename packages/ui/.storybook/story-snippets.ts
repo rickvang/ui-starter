@@ -13,7 +13,7 @@ import {
 
 export { emptyMediaGallerySnippet, mediaGallerySnippet, reviewAttachmentsSnippet, singleMediaGallerySnippet } from "./media-examples";
 
-export { catalogSetupSnippet, compositionNote, drawerCompositionSnippet, libraryExportNote, membersTableSnippet } from "./copyable-snippets";
+export { catalogSetupSnippet, compositionNote, copyableDocs, drawerCompositionSnippet, libraryExportNote, membersTableSnippet } from "./copyable-snippets";
 
 export function docsFromSnippet(code: string) {
     return {
@@ -1264,6 +1264,7 @@ export function DispatchPeriod() {
 }`;
 
 export { conversationSnippet } from "./conversation-examples";
+export { treeSnippet, toolbarSnippet, overflowTabsSnippet, documentLibrarySnippet } from "./document-navigation-examples";
 
 export const focusRingSnippet = librarySnippet(
     "Button",
@@ -1293,3 +1294,5 @@ export const controlHeightsSnippet = librarySnippet(
 export { avatarCoverageSnippet, confirmReleaseSnippet } from "./reviewer-examples";
 
 export { buttonGroupSnippet, groupedDestinationNavSnippet, hoverCardSnippet, nestedActionMenuSnippet, workspaceAdminSnippet } from "./navigation-examples";
+export { publicationBoardSnippet } from "./publication-examples";
+export { repositoryReviewSnippet } from "./repository-review-examples";

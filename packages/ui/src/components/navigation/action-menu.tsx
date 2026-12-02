@@ -29,6 +29,8 @@ export type ActionMenuProps = {
     items: readonly ActionMenuItem[];
     className?: string;
     triggerClassName?: string;
+    triggerTabIndex?: number;
+    onTriggerFocus?: () => void;
     align?: "start" | "end";
     /** Add an attached action trigger to a focusable context area. */
     contextMenuEnabled?: boolean;
@@ -57,6 +59,8 @@ export function ActionMenu({
     items,
     className,
     triggerClassName,
+    triggerTabIndex,
+    onTriggerFocus,
     align = "start",
     contextMenuEnabled = false,
     contextLabel,
@@ -280,6 +284,8 @@ export function ActionMenu({
                 ref={triggerRef}
                 variant="secondary"
                 className={triggerClassName}
+                tabIndex={triggerTabIndex}
+                onFocus={onTriggerFocus}
                 aria-haspopup="menu"
                 aria-expanded={open}
                 aria-controls={menuId}

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { autodocsComponentParameters } from "../../../.storybook/copyable-snippets";
-import { docsFromSnippet, libraryExportNote, tabsSnippet } from "../../../.storybook/story-snippets";
+import { autodocsComponentParameters, copyableDocs } from "../../../.storybook/copyable-snippets";
+import { docsFromSnippet, libraryExportNote, overflowTabsSnippet, tabsSnippet } from "../../../.storybook/story-snippets";
 import { Switch } from "../base/switch";
 import { DocBullets, DocCodeSection, DocDemo, DocPage, DocRows, DocSection } from "../templates/doc";
 import { Tabs } from "./tabs";
@@ -26,6 +26,26 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
     ...docsFromSnippet(tabsSnippet),
+};
+
+export const Overflow: Story = {
+    name: "Measured overflow",
+    render: (args) => <Tabs {...args} className="w-screen" />,
+    args: {
+        overflow: true,
+        defaultValue: "overview",
+        label: "Document details",
+        items: [
+            { value: "overview", label: "Overview", content: "Current document details." },
+            { value: "activity", label: "Activity", content: "Recent edits and comments." },
+            { value: "versions", label: "Versions", content: "Three saved versions." },
+            { value: "access", label: "Access", content: "Shared with the planning team." },
+            { value: "related", label: "Related files", content: "Related documents in this library." },
+            { value: "comments", label: "Comments", content: "Review notes for this document." },
+        ],
+    },
+    ...docsFromSnippet(overflowTabsSnippet),
+    parameters: { layout: "fullscreen", docs: copyableDocs(overflowTabsSnippet, libraryExportNote) },
 };
 
 export const Motion: Story = {

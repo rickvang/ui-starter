@@ -108,6 +108,10 @@ export { DestinationNav } from "./components/navigation/destination-nav";
 export type { Destination, DestinationGroup, DestinationNavProps } from "./components/navigation/destination-nav";
 export { SplitButton } from "./components/navigation/split-button";
 export type { SplitButtonProps } from "./components/navigation/split-button";
+export { Tree } from "./components/navigation/tree";
+export type { TreeNode, TreeProps } from "./components/navigation/tree";
+export { Toolbar } from "./components/navigation/toolbar";
+export type { ToolbarAction, ToolbarProps } from "./components/navigation/toolbar";
 
 export { FormGroup } from "./components/modules/form-group";
 export type { FormGroupProps } from "./components/modules/form-group";

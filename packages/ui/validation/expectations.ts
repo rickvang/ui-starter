@@ -354,6 +354,30 @@ export const expectations = {
         evidence: ["src/components/modules/conversation.tsx","src/components/patterns/support-conversation.stories.tsx"],
         explanation: "Conversation provides the transcript, draft composer and status actions. The caller owns messages, delivery, errors and retry, as demonstrated in the local support pattern.",
     },
+    "ui-058": {
+        pattern: "tree",
+        components: ["Tree"],
+        evidence: ["src/components/navigation/tree.tsx", "src/components/navigation/tree.stories.tsx"],
+        explanation: "Tree exposes nested folders and files with visible-node keyboard navigation, expansion, typeahead, selection, clearing and a roving tab stop.",
+    },
+    "ui-059": {
+        pattern: "toolbar",
+        components: ["Toolbar"],
+        evidence: ["src/components/navigation/toolbar.tsx", "src/components/navigation/toolbar.stories.tsx"],
+        explanation: "Toolbar is a named group with one roving focus target, direction-aware arrow navigation and callback-backed actions.",
+    },
+    "ui-060": {
+        pattern: "toolbar-overflow",
+        components: ["Toolbar"],
+        evidence: ["src/components/navigation/toolbar.tsx", "src/components/navigation/use-measured-overflow.ts", "src/components/navigation/toolbar.stories.tsx"],
+        explanation: "Toolbar measures action widths and the available container, placing clipped actions in a keyboard-operable ActionMenu that restores focus to its trigger.",
+    },
+    "ui-061": {
+        pattern: "tab-overflow",
+        components: ["Tabs"],
+        evidence: ["src/components/navigation/tabs.tsx", "src/components/navigation/use-measured-overflow.ts", "src/components/navigation/tabs.stories.tsx"],
+        explanation: "Tabs keeps the selected tab visible and offers other measured-overflow sections in an accessible menu while preserving the existing TabItem API.",
+    },
     "ui-069": {
         pattern: "reviewer-group",
         components: ["AvatarGroup"],
@@ -389,5 +413,12 @@ export const expectations = {
         components: ["DestinationNav"],
         evidence: ["src/components/navigation/destination-nav.tsx", "src/components/navigation/destination-nav.stories.tsx", "src/components/patterns/workspace-administration.stories.tsx", "validation/menu-navigation.spec.ts"],
         explanation: "DestinationNav preserves real anchor navigation while exposing grouped, collapsible side destinations; the workspace story adds featured routes.",
+    },
+    "ui-078": {
+        pattern: "repository-review",
+        components: [],
+        evidence: ["src/components/patterns/repository-review.stories.tsx", "src/components/navigation/tree.tsx", "src/components/modules/table/table.tsx", "src/components/layout/splitter.tsx", "src/index.ts"],
+        watchExports: ["RepositoryReview"],
+        explanation: "Repository Review is a copy-and-adapt story composition. Tree owns the keyboard hierarchy, Table displays a caller-prepared one-level directory report, and Splitter resizes the inspector; recursive search pruning, sibling ordering, rollups and repository state belong to the consuming app.",
     },
 } satisfies Record<CaseId, Expectation>;
