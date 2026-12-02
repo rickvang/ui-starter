@@ -100,3 +100,5 @@ export { ShellBar, shellDomainHelp } from "./components/modules/shell-actions";
 export type { ShellDomain } from "./components/modules/shell-actions";
 export { Table } from "./components/modules/table";
 export type { TableColumn, TableItem, TableProps } from "./components/modules/table";
+export { MediaGallery } from "./components/modules/media-gallery";
+export type { MediaGalleryContentItem, MediaGalleryImageItem, MediaGalleryItem, MediaGalleryProps } from "./components/modules/media-gallery";
