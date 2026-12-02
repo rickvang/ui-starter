@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { docsFromSnippet, dispatchHealthSnippet } from "../../../.storybook/story-snippets";
+import { dispatchHealthSnippet } from "../../../.storybook/story-snippets";
+import { copyableDocs, compositionNote } from "../../../.storybook/copyable-snippets";
 import { useState } from "react";
 import { Banner, ComparisonBars, ProgressBar, Select, Table, type TableItem } from "@ui-starter/ui";
 
@@ -51,4 +52,4 @@ function DispatchHealth() {
 
 const meta = { title: "Patterns/Dispatch health", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
-export const CohortReview: StoryObj<typeof meta> = { ...docsFromSnippet(dispatchHealthSnippet), render: () => <DispatchHealth /> };
+export const CohortReview: StoryObj<typeof meta> = { parameters: { docs: copyableDocs(dispatchHealthSnippet, compositionNote) }, render: () => <DispatchHealth /> };

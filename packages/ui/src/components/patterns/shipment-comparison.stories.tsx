@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { ComparisonBars, RadioGroup, type ComparisonRow } from "@ui-starter/ui";
-import { docsFromSnippet, shipmentComparisonSnippet } from "../../../.storybook/story-snippets";
+import { shipmentComparisonSnippet } from "../../../.storybook/story-snippets";
+import { copyableDocs, compositionNote } from "../../../.storybook/copyable-snippets";
 const meta = { title: "Patterns/Compare shipment backlog", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 
@@ -18,4 +19,4 @@ function CompareBacklog() {
         <ComparisonBars title="Change in open shipments" series={["North", "South"]} rows={periods[period]} />
     </main>;
 }
-export const ReportingWindows: StoryObj<typeof meta> = { ...docsFromSnippet(shipmentComparisonSnippet), render: () => <CompareBacklog /> };
+export const ReportingWindows: StoryObj<typeof meta> = { parameters: { docs: copyableDocs(shipmentComparisonSnippet, compositionNote) }, render: () => <CompareBacklog /> };

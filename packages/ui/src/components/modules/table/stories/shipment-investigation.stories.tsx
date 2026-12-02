@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Badge, Button, Combobox, FilterChip, Table, TextField, type ComboboxOption, type TableColumn, type TableItem } from "@ui-starter/ui";
-import { docsFromSnippet, shipmentInvestigationSnippet } from "../../../../../.storybook/story-snippets";
+import { shipmentInvestigationSnippet } from "../../../../../.storybook/story-snippets";
+import { copyableDocs, compositionNote } from "../../../../../.storybook/copyable-snippets";
 
 const shipmentColumns: readonly TableColumn[] = [
     { id: "name", header: "Shipment", kind: "name" },
@@ -147,5 +148,5 @@ type Story = StoryObj<typeof meta>;
 export const StructuredSearch: Story = {
     name: "Structured search and report review",
     render: () => <div className="mx-auto max-w-6xl p-spacing-05"><ShipmentInvestigation /></div>,
-    ...docsFromSnippet(shipmentInvestigationSnippet),
+    parameters: { docs: copyableDocs(shipmentInvestigationSnippet, compositionNote) },
 };
