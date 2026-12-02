@@ -100,3 +100,6 @@ export { ShellBar, shellDomainHelp } from "./components/modules/shell-actions";
 export type { ShellDomain } from "./components/modules/shell-actions";
 export { Table } from "./components/modules/table";
 export type { TableColumn, TableItem, TableProps } from "./components/modules/table";
+
+export { Conversation } from "./components/modules/conversation";
+export type { ConversationMessage, ConversationProps, ConversationStatus } from "./components/modules/conversation";
