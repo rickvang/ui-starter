@@ -109,11 +109,11 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/navigation/use-measured-overflow.ts": "ad215369b04d49d14fe559bde1283238e7d9adb57182835f6004129cbaacfeed",
     "src/components/patterns/review-attachments.stories.tsx": "f69cd4cebe057e0188c7c168400602f223265759f197ec2af22f7dabc7e3099c",
     "src/components/patterns/support-conversation.stories.tsx": "10cb6eb6006a1902449f27b5db7e5a78a267b23f3f940b564b10966e327b0b9c",
-    "src/components/patterns/support-handoff.stories.tsx": "e9ed6054e28bb8ca0ba84a33bfc670f29a8ae1aa16c8c9b095c5dc469f874e2a",
+    "src/components/patterns/support-handoff.stories.tsx": "987dcdb60c3b9faedeab0dd6cab402959e9c10f7f2217e91e320be2729b386bf",
     "src/components/patterns/wizard.stories.tsx": "a9701b7d536bea7fd29826044813eb096b9fbf73e03c513ab417d48398ae8521",
     "src/index.ts": "64c48f0bfa944adea22891ac90feaeec9aaeddd4c7c17df76940e71c38b024e3",
     "src/optional/rich-content/index.ts": "65ceef030d9d4240422576f6ac1f335d7b3998f21bba5242aa24f70baac9c0b2",
     "src/optional/rich-content/markdown-note-editor.tsx": "c1a65725a9d2bbbb9196e662ab74948cd28f2b61ba3aff4b56db50edd986a81c",
     "src/optional/rich-content/markdown-note.tsx": "705b24f470f52035a6afcf9453fc2837578d075580129d2f9a233d9faae13043",
-    "src/optional/rich-content/note.stories.tsx": "cad2905b4225de79c56f722d61999d8901eafe7192c909ae08a635b7d9bf79a5",
+    "src/optional/rich-content/note.stories.tsx": "73e6e642169f51044c1ea48d16624d08390c46825f60315697cfffffde503a52",
 };

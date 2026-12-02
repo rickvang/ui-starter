@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { docsFromSnippet, configurationReviewSnippet } from "../../../.storybook/story-snippets";
+import { configurationReviewSnippet } from "../../../.storybook/story-snippets";
+import { copyableDocs, compositionNote } from "../../../.storybook/copyable-snippets";
 import { useState } from "react";
 import { Splitter, Tree, type TreeNode } from "@ui-starter/ui";
 import { MarkdownNote } from "@ui-starter/ui/rich-content";
@@ -27,4 +28,4 @@ function ConfigurationReview() {
 }
 const meta = { title: "Patterns/Editing/Configuration review", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
-export const InspectSource: StoryObj<typeof meta> = { ...docsFromSnippet(configurationReviewSnippet), render: () => <ConfigurationReview /> };
+export const InspectSource: StoryObj<typeof meta> = { parameters: { docs: copyableDocs(configurationReviewSnippet, compositionNote) }, render: () => <ConfigurationReview /> };

@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Button, Conversation, Drawer, FileField, ValueTokens, type ConversationMessage } from "@ui-starter/ui";
 import { MarkdownNote, MarkdownNoteEditor } from "@ui-starter/ui/rich-content";
-import { docsFromSnippet, noteEditingSnippet, supportToolsSnippet } from "../../../.storybook/story-snippets";
+import { noteEditingSnippet, supportToolsSnippet } from "../../../.storybook/story-snippets";
+import { copyableDocs, compositionNote } from "../../../.storybook/copyable-snippets";
 
 const meta = { title: "Patterns/Support handoff", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
@@ -21,7 +22,7 @@ function Handoff() {
     </main>;
 }
 
-export const EditHandoff: Story = { ...docsFromSnippet(noteEditingSnippet), render: () => <Handoff /> };
+export const EditHandoff: Story = { parameters: { docs: copyableDocs(noteEditingSnippet, compositionNote) }, render: () => <Handoff /> };
 
 const history: ConversationMessage[] = [{
     id: "dispatch", from: "assistant", author: "Dispatch",
@@ -74,4 +75,4 @@ function Thread() {
     </main>;
 }
 
-export const ReviewThread: Story = { ...docsFromSnippet(supportToolsSnippet), render: () => <Thread /> };
+export const ReviewThread: Story = { parameters: { docs: copyableDocs(supportToolsSnippet, compositionNote) }, render: () => <Thread /> };

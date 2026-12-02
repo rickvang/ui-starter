@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { docsFromSnippet, dockLabelLayoutSnippet } from "../../../.storybook/story-snippets";
+import { dockLabelLayoutSnippet } from "../../../.storybook/story-snippets";
+import { copyableDocs, compositionNote } from "../../../.storybook/copyable-snippets";
 import { useState } from "react";
 import { Button, Select, Slider } from "@ui-starter/ui";
 
@@ -43,4 +44,4 @@ function DockLabelLayout() {
 }
 const meta = { title: "Patterns/Editing/Dock label layout", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
-export const PositionLayers: StoryObj<typeof meta> = { ...docsFromSnippet(dockLabelLayoutSnippet), render: () => <DockLabelLayout /> };
+export const PositionLayers: StoryObj<typeof meta> = { parameters: { docs: copyableDocs(dockLabelLayoutSnippet, compositionNote) }, render: () => <DockLabelLayout /> };

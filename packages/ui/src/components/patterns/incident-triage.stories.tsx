@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { docsFromSnippet, incidentTriageSnippet } from "../../../.storybook/story-snippets";
+import { incidentTriageSnippet } from "../../../.storybook/story-snippets";
+import { copyableDocs, compositionNote } from "../../../.storybook/copyable-snippets";
 import { useState } from "react";
 import { Badge, BottomSheet, Button, RadioGroup, Splitter, Table, TextField, type TableItem } from "@ui-starter/ui";
 
@@ -38,4 +39,4 @@ function IncidentTriage() {
 }
 const meta = { title: "Patterns/Operations/Incident triage", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
-export const InspectQueue: StoryObj<typeof meta> = { ...docsFromSnippet(incidentTriageSnippet), render: () => <IncidentTriage /> };
+export const InspectQueue: StoryObj<typeof meta> = { parameters: { docs: copyableDocs(incidentTriageSnippet, compositionNote) }, render: () => <IncidentTriage /> };
