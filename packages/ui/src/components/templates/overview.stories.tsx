@@ -42,6 +42,7 @@ export const Overview: Story = {
                         { title: "The person's account", body: "Use account information. The screen holds the profile, the password, notices, and removing the account. The domain and the organization stay." },
                         { title: "One object", body: "Use create a record to make it. Use modifying a record to change it. Use a wizard when a later answer depends on an earlier one." },
                         { title: "First run", body: "Use onboarding to name the workspace and offer one invite." },
+                        { title: "An exception in a shipment report", body: "Use Shipment investigation to narrow the grid by route and status, check its filtered total, and mark selected shipments for review." },
                         { title: "A queue", body: "Use task management to see status, open one item, and return." },
                         { title: "A set of numbers", body: "Use Compare shipment backlog for two series on a shared scale, including negative or unavailable measurements. Use the data table for precise values." },
                         { title: "A file to import", body: "Use File intake to select, review, cancel, and retry. The application supplies upload or processing." },

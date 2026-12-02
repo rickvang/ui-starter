@@ -16,6 +16,7 @@ export function ShipmentInvestigation({ shipments }: { shipments: readonly Table
         { value: "sea-den", label: "Seattle → Denver", description: "2 shipments · west region" },
         { value: "por-boi", label: "Portland → Boise", description: "2 shipments · inland region" },
     ];
+    const [markedIds, setMarkedIds] = useState<ReadonlySet<string>>(new Set());
     const [delayed, setDelayed] = useState(false);
     const rows = shipments.filter((item) =>
         (!route || (route === "sea-den" ? "Seattle → Denver" : "Portland → Boise") === item.values?.route) &&
@@ -30,7 +31,8 @@ export function ShipmentInvestigation({ shipments }: { shipments: readonly Table
         <p role="status" aria-live="polite">{rows.length} shipments</p>
         <Table label="Shipment report" items={rows} columns={columns} selectable="multiple"
             bulkActions={[{ id: "review", label: "Mark for review" }]}
-            renderCell={(column, item) => column.id === "value" ? <data value={item.values?.value}>{item.values?.value}</data> : column.id === "note" ? <span>{item.values?.note}</span> : undefined}
+            onBulkAction={(id, ids) => { if (id === "review") setMarkedIds(previous => new Set([...previous, ...ids])); }}
+            renderCell={(column, item) => column.id === "value" ? <data value={item.values?.value}>{item.values?.value}</data> : column.id === "note" ? <span>{item.values?.note}{markedIds.has(item.id) && " · Flagged for review"}</span> : undefined}
             renderFooterCell={(column, items) => column.id === "name" ? items.length + (items.length === 1 ? " shipment" : " shipments") : column.id === "value" ? items.reduce((total, item) => total + Number(item.values?.value ?? 0), 0).toLocaleString() : null} />
     </section>;
 }`;

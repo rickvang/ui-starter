@@ -47,7 +47,11 @@ test("shipment search, independent filter chips, native selection and summary st
     await page.keyboard.press("Space");
     await expect(page.getByText("1 selected", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Mark for review" }).click();
-    await expect(page.getByRole("status").filter({ hasText: "1 shipments marked for local review." })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: "1 shipment marked for local review." })).toBeVisible();
+    await expect(grid.getByRole("row").filter({ hasText: "SH-1042" })).toContainText("Flagged for review");
+    await page.getByRole("button", { name: "Delivered" }).click();
+    await expect(page.getByText("2 of 4 shipments", { exact: true })).toBeVisible();
+    await expect(grid.getByRole("row").filter({ hasText: "SH-1060" })).not.toContainText("Flagged for review");
 });
 
 test("shipment report error retries successfully without clearing the search query", async ({ page }) => {

@@ -33,6 +33,7 @@ function ShipmentInvestigation() {
     const [delayed, setDelayed] = useState(false);
     const [delivered, setDelivered] = useState(false);
     const [reportState, setReportState] = useState<"ready" | "loading" | "error">("ready");
+    const [markedIds, setMarkedIds] = useState<ReadonlySet<string>>(new Set());
     const [actionResult, setActionResult] = useState("Select shipments to review.");
     const requestId = useRef(0);
 
@@ -63,9 +64,8 @@ function ShipmentInvestigation() {
     const filtered = useMemo(() => shipmentFixture.filter((item) => {
         const matchesText = `${item.name} ${item.status} ${item.values?.note ?? ""}`.toLocaleLowerCase().includes(text.trim().toLocaleLowerCase());
         const matchesRoute = !route || (route === "seattle-denver" ? "Seattle → Denver" : "Portland → Boise") === item.values?.route;
-        const matchesDelayed = !delayed || item.status === "Delayed";
-        const matchesDelivered = !delivered || item.status === "Delivered";
-        return matchesText && matchesRoute && matchesDelayed && matchesDelivered;
+        const matchesStatus = (!delayed && !delivered) || (delayed && item.status === "Delayed") || (delivered && item.status === "Delivered");
+        return matchesText && matchesRoute && matchesStatus;
     }), [text, route, delayed, delivered]);
 
     function retryReport() {
@@ -117,10 +117,14 @@ function ShipmentInvestigation() {
                     selectable="multiple"
                     sortable
                     bulkActions={[{ id: "review", label: "Mark for review" }]}
-                    onBulkAction={(id, ids) => { if (id === "review") setActionResult(`${ids.length} shipments marked for local review.`); }}
+                    onBulkAction={(id, ids) => {
+                        if (id !== "review") return;
+                        setMarkedIds(previous => new Set([...previous, ...ids]));
+                        setActionResult(ids.length + (ids.length === 1 ? " shipment marked for local review." : " shipments marked for local review."));
+                    }}
                     renderCell={(column, item) => column.id === "value"
                         ? <data value={item.values?.value}>${Number(item.values?.value ?? 0).toLocaleString()}</data>
-                        : column.id === "note" ? <Badge variant="neutral">{item.values?.note}</Badge>
+                        : column.id === "note" ? <span className="flex flex-wrap items-center gap-spacing-02">{item.values?.note}{markedIds.has(item.id) && <Badge variant="warning">Flagged for review</Badge>}</span>
                         : column.id === "status" ? <Badge variant={item.statusVariant}>{item.status}</Badge>
                         : undefined}
                     renderFooterCell={(column, items) => column.id === "name"

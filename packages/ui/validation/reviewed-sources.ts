@@ -81,7 +81,7 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/modules/table/stories/find.stories.tsx": "6a121d4906ac3c37b24a91860f553e3f070994e2157696e37cf6cfeec13d972c",
     "src/components/modules/table/stories/overview.stories.tsx": "f5f83ff22904756a801976a91c31fd497213b61395997dc871321b5f0bf4cca4",
     "src/components/modules/table/stories/select-and-act.stories.tsx": "d6d606272cb896fd3612929e4dcc516fb2b63be14df78d2485d0078c59cae59e",
-    "src/components/modules/table/stories/shipment-investigation.stories.tsx": "d1bcad6f7b88f1f2e742b2a18dd7777330f32510f1cf9242e94a3ba0803de685",
+    "src/components/modules/table/stories/shipment-investigation.stories.tsx": "00ee82e14c9047277bf463f868f528143acee80f01bf9a7526228945d3386b80",
     "src/components/modules/table/stories/wide-and-sticky.stories.tsx": "4bb1e1cf25ad8788297b729f31abd4f8ed6142ee3de10b345766bbf96738b98c",
     "src/components/modules/table/table-menu.tsx": "077b3356497a618a46594ab5654eb5ba7a6bcab4fa015e05935ab0990b0e38a1",
     "src/components/modules/table/table-parts.tsx": "5312f549bac6e60227826f29a7bad5dae577c4a94c9ef6dfa29c3e763f679568",
