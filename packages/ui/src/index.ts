@@ -116,3 +116,11 @@ export { DateRangeField } from "./components/modules/date-range-field";
 export type { DateRange, DateRangeFieldProps } from "./components/modules/date-range-field";
 export { SplitButton } from "./components/navigation/split-button";
 export type { SplitButtonProps } from "./components/navigation/split-button";
+
+
+export { Combobox } from "./components/base/combobox";
+export type { ComboboxOption, ComboboxProps } from "./components/base/combobox";
+export { FilterChip } from "./components/base/filter-chip";
+export type { FilterChipProps } from "./components/base/filter-chip";
+export { ValueTokens } from "./components/base/value-tokens";
+export type { ValueTokenItem, ValueTokensProps } from "./components/base/value-tokens";
