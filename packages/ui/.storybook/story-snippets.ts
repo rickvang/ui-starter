@@ -683,39 +683,106 @@ export const inlineEditSnippet = patternSnippet(
 
 export const wizardSnippet = `${catalogSetupSnippet}
 import { useState } from "react";
-import { Button, Steps, TextField } from "@ui-starter/ui";
+import { Button, Select, Steps, TextField } from "@ui-starter/ui";
+
+const steps = ["Name", "Access", "Review"] as const;
 
 export function CreateProjectWizard() {
-    const [current, setCurrent] = useState(0);
+    const [step, setStep] = useState(0);
 
     return (
-        <section className="flex max-w-md flex-col gap-spacing-04">
-            <Steps current={current} items={["Project", "Members"]} />
-            {current === 0 ? <TextField label="Project name" /> : <p>Choose the project members.</p>}
-            <Button onClick={() => setCurrent((step) => Math.min(step + 1, 1))} disabled={current === 1}>
-                Continue
-            </Button>
-        </section>
+        <div className="flex max-w-md flex-col gap-spacing-05">
+            <Steps items={steps} current={step} />
+            {step === 0 ? (
+                <TextField label="Project name" defaultValue="Studio" hint="Later access depends on this name." />
+            ) : step === 1 ? (
+                <Select label="Who can open it" defaultValue="owners" options={[{ value: "owners", label: "Owners" }, { value: "members", label: "Members" }]} />
+            ) : (
+                <p className="text-sm text-ink">Studio is visible to owners. Review before saving.</p>
+            )}
+            <div className="flex gap-spacing-03">
+                <Button variant="secondary" disabled={step === 0} onClick={() => setStep((current) => Math.max(current - 1, 0))}>
+                    Back
+                </Button>
+                <Button disabled={step === 2} onClick={() => setStep((current) => Math.min(current + 1, 2))}>
+                    Next
+                </Button>
+            </div>
+        </div>
     );
 }`;
 
-export const onboardingSnippet = wizardSnippet;
+export const onboardingSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { Button, Steps, TextField } from "@ui-starter/ui";
 
-export const taskManagementSnippet = patternSnippet(
-    "Table, type TableColumn, type TableItem",
-    `<>{(() => {
-    const columns: TableColumn[] = [
-    { id: "name", header: "Name", kind: "name" },
-    { id: "status", header: "Status", kind: "status" },
-];
-const tasks: TableItem[] = [
-    { id: "1", name: "Review", status: "Open", statusVariant: "warning" },
+const steps = ["Workspace", "Invite", "Done"] as const;
+
+export function WorkspaceOnboarding() {
+    const [step, setStep] = useState(0);
+
+    return (
+        <div className="flex max-w-md flex-col gap-spacing-05">
+            <Steps items={steps} current={step} />
+            {step === 0 ? (
+                <TextField label="Workspace name" defaultValue="North" hint="People see this name when they join." />
+            ) : step === 1 ? (
+                <TextField label="Email" placeholder="name@north.com" hint="You can skip this and invite someone later." />
+            ) : (
+                <p className="text-sm text-ink">North is ready. Open the workspace, or go back to send an invite.</p>
+            )}
+            <div className="flex gap-spacing-03">
+                {step === 0 ? null : <Button variant="secondary" onClick={() => setStep((current) => Math.max(current - 1, 0))}>Back</Button>}
+                {step === 2 ? (
+                    <Button onClick={() => setStep(0)}>Start again</Button>
+                ) : (
+                    <Button onClick={() => setStep((current) => Math.min(current + 1, 2))}>{step === 1 ? "Finish" : "Next"}</Button>
+                )}
+            </div>
+        </div>
+    );
+}`;
+
+export const taskManagementSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { Badge, Button, DetailCard, Layout, Menu, Table, type TableItem } from "@ui-starter/ui";
+
+const tasks: readonly TableItem[] = [
+    { id: "alex", name: "Alex Kim needs a review", status: "Review", statusVariant: "warning" },
+    { id: "jordan", name: "Jordan Lee accepted the invite", status: "Active", statusVariant: "success" },
+    { id: "billing", name: "Billing access", status: "Blocked", statusVariant: "danger" },
 ];
 
-return <Table label="Tasks" items={tasks} columns={columns} />;
-})()}</>`,
-    "TaskBoardTable",
-);
+export function TaskQueue() {
+    const [task, setTask] = useState("alex");
+
+    return (
+        <Layout
+            header={<span className="font-semibold text-ink">Studio</span>}
+            sider={<Menu className="w-full" items={[{ value: "projects", label: "Projects" }, { value: "members", label: "Members" }]} defaultValue="projects" />}
+            siderPlacement="full-height"
+        >
+            <div className="flex flex-col gap-spacing-04">
+                <div className="flex gap-spacing-03">
+                    <Badge variant="success">3 active</Badge>
+                    <Badge variant="warning">1 review</Badge>
+                </div>
+                <Table label="Tasks" items={tasks} value={task} onValueChange={setTask} />
+                {task === "billing" ? (
+                    <div className="flex max-w-sm flex-col items-start gap-spacing-03">
+                        <h3 className="text-sm font-semibold text-ink">You do not have access</h3>
+                        <p className="text-sm text-muted">Ask an owner to add you to billing.</p>
+                        <Button variant="secondary" onClick={() => setTask("alex")}>Back to the queue</Button>
+                    </div>
+                ) : (
+                    <DetailCard title={task === "jordan" ? "Jordan Lee" : "Alex Kim"} status={task === "jordan" ? "Active" : "Review"} statusVariant={task === "jordan" ? "success" : "warning"} action={<Button>Open</Button>}>
+                        <p className="text-sm text-ink">{task === "jordan" ? "The invite was accepted." : "This review is waiting on an owner."}</p>
+                    </DetailCard>
+                )}
+            </div>
+        </Layout>
+    );
+}`;
 
 export const planningSnippet = `${catalogSetupSnippet}
 import { useState } from "react";
@@ -734,25 +801,154 @@ export function PlanningSource() {
     );
 }`;
 
-export const visualizationPageSnippet = patternSnippet(
-    "Menu, Shell",
-    `<Shell
-    frame="side-header"
-    product={<span>North</span>}
-    navigation={<Menu items={[{ value: "insights", label: "Insights" }]} defaultValue="insights" />}
-    settings={<button type="button">Settings</button>}
-    header={<header>North insights</header>}
-    help={null}
-    user={null}
->
-    <main className="p-spacing-05">Charts and project trends</main>
-</Shell>`,
-    "InsightsPage",
-);
+export const visualizationPageSnippet = `${catalogSetupSnippet}
+import { Layout, Select } from "@ui-starter/ui";
 
-export const navigatingDomainsSnippet = shellSnippet;
+const week = [
+    { label: "Mon", height: "h-spacing-07" },
+    { label: "Tue", height: "h-spacing-09" },
+    { label: "Wed", height: "h-spacing-11" },
+    { label: "Thu", height: "h-spacing-08" },
+    { label: "Fri", height: "h-spacing-10" },
+] as const;
 
-export const switchingOrganizationsSnippet = shellSnippet;
+export function MembersVisualizationPage() {
+    return (
+        <Layout header={<span className="font-semibold text-ink">Members</span>}>
+            <div className="flex flex-col gap-spacing-04">
+                <div className="grid grid-cols-3 gap-spacing-03">
+                    <div className="rounded-lg border border-line bg-surface p-spacing-04">
+                        <p className="text-xs text-muted">Active</p>
+                        <p className="text-lg font-semibold text-ink">24</p>
+                    </div>
+                    <div className="rounded-lg border border-line bg-surface p-spacing-04">
+                        <p className="text-xs text-muted">In review</p>
+                        <p className="text-lg font-semibold text-ink">3</p>
+                    </div>
+                    <div className="rounded-lg border border-line bg-surface p-spacing-04">
+                        <p className="text-xs text-muted">Invited</p>
+                        <p className="text-lg font-semibold text-ink">8</p>
+                    </div>
+                </div>
+                <Select label="Range" defaultValue="week" options={[{ value: "week", label: "This week" }, { value: "month", label: "This month" }]} />
+                <div className="rounded-lg border border-line bg-surface p-spacing-04">
+                    <div className="flex h-spacing-11 items-end gap-spacing-03">
+                        {week.map((day) => (
+                            <div key={day.label} className="flex flex-col items-center gap-spacing-02">
+                                <div className={"w-spacing-07 bg-accent " + day.height} />
+                                <span className="text-xs text-muted">{day.label}</span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </Layout>
+    );
+}`;
+
+export const navigatingDomainsSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { Badge, Button, Menu, Shell, ShellBar, shellDomainHelp } from "@ui-starter/ui";
+
+const domains = [
+    { value: "projects", label: "Projects" },
+    { value: "members", label: "Members" },
+    { value: "billing", label: "Billing" },
+] as const;
+type Domain = (typeof domains)[number]["value"];
+
+function isDomain(value: string): value is Domain {
+    return value === "projects" || value === "members" || value === "billing";
+}
+
+export function NavigatingDomains() {
+    const [domain, setDomain] = useState<Domain>("projects");
+    const current = domains.find((item) => item.value === domain)?.label ?? "Projects";
+    const help = shellDomainHelp(domain);
+
+    return (
+        <Shell
+            product={<span className="px-spacing-04 font-semibold text-ink">North</span>}
+            navigation={<Menu items={domains} value={domain} onValueChange={(value) => { if (isDomain(value)) setDomain(value); }} />}
+            settings={<Button variant="ghost">Settings</Button>}
+            header={<ShellBar title={current} helpTitle={help.title} helpBody={help.body} name="Alex Kim" />}
+            help={null}
+            user={null}
+        >
+            {domain === "projects" ? (
+                <div className="flex max-w-md flex-col items-start gap-spacing-03">
+                    <h2 className="text-lg font-semibold text-ink">Studio</h2>
+                    <p className="text-sm text-ink">One open project. Invite the people who work on it.</p>
+                </div>
+            ) : domain === "members" ? (
+                <div className="flex max-w-md items-center justify-between gap-spacing-03 rounded-sm bg-selected px-spacing-03 py-spacing-02">
+                    <span className="font-medium text-ink">Alex Kim</span>
+                    <Badge variant="success">Active</Badge>
+                </div>
+            ) : (
+                <div className="flex max-w-md flex-col items-start gap-spacing-03">
+                    <h2 className="text-lg font-semibold text-ink">Plan</h2>
+                    <Badge variant="success">Pro</Badge>
+                </div>
+            )}
+        </Shell>
+    );
+}`;
+
+export const switchingOrganizationsSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { Button, Menu, Shell, ShellBar, shellDomainHelp } from "@ui-starter/ui";
+
+const organizations = [
+    { value: "north", label: "North" },
+    { value: "harbor", label: "Harbor" },
+    { value: "field", label: "Field" },
+] as const;
+const domains = [
+    { value: "projects", label: "Projects" },
+    { value: "members", label: "Members" },
+    { value: "billing", label: "Billing" },
+] as const;
+type Organization = (typeof organizations)[number]["value"];
+type Domain = (typeof domains)[number]["value"];
+
+function isOrganization(value: string): value is Organization {
+    return value === "north" || value === "harbor" || value === "field";
+}
+
+function isDomain(value: string): value is Domain {
+    return value === "projects" || value === "members" || value === "billing";
+}
+
+export function SwitchingOrganizations() {
+    const [organization, setOrganization] = useState<Organization>("north");
+    const [domain, setDomain] = useState<Domain>("projects");
+    const current = domains.find((item) => item.value === domain)?.label ?? "Projects";
+    const help = shellDomainHelp(domain);
+
+    return (
+        <Shell
+            product={(
+                <label className="flex flex-col gap-spacing-01 text-xs text-muted">
+                    Organization
+                    <select value={organization} onChange={(event) => { if (isOrganization(event.target.value)) setOrganization(event.target.value); }}>
+                        {organizations.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+                    </select>
+                </label>
+            )}
+            navigation={<Menu items={domains} value={domain} onValueChange={(value) => { if (isDomain(value)) setDomain(value); }} />}
+            settings={<Button variant="ghost">Settings</Button>}
+            header={<ShellBar title={current} helpTitle={help.title} helpBody={help.body} name="Alex Kim" />}
+            help={null}
+            user={null}
+        >
+            <main className="flex max-w-md flex-col gap-spacing-03">
+                <h2 className="text-lg font-semibold text-ink">{organization}</h2>
+                <p className="text-sm text-ink">{domain === "projects" ? "Open projects in this organization." : domain === "members" ? "Members in this organization." : "This organization's plan."}</p>
+            </main>
+        </Shell>
+    );
+}`;
 
 export const productSettingsSnippet = `${catalogSetupSnippet}
 import { useState } from "react";
