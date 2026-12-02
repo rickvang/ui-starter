@@ -10,15 +10,21 @@ function AppointmentWindowDemo() {
     const [dates, setDates] = useState<DateRange>({ start: "2026-03-08", end: "2026-03-09" });
     const [startTime, setStartTime] = useState("23:30");
     const [endTime, setEndTime] = useState("00:30");
-    const [ready, setReady] = useState(false);
+    const [confirmed, setConfirmed] = useState<{ dates: DateRange; startTime: string; endTime: string } | null>(null);
     const [startedAt, setStartedAt] = useState<number>();
     const reversed = Boolean(dates.start && dates.end && startTime && endTime && `${dates.end}T${endTime}` < `${dates.start}T${startTime}`);
 
     function confirm(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         if (!dates.start || !dates.end || reversed) return;
-        setReady(true);
+        setConfirmed({ dates: { ...dates }, startTime, endTime });
+        setStartedAt(undefined);
     }
+
+    const draftChanged = Boolean(confirmed && (
+        confirmed.dates.start !== dates.start || confirmed.dates.end !== dates.end ||
+        confirmed.startTime !== startTime || confirmed.endTime !== endTime
+    ));
 
     return (
         <section className="mx-auto flex max-w-3xl flex-col gap-spacing-05">
@@ -35,9 +41,10 @@ function AppointmentWindowDemo() {
                 <p className="text-xs text-muted">Dates and times stay local wall-clock values. Resolve time-zone and daylight-saving rules when your app creates a real booking.</p>
                 <Button type="submit" disabled={!dates.start || !dates.end || reversed}>Confirm appointment window</Button>
             </form>
-            {ready ? (
+            {confirmed ? (
                 <div className="flex flex-col gap-spacing-03">
-                    <p role="status" className="text-sm font-medium text-ink">Appointment window is ready locally: {dates.start} {startTime} to {dates.end} {endTime}.</p>
+                    <p role="status" className="text-sm font-medium text-ink">Confirmed appointment window: {confirmed.dates.start} {confirmed.startTime} to {confirmed.dates.end} {confirmed.endTime}.</p>
+                    {draftChanged ? <p className="text-sm text-muted">The draft has changed. Confirm it to update this window.</p> : null}
                     {startedAt === undefined
                         ? <Button variant="secondary" onClick={() => setStartedAt(Date.now())}>Start preparation timer</Button>
                         : <Timer label="Preparation time" mode="elapsed" startedAt={startedAt} warningAtMs={30 * 60 * 1000} />}

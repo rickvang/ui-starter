@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from "react";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { Button } from "../base/button";
 import type { DateRange } from "./date-range-field";
@@ -143,20 +143,18 @@ function monthIsAfter(value: string, boundary: string) {
     return monthStart(value) > monthStart(boundary);
 }
 
+function monthCells(value: string, firstDay: number) {
+    const offset = (dateForKey(monthStart(value)).getUTCDay() - firstDay + 7) % 7;
+    const start = addDays(monthStart(value), -offset);
+    return Array.from({ length: 42 }, (_, index) => addDays(start, index));
+}
+
 /** A controlled locale-aware date-only calendar with single, multiple, and range selection. */
 export function Calendar(props: CalendarProps) {
     const locale = props.locale ?? "en-US";
     const today = getTodayKey();
     const selected = selectedDate(props);
-    const initialFocus = parseDateKey(selected ?? "") ? selected! : parseDateKey(props.initialMonth ?? "") ? props.initialMonth! : today;
-    const [viewMonth, setViewMonth] = useState(() => monthStart(initialFocus));
-    const [focusedDate, setFocusedDate] = useState(initialFocus);
-    const dayButtons = useRef(new Map<string, HTMLButtonElement>());
-    const selectionId = useId();
-    const monthFormat = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" });
-    const monthDate = dateForKey(viewMonth);
-    const monthLabel = monthFormat.format(monthDate);
-    const weekInfo = getLocaleMetadata(locale);
+    const requestedFocus = parseDateKey(selected ?? "") ? selected! : parseDateKey(props.initialMonth ?? "") ? props.initialMonth! : today;
     const disabledSet = new Set(props.disabledDates ?? []);
 
     function isDisabled(date: string) {
@@ -169,37 +167,83 @@ export function Calendar(props: CalendarProps) {
         );
     }
 
-    function focusDate(date: string) {
-        if (isDisabled(date)) return;
-        setFocusedDate(date);
-        setViewMonth(monthStart(date));
-        window.requestAnimationFrame(() => dayButtons.current.get(date)?.focus());
-    }
-
     function findEnabledDate(date: string, direction: number, maxSteps = 3660) {
         let candidate = date;
         for (let step = 0; step <= maxSteps; step += 1) {
+            if ((props.minDate && candidate < props.minDate) || (props.maxDate && candidate > props.maxDate)) return undefined;
             if (!isDisabled(candidate)) return candidate;
             candidate = addDays(candidate, direction);
         }
         return undefined;
     }
 
-    function findEnabledInMonth(date: string, direction: number) {
-        const targetMonth = monthStart(date);
-        let candidate = date;
-        for (let step = 0; step < 31 && candidate.slice(0, 7) === targetMonth.slice(0, 7); step += 1) {
-            if (!isDisabled(candidate)) return candidate;
-            candidate = addDays(candidate, direction);
+    function findNearestEnabledDate(date: string) {
+        let origin = parseDateKey(date) ? date : today;
+        if (props.minDate && origin < props.minDate) origin = props.minDate;
+        if (props.maxDate && origin > props.maxDate) origin = props.maxDate;
+        if ((props.minDate && props.maxDate && props.minDate > props.maxDate)) return undefined;
+        if (!isDisabled(origin)) return origin;
+        for (let distance = 1; distance <= 3660; distance += 1) {
+            const after = addDays(origin, distance);
+            if ((!props.maxDate || after <= props.maxDate) && !isDisabled(after)) return after;
+            const before = addDays(origin, -distance);
+            if ((!props.minDate || before >= props.minDate) && !isDisabled(before)) return before;
         }
         return undefined;
     }
 
-    function changeMonth(date: string, direction: number) {
-        const target = addMonths(date, direction);
+    const initialFocus = findNearestEnabledDate(requestedFocus) ?? requestedFocus;
+    const requestedMonthOutsideBounds = Boolean((props.minDate && requestedFocus < props.minDate) || (props.maxDate && requestedFocus > props.maxDate));
+    const initialViewMonth = monthStart(requestedMonthOutsideBounds ? initialFocus : requestedFocus);
+    const [viewMonth, setViewMonth] = useState(() => initialViewMonth);
+    const [focusedDate, setFocusedDate] = useState(initialFocus);
+    const dayButtons = useRef(new Map<string, HTMLButtonElement>());
+    const previousButton = useRef<HTMLButtonElement>(null);
+    const nextButton = useRef<HTMLButtonElement>(null);
+    const selectionId = useId();
+    const monthFormat = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" });
+    const monthDate = dateForKey(viewMonth);
+    const monthLabel = monthFormat.format(monthDate);
+    const weekInfo = getLocaleMetadata(locale);
+    function focusDate(date: string, month = monthStart(date)) {
+        if (isDisabled(date)) return;
+        setFocusedDate(date);
+        setViewMonth(month);
+        window.requestAnimationFrame(() => dayButtons.current.get(date)?.focus());
+    }
+
+    function findEnabledInMonth(date: string) {
+        const parts = parseDateKey(date);
+        if (!parts) return undefined;
+        for (let distance = 0; distance < daysInMonth(parts.year, parts.month); distance += 1) {
+            const afterDay = parts.day + distance;
+            const beforeDay = parts.day - distance;
+            const candidates = distance === 0 ? [parts.day] : [afterDay, beforeDay];
+            for (const day of candidates) {
+                if (day < 1 || day > daysInMonth(parts.year, parts.month)) continue;
+                const candidate = toDateKey({ ...parts, day });
+                if (!isDisabled(candidate)) return candidate;
+            }
+        }
+        return undefined;
+    }
+
+    function changeMonth(direction: number, preferredDay = Number(focusedDate.slice(8, 10))) {
+        const target = addMonths(viewMonth, direction);
         if ((props.minDate && monthIsBefore(target, props.minDate)) || (props.maxDate && monthIsAfter(target, props.maxDate))) return;
-        const available = findEnabledInMonth(target, direction || 1);
-        if (available) focusDate(available);
+        const parts = parseDateKey(target)!;
+        const preferred = toDateKey({ ...parts, day: Math.min(preferredDay || 1, daysInMonth(parts.year, parts.month)) });
+        setViewMonth(target);
+        const cells = monthCells(target, weekInfo.firstDay);
+        const available = findEnabledInMonth(preferred) ?? cells
+            .filter((date) => !isDisabled(date))
+            .sort((left, right) => Math.abs(Date.parse(`${left}T00:00:00Z`) - Date.parse(`${preferred}T00:00:00Z`)) - Math.abs(Date.parse(`${right}T00:00:00Z`) - Date.parse(`${preferred}T00:00:00Z`)))[0];
+        if (available) {
+            setFocusedDate(available);
+            window.requestAnimationFrame(() => dayButtons.current.get(available)?.focus());
+        } else {
+            window.requestAnimationFrame(() => (direction > 0 ? nextButton.current : previousButton.current)?.focus());
+        }
     }
 
     function handleDayKeyDown(event: KeyboardEvent<HTMLButtonElement>, date: string) {
@@ -252,10 +296,11 @@ export function Calendar(props: CalendarProps) {
         event.preventDefault();
         if (!target) return;
         const monthJump = event.key === "PageUp" || event.key === "PageDown";
-        if (monthJump && ((props.minDate && monthIsBefore(target, props.minDate)) || (props.maxDate && monthIsAfter(target, props.maxDate)))) return;
-        const enabled = monthJump
-            ? findEnabledInMonth(target, direction)
-            : findEnabledDate(target, direction, event.key === "Home" || event.key === "End" ? 6 : 3660);
+        if (monthJump) {
+            changeMonth(direction * (event.shiftKey ? 12 : 1), Number(date.slice(8, 10)));
+            return;
+        }
+        const enabled = findEnabledDate(target, direction, event.key === "Home" || event.key === "End" ? 6 : 3660);
         if (enabled) focusDate(enabled);
     }
 
@@ -308,10 +353,14 @@ export function Calendar(props: CalendarProps) {
         return props.value ? `Selected ${localizedDate(props.value, locale)}.` : "No date selected.";
     }
 
-    const firstDay = dateForKey(viewMonth).getUTCDay();
-    const offset = (firstDay - weekInfo.firstDay + 7) % 7;
-    const gridStart = addDays(viewMonth, -offset);
-    const cells = Array.from({ length: 42 }, (_, index) => addDays(gridStart, index));
+    const cells = monthCells(viewMonth, weekInfo.firstDay);
+    const enabledCells = cells.filter((date) => !isDisabled(date));
+    const rovingDate = enabledCells.includes(focusedDate)
+        ? focusedDate
+        : enabledCells.sort((left, right) => Math.abs(Date.parse(`${left}T00:00:00Z`) - Date.parse(`${focusedDate}T00:00:00Z`)) - Math.abs(Date.parse(`${right}T00:00:00Z`) - Date.parse(`${focusedDate}T00:00:00Z`)))[0];
+    useEffect(() => {
+        if (rovingDate && rovingDate !== focusedDate) setFocusedDate(rovingDate);
+    }, [focusedDate, rovingDate]);
     const weekStarts = Array.from({ length: 7 }, (_, index) => addDays("2023-01-01", (weekInfo.firstDay + index) % 7));
     const shortWeekday = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
     const longWeekday = new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" });
@@ -321,9 +370,9 @@ export function Calendar(props: CalendarProps) {
     return (
         <section aria-label={props.label} dir={weekInfo.direction} className={cx("flex w-full max-w-xl flex-col gap-spacing-04", props.className)}>
             <div className="flex items-center justify-between gap-spacing-03">
-                <Button variant="secondary" size="dense" aria-label="Previous month" disabled={previousDisabled} onClick={() => changeMonth(focusedDate, -1)}>Previous</Button>
+                <Button ref={previousButton} variant="secondary" size="dense" aria-label="Previous month" disabled={previousDisabled} onClick={() => changeMonth(-1)}>Previous</Button>
                 <h2 aria-live="polite" aria-atomic="true" className="text-base font-semibold text-ink">{monthLabel}</h2>
-                <Button variant="secondary" size="dense" aria-label="Next month" disabled={nextDisabled} onClick={() => changeMonth(focusedDate, 1)}>Next</Button>
+                <Button ref={nextButton} variant="secondary" size="dense" aria-label="Next month" disabled={nextDisabled} onClick={() => changeMonth(1)}>Next</Button>
             </div>
             <div role="grid" aria-label={monthLabel} aria-describedby={selectionId} className="grid grid-cols-7 gap-spacing-01">
                 <div role="row" className="contents">
@@ -353,7 +402,7 @@ export function Calendar(props: CalendarProps) {
                                         aria-current={date === today ? "date" : undefined}
                                         aria-disabled={isDisabled(date) || undefined}
                                         disabled={isDisabled(date)}
-                                        tabIndex={date === focusedDate && !isDisabled(date) ? 0 : -1}
+                                        tabIndex={date === rovingDate ? 0 : -1}
                                         onFocus={() => setFocusedDate(date)}
                                         onClick={() => {
                                             focusDate(date);

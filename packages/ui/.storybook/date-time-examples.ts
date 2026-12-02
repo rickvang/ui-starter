@@ -40,6 +40,31 @@ export function SelectReviewDays() {
     return <Calendar label="Review days" locale="en-GB" selectionMode="multiple" value={dates} onChange={setDates} disabledDates={["2024-02-14"]} />;
 }`;
 
+export const rtlCalendarSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { Button, Calendar } from "@ui-starter/ui";
+
+export function RtlAvailabilityCalendar() {
+    const [selected, setSelected] = useState("2024-02-15");
+    const [marchUnavailable, setMarchUnavailable] = useState(false);
+    return <section className="grid justify-items-start gap-spacing-03">
+        <Button variant="secondary" onClick={() => setMarchUnavailable((closed) => !closed)}>
+            {marchUnavailable ? "Restore March availability" : "Make March unavailable"}
+        </Button>
+        <Calendar label="RTL availability" locale="ar-SA" initialMonth="2024-02-01" value={selected} onChange={setSelected}
+            minDate="2024-01-01" maxDate="2024-04-30"
+            isDateDisabled={(date) => date.startsWith("2024-02") || (marchUnavailable && date.startsWith("2024-03"))} />
+    </section>;
+}`;
+
+export const boundedInitialCalendarSnippet = `${catalogSetupSnippet}
+import { Calendar } from "@ui-starter/ui";
+
+export function ReviewDateOutsideBounds() {
+    return <Calendar label="Bounded review date" initialMonth="2023-12-15" value="2023-12-15" onChange={() => undefined}
+        minDate="2024-01-15" maxDate="2024-03-31" />;
+}`;
+
 export const timerSnippet = `${catalogSetupSnippet}
 import { useState } from "react";
 import { Button, Timer } from "@ui-starter/ui";
@@ -69,7 +94,7 @@ export function AppointmentWindow() {
     const [dates, setDates] = useState<DateRange>({ start: "2026-03-08", end: "2026-03-09" });
     const [startTime, setStartTime] = useState("23:30");
     const [endTime, setEndTime] = useState("00:30");
-    const [ready, setReady] = useState(false);
+    const [confirmed, setConfirmed] = useState<{ dates: DateRange; startTime: string; endTime: string } | null>(null);
     const [startedAt, setStartedAt] = useState<number>();
     const reversed = Boolean(dates.start && dates.end && startTime && endTime &&
         dates.end + "T" + endTime < dates.start + "T" + startTime);
@@ -77,8 +102,14 @@ export function AppointmentWindow() {
     function confirm(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         if (!dates.start || !dates.end || reversed) return;
-        setReady(true);
+        setConfirmed({ dates: { ...dates }, startTime, endTime });
+        setStartedAt(undefined);
     }
+
+    const draftChanged = Boolean(confirmed && (
+        confirmed.dates.start !== dates.start || confirmed.dates.end !== dates.end ||
+        confirmed.startTime !== startTime || confirmed.endTime !== endTime
+    ));
 
     return (
         <section className="mx-auto flex max-w-3xl flex-col gap-spacing-05">
@@ -95,9 +126,10 @@ export function AppointmentWindow() {
                 <p className="text-xs text-muted">Dates and times stay local wall-clock values. Resolve time-zone and daylight-saving rules when your app creates a real booking.</p>
                 <Button type="submit" disabled={!dates.start || !dates.end || reversed}>Confirm appointment window</Button>
             </form>
-            {ready ? (
+            {confirmed ? (
                 <div className="flex flex-col gap-spacing-03">
-                    <p role="status" className="text-sm font-medium text-ink">Appointment window is ready locally: {dates.start} {startTime} to {dates.end} {endTime}.</p>
+                    <p role="status" className="text-sm font-medium text-ink">Confirmed appointment window: {confirmed.dates.start} {confirmed.startTime} to {confirmed.dates.end} {confirmed.endTime}.</p>
+                    {draftChanged ? <p className="text-sm text-muted">The draft has changed. Confirm it to update this window.</p> : null}
                     {startedAt === undefined
                         ? <Button variant="secondary" onClick={() => setStartedAt(Date.now())}>Start preparation timer</Button>
                         : <Timer label="Preparation time" mode="elapsed" startedAt={startedAt} warningAtMs={30 * 60 * 1000} />}

@@ -358,7 +358,7 @@ export const expectations = {
         pattern: "calendar-selection",
         components: ["Calendar"],
         evidence: ["src/index.ts", "src/components/modules/calendar.tsx", "src/components/modules/calendar.stories.tsx", "validation/calendar-timer.spec.ts"],
-        explanation: "Calendar supplies controlled single, multiple and range selection, locale-derived weekday order, bounded date-only navigation, and keyboard focus movement. The calendar stories and focused test exercise leap-day and disabled-date edges.",
+        explanation: "Calendar supplies controlled single, multiple and range selection, locale-derived weekday order, bounded date-only navigation, and one enabled roving tab stop when a visible date is available. Stories and focused checks cover leap-day, disabled-month, RTL and out-of-range initial-date edges.",
     },
     "ui-067": {
         pattern: "elapsed-timer",
@@ -369,7 +369,8 @@ export const expectations = {
     "ui-068": {
         pattern: "appointment-window",
         components: [],
-        evidence: ["src/components/patterns/appointment-window.stories.tsx", "validation/calendar-timer.spec.ts"],
-        explanation: "No single export owns an appointment workflow. The local story composes Calendar, DateRangeField, native time TextFields and Timer; a consuming app still owns timezone resolution, availability and booking persistence.",
+        evidence: ["src/components/patterns/appointment-window.stories.tsx", "src/components/templates/overview.stories.tsx", ".storybook/date-time-examples.ts", "validation/calendar-timer.spec.ts"],
+        explanation: "No single export owns an appointment workflow. The local story composes Calendar, DateRangeField, native time TextFields and Timer; the confirmed window remains a snapshot while edits are a separate draft. A consuming app still owns timezone resolution, availability and booking persistence.",
+        watchExports: ["AppointmentWindow"],
     },
 } satisfies Record<CaseId, Expectation>;
