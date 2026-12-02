@@ -348,4 +348,10 @@ export const expectations = {
         evidence: ["src/components/base/radio.tsx","src/components/base/radio.stories.tsx"],
         explanation: "RadioGroup with segmented appearance keeps one named native radio group with arrow keys and disabled options.",
     },
+    "ui-057": {
+        pattern: "conversation",
+        components: ["Conversation"],
+        evidence: ["src/components/modules/conversation.tsx","src/components/patterns/support-conversation.stories.tsx"],
+        explanation: "Conversation provides the transcript, draft composer and status actions. The caller owns messages, delivery, errors and retry, as demonstrated in the local support pattern.",
+    },
 } satisfies Record<CaseId, Expectation>;

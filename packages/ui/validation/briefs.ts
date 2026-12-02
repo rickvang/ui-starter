@@ -65,6 +65,7 @@ export const briefs = [
     { id: "ui-054", task: "Choose a single existing recipient from a long list by typing part of a name. Arrow through suggestions and commit the chosen identity, or leave the previous selection on Escape." },
     { id: "ui-055", task: "Review a shipment’s label and signed receipt at a readable size. Move between the attachments with the keyboard, close the expanded viewer, and return to the opener." },
     { id: "ui-056", task: "Select precisely one reporting interval using an inline strip of two or three labelled options. Arrow keys must change the submitted setting and skip unavailable choices." },
+    { id: "ui-057", task: "Read earlier support messages, send a multiline reply, stop an in-progress response or retry a failed one while keeping an unsent draft and the reader’s place." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -78,6 +79,7 @@ export const patternChoices: readonly string[] = [
     "removable-token", "split-button", "mobile-destination-bar", "table-view-options", "roving-tabs", "checkable-menu",
     "file-selection", "measured-progress", "range-slider", "date-range", "resize-panes", "searchable-value",
     "attachment-review", "segmented-setting",
+    "conversation",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 

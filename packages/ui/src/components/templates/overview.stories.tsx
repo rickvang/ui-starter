@@ -47,6 +47,7 @@ export const Overview: Story = {
                         { title: "A file to import", body: "Use File intake to select, review, cancel, and retry. The application supplies upload or processing." },
                         { title: "People to include", body: "Use Recipient selection to search names, add them once, and remove them before sending." },
                         { title: "Evidence to inspect", body: "Use Review attachments to step through a shipment’s documents. Use Reading content for a report with cited evidence and a delivery log." },
+                        { title: "A support reply", body: "Use Support conversation for a transcript, multiline reply, and local examples of stopping, failing, and retrying a response." },
                         { title: "A reporting window", body: "Use Reporting period to filter deliveries between two inclusive calendar dates." },
                         { title: "Frequent workspace destinations", body: "Use Workspace navigation for a mobile destination bar and a desktop side navigation that preserve real links." },
                         { title: "A path and the work it implies", body: "Use planning. A journey names friction. A story map slices the first release." },

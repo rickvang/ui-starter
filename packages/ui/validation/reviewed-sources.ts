@@ -63,6 +63,7 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/modules/account-screen.tsx": "e1f784adc0b6620b05436a73113c979a57a5900c8b61242418a5e562605f7794",
     "src/components/modules/command-palette.stories.tsx": "e8e16f599784fca0a2ddb2a69b135e75cfc6972805ff9cc6fef9d5b018966bc1",
     "src/components/modules/command-palette.tsx": "41cd07f9a53ce0e22967879c428a7257370a2dd11a4f81ba513b92378d340a94",
+    "src/components/modules/conversation.tsx": "db26d9b1b423e8836c2c6814217c8ea0d4c73310505f4012fc94525500cb90ce",
     "src/components/modules/date-range-field.stories.tsx": "34a744d82ab88ad112cc71b7efa98e6238f683a8c743ce5710b0867fbf5cf78d",
     "src/components/modules/date-range-field.tsx": "311fed336bd7872aa504cc3da272f125bb9e754046f02989cc35a9b6472e5579",
     "src/components/modules/detail-card.stories.tsx": "e0bfe8c6dd1647f9c6bb6054491bec246f60e2de9802f9f78d37d6af8775e5ad",
@@ -102,6 +103,7 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/navigation/tabs.stories.tsx": "96d61ec569d2e3aff3e1b90ba69a969f80e98ad4de840ffa9a222ac828fb9db4",
     "src/components/navigation/tabs.tsx": "647ed5fc78bebeb76f25d4f88b5aa9fa1acda4bfcfa972035297607ff3a6921d",
     "src/components/patterns/review-attachments.stories.tsx": "f69cd4cebe057e0188c7c168400602f223265759f197ec2af22f7dabc7e3099c",
+    "src/components/patterns/support-conversation.stories.tsx": "7b159df7dd0e8d38469cd42c2892157a2013b963fb5e1a5dc376c96681d37ab2",
     "src/components/patterns/wizard.stories.tsx": "a9701b7d536bea7fd29826044813eb096b9fbf73e03c513ab417d48398ae8521",
-    "src/index.ts": "0b316b557a0a7b054769721cef47c10ed2f63e0e7fdd241ac0e26b89b0cacdf1",
+    "src/index.ts": "abe2c10886f8dd63ca456d8b6259032ddc1bd1265d2acee6495f69495e4c8022",
 };
