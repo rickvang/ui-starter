@@ -54,6 +54,8 @@ export const Overview: Story = {
                         { title: "Triage an incident", body: "Use Incident triage to filter the queue and inspect a selected incident beside it or in a mobile sheet." },
                         { title: "A support handoff", body: "Use Support handoff to edit and preview a formatted note, review an attachment, or confirm a dictated draft before sending." },
                         { title: "A support reply", body: "Use Support conversation for a transcript, multiline reply, and local examples of stopping, failing, and retrying a response." },
+                        { title: "A support guide", body: "Use Page guide authoring to add, select, edit, reorder, and preview content blocks. Markdown editing is available through the optional rich-content entry." },
+                        { title: "A message inbox", body: "Use Message inbox to keep a selectable thread list beside the reading pane and preserve a separate reply draft for each conversation." },
                         { title: "A reporting window", body: "Use Reporting period to filter deliveries between two inclusive calendar dates." },
                         { title: "Frequent workspace destinations", body: "Use Workspace navigation for a mobile destination bar and a desktop side navigation that preserve real links." },
                         { title: "A path and the work it implies", body: "Use planning. A journey names friction. A story map slices the first release." },

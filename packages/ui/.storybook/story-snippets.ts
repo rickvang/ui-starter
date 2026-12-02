@@ -1297,3 +1297,4 @@ export { dockLabelLayoutSnippet, configurationReviewSnippet, incidentTriageSnipp
 
 export { publicationBoardSnippet } from "./publication-examples";
 export { repositoryReviewSnippet } from "./repository-review-examples";
+export { pageGuideSnippet, messageInboxSnippet } from "./rich-workflow-examples";

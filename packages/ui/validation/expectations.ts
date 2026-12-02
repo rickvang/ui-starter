@@ -397,4 +397,18 @@ export const expectations = {
         watchExports: ["RepositoryReview"],
         explanation: "Repository Review is a copy-and-adapt story composition. Tree owns the keyboard hierarchy, Table displays a caller-prepared one-level directory report, and Splitter resizes the inspector; recursive search pruning, sibling ordering, rollups and repository state belong to the consuming app.",
     },
+    "ui-081": {
+        pattern: "page-guide-authoring",
+        components: [],
+        evidence: ["src/components/patterns/page-guide-authoring.stories.tsx", ".storybook/rich-workflow-examples.ts", "src/optional/rich-content/index.ts", "src/optional/rich-content/markdown-note-editor.tsx", "src/optional/rich-content/markdown-note.tsx"],
+        explanation: "Page Guide Authoring is an application-owned composition: the story owns block state and ordering, while MarkdownNoteEditor preserves and edits source and MarkdownNote renders the preview. The optional rich-content exports do not own block selection or page-builder behavior.",
+        watchExports: ["PageGuideEditor"],
+    },
+    "ui-082": {
+        pattern: "message-inbox",
+        components: [],
+        evidence: ["src/components/patterns/message-inbox.stories.tsx", ".storybook/rich-workflow-examples.ts", "src/components/modules/conversation.tsx", "src/components/layout/splitter.tsx"],
+        explanation: "Message Inbox is an application-owned composition. The story owns the selectable thread list, per-thread drafts and local reply state; Conversation provides a controlled transcript/composer and Splitter provides the adjustable desktop reading pane.",
+        watchExports: ["MessageInbox"],
+    },
 } satisfies Record<CaseId, Expectation>;

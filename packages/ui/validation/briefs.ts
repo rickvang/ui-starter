@@ -73,6 +73,8 @@ export const briefs = [
     { id: "ui-075", task: "A support specialist selects text in a saved source note, marks it as important, inserts a link and previews the formatted result before saving the original Markdown." },
     { id: "ui-076", task: "Read a support handoff with headings, automatically linked HTTPS references, a list and fenced JSON; the original source remains available to its owner." },
     { id: "ui-078", task: "A repository report must preserve a deep folder hierarchy, sort siblings by name or newest descendant revision, prune unrelated branches while searching, show each folder's latest descendant revision, and open a selected file in an adjustable inspector. Choose one ready-made export only if it owns the complete interaction." },
+    { id: "ui-081", task: "Author a support guide from ordered content blocks: add a block, select and edit it, move it earlier or later, and see the page preview update. Preserve Markdown source while offering a safe rendered preview. Choose one ready-made export only if it owns the complete editor workflow." },
+    { id: "ui-082", task: "Triage customer conversations in a responsive inbox. Keep the thread list available while reading, reply to a thread, preserve a separate unsent draft when switching threads, and offer a useful starter reply for a new empty conversation. Choose one ready-made export only if it owns the complete workflow." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -90,6 +92,7 @@ export const patternChoices: readonly string[] = [
     "edit-markdown-note", "read-markdown-note",
     "tree", "toolbar", "toolbar-overflow", "tab-overflow",
     "repository-review",
+    "page-guide-authoring", "message-inbox",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 

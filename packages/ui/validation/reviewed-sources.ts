@@ -1,5 +1,6 @@
 // SHA-256 of each public source cited as current, normalized to LF. Any source drift prompts case review.
 export const reviewedSources: Readonly<Record<string, string>> = {
+    ".storybook/rich-workflow-examples.ts": "899aee58eb4a1796b061cdd9c03770eb189f43688a9d6c2aaa3f30f12439edca",
     "src/components/base/avatar.stories.tsx": "e55d4c0b917eb09cb6baaac64cf8f51f9fd022a9f8f2bc5797ae9b0c35951a02",
     "src/components/base/avatar.tsx": "56ea31a0f4cd224633534113059477237773d1dac0f922db71567373c2e9dbde",
     "src/components/base/badge.stories.tsx": "67085c15f54d40ef9b04f6adca1ea6d403adf5f9997f2c74016200d21a68a3ab",
@@ -108,6 +109,8 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/navigation/tree.tsx": "b353e7f50239c9e7f586092da5b65ac27a4e5544e317421f2092037a907431f0",
     "src/components/navigation/use-measured-overflow.ts": "ad215369b04d49d14fe559bde1283238e7d9adb57182835f6004129cbaacfeed",
     "src/components/patterns/repository-review.stories.tsx": "c01fe2f112b3a57cbf87e861cf8daef13f5185ddc686581226e851e58dc232f0",
+    "src/components/patterns/page-guide-authoring.stories.tsx": "05930c8b8d7f22eaff1c67cd019c448555705185c49d4b6ee2044be71a7c3b2e",
+    "src/components/patterns/message-inbox.stories.tsx": "45961b197fbdb53c6f8ea4dee28933091413f2e720c6103e39ab89de8a3b2185",
     "src/components/patterns/review-attachments.stories.tsx": "f69cd4cebe057e0188c7c168400602f223265759f197ec2af22f7dabc7e3099c",
     "src/components/patterns/support-conversation.stories.tsx": "10cb6eb6006a1902449f27b5db7e5a78a267b23f3f940b564b10966e327b0b9c",
     "src/components/patterns/support-handoff.stories.tsx": "987dcdb60c3b9faedeab0dd6cab402959e9c10f7f2217e91e320be2729b386bf",
