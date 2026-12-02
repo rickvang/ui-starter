@@ -6,7 +6,11 @@ test("author formats a selection, inserts a link and saves the matching original
     const field = page.getByRole("textbox", { name: "Handoff note" });
     await field.fill("North dock");
     await field.evaluate((node: HTMLTextAreaElement) => node.setSelectionRange(0, 5));
-    await page.getByRole("button", { name: "Bold", exact: true }).click();
+    const formatting = page.getByRole("toolbar", { name: "Text formatting" });
+    const bold = formatting.getByRole("button", { name: "Bold", exact: true });
+    await bold.focus(); await bold.press("ArrowRight");
+    await expect(formatting.getByRole("button", { name: "Inline code", exact: true })).toBeFocused();
+    await page.keyboard.press("Home"); await page.keyboard.press("Enter");
     await expect(field).toBeFocused();
     await expect(field).toHaveValue("**North** dock");
     await field.evaluate((node: HTMLTextAreaElement) => node.setSelectionRange(10, 14));

@@ -1,5 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "../../components/base/button";
+import { Toolbar } from "../../components/navigation/toolbar";
 import { TextArea } from "../../components/base/text-area";
 import { MarkdownNote, permittedNoteLink } from "./markdown-note";
 
@@ -74,11 +75,11 @@ export function MarkdownNoteEditor({ label, value, onChange }: MarkdownNoteEdito
                     onClick={() => { setLinkRange(null); setPreview(!preview); }}>
                     {preview ? "Return to editing" : "Preview note"}
                 </Button>
-                {!preview && <div role="group" aria-label="Text formatting" className="flex flex-wrap gap-spacing-02">
-                    <Button variant="ghost" size="dense" onClick={() => wrap("**", "**", "Strong text")}>Bold</Button>
-                    <Button variant="ghost" size="dense" onClick={() => wrap("`", "`", "code")}>Inline code</Button>
-                    <Button variant="ghost" size="dense" onClick={() => { setUrl(""); setLinkError(""); setLinkRange(selection()); }}>Insert link</Button>
-                </div>}
+                {!preview && <Toolbar label="Text formatting" overflowLabel="More formatting" actions={[
+                    { id: "bold", label: "Bold", onSelect: () => wrap("**", "**", "Strong text") },
+                    { id: "code", label: "Inline code", onSelect: () => wrap("`", "`", "code") },
+                    { id: "link", label: "Insert link", onSelect: () => { setUrl(""); setLinkError(""); setLinkRange(selection()); } },
+                ]} />}
             </div>
             {linkRange && <div role="group" aria-label="Insert note link" className="grid gap-spacing-03 rounded-md border border-line p-spacing-03"
                 onKeyDown={(event) => {
