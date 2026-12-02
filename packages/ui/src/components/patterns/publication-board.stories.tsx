@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { docsFromSnippet, publicationBoardSnippet } from "../../../.storybook/story-snippets";
+import { compositionNote, copyableDocs, publicationBoardSnippet } from "../../../.storybook/story-snippets";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Toolbar } from "@ui-starter/ui";
 
@@ -49,4 +49,7 @@ function PublicationBoard() {
 }
 const meta = { title: "Patterns/Publication board", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
-export const MoveWork: StoryObj<typeof meta> = { ...docsFromSnippet(publicationBoardSnippet), render: () => <PublicationBoard /> };
+export const MoveWork: StoryObj<typeof meta> = {
+    parameters: { docs: copyableDocs(publicationBoardSnippet, compositionNote) },
+    render: () => <PublicationBoard />,
+};

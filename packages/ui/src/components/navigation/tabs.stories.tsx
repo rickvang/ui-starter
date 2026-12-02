@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { autodocsComponentParameters } from "../../../.storybook/copyable-snippets";
+import { autodocsComponentParameters, copyableDocs } from "../../../.storybook/copyable-snippets";
 import { docsFromSnippet, libraryExportNote, overflowTabsSnippet, tabsSnippet } from "../../../.storybook/story-snippets";
 import { Switch } from "../base/switch";
 import { DocBullets, DocCodeSection, DocDemo, DocPage, DocRows, DocSection } from "../templates/doc";
@@ -30,6 +30,7 @@ export const Default: Story = {
 
 export const Overflow: Story = {
     name: "Measured overflow",
+    render: (args) => <Tabs {...args} className="w-screen" />,
     args: {
         overflow: true,
         defaultValue: "overview",
@@ -44,6 +45,7 @@ export const Overflow: Story = {
         ],
     },
     ...docsFromSnippet(overflowTabsSnippet),
+    parameters: { layout: "fullscreen", docs: copyableDocs(overflowTabsSnippet, libraryExportNote) },
 };
 
 export const Motion: Story = {

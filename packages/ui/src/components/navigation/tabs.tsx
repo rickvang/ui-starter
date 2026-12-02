@@ -31,6 +31,7 @@ export function Tabs({ items, defaultValue, label = "Sections", className, overf
     const measureRef = useRef<HTMLDivElement>(null);
     const measureOverflowRef = useRef<HTMLButtonElement>(null);
     const lastFocused = useRef<string | "more" | undefined>(undefined);
+    const focusWithinHeader = useRef(false);
     const placed = useRef(false);
     const [indicator, setIndicator] = useState({ x: 0, width: 0 });
     const [travel, setTravel] = useState(false);
@@ -117,10 +118,10 @@ export function Tabs({ items, defaultValue, label = "Sections", className, overf
     useLayoutEffect(() => {
         const activeIsHidden = items.some((item, index) => item.value === lastFocused.current && !visibleSet.has(index));
         const overflowLostFocus = lastFocused.current === "more" && hiddenItems.length === 0;
-        if (activeIsHidden && hiddenItems.length) {
+        if (focusWithinHeader.current && activeIsHidden && hiddenItems.length) {
             lastFocused.current = "more";
             containerRef.current?.querySelector<HTMLButtonElement>('button[aria-haspopup="menu"]')?.focus();
-        } else if (overflowLostFocus) {
+        } else if (focusWithinHeader.current && overflowLostFocus) {
             lastFocused.current = selected?.value;
             focusTab(selected?.value ?? "");
         }
@@ -128,7 +129,16 @@ export function Tabs({ items, defaultValue, label = "Sections", className, overf
 
     return (
         <div className={cx("group flex w-full min-w-0 flex-col gap-spacing-04", className)} data-reduce={reduceMotion ? "true" : undefined}>
-            <div ref={containerRef} className="relative flex w-full min-w-0 items-center gap-spacing-03">
+            <div
+                ref={containerRef}
+                className="relative flex w-full min-w-0 items-center gap-spacing-03"
+                onFocusCapture={() => { focusWithinHeader.current = true; }}
+                onBlurCapture={(event) => {
+                    if (event.relatedTarget instanceof Node && !containerRef.current?.contains(event.relatedTarget)) {
+                        focusWithinHeader.current = false;
+                    }
+                }}
+            >
                 <div ref={listRef} role="tablist" aria-label={label} className={cx("relative flex min-w-0 flex-1 gap-spacing-03 border-b border-line", overflow ? "flex-nowrap" : "flex-wrap")}>
                 <span
                     aria-hidden

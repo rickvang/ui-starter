@@ -390,4 +390,11 @@ export const expectations = {
         evidence: ["src/optional/rich-content/index.ts","src/optional/rich-content/markdown-note.tsx","src/optional/rich-content/note.stories.tsx"],
         explanation: "Import the reader from the optional rich-content entry point. It renders Markdown and uses the library’s syntax roles for JSON.",
     },
+    "ui-078": {
+        pattern: "repository-review",
+        components: [],
+        evidence: ["src/components/patterns/repository-review.stories.tsx", "src/components/navigation/tree.tsx", "src/components/modules/table/table.tsx", "src/components/layout/splitter.tsx", "src/index.ts"],
+        watchExports: ["RepositoryReview"],
+        explanation: "Repository Review is a copy-and-adapt story composition. Tree owns the keyboard hierarchy, Table displays a caller-prepared one-level directory report, and Splitter resizes the inspector; recursive search pruning, sibling ordering, rollups and repository state belong to the consuming app.",
+    },
 } satisfies Record<CaseId, Expectation>;

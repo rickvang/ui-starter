@@ -72,6 +72,7 @@ export const briefs = [
     { id: "ui-061", task: "A long set of peer document-detail tabs should fit a narrow header. Keep one selected tab visible, expose the remaining tabs in an accessible overflow menu, and update the selected panel when one is chosen." },
     { id: "ui-075", task: "A support specialist selects text in a saved source note, marks it as important, inserts a link and previews the formatted result before saving the original Markdown." },
     { id: "ui-076", task: "Read a support handoff with headings, automatically linked HTTPS references, a list and fenced JSON; the original source remains available to its owner." },
+    { id: "ui-078", task: "A repository report must preserve a deep folder hierarchy, sort siblings by name or newest descendant revision, prune unrelated branches while searching, show each folder's latest descendant revision, and open a selected file in an adjustable inspector. Choose one ready-made export only if it owns the complete interaction." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -88,6 +89,7 @@ export const patternChoices: readonly string[] = [
     "conversation",
     "edit-markdown-note", "read-markdown-note",
     "tree", "toolbar", "toolbar-overflow", "tab-overflow",
+    "repository-review",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 

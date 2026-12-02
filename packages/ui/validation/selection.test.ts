@@ -73,6 +73,7 @@ describe("selection cases", () => {
         expect(ids.slice(0, 3)).toEqual([...pilotIds]);
         expect(ids).toContain("ui-041");
         expect(ids).toContain("ui-047");
+        expect(ids).toContain("ui-078");
         expect(Object.keys(expectations)).toEqual(ids);
         expect([...patterns].sort()).toEqual([...patternChoices].sort());
         expect(new Set(patternChoices).size).toBe(patternChoices.length);

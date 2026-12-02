@@ -13,7 +13,7 @@ import {
 
 export { emptyMediaGallerySnippet, mediaGallerySnippet, reviewAttachmentsSnippet, singleMediaGallerySnippet } from "./media-examples";
 
-export { catalogSetupSnippet, compositionNote, drawerCompositionSnippet, libraryExportNote, membersTableSnippet } from "./copyable-snippets";
+export { catalogSetupSnippet, compositionNote, copyableDocs, drawerCompositionSnippet, libraryExportNote, membersTableSnippet } from "./copyable-snippets";
 
 export function docsFromSnippet(code: string) {
     return {
@@ -1296,3 +1296,4 @@ export { noteReadingSnippet, noteEditingSnippet, supportToolsSnippet } from "./n
 export { dockLabelLayoutSnippet, configurationReviewSnippet, incidentTriageSnippet } from "./workbench-examples";
 
 export { publicationBoardSnippet } from "./publication-examples";
+export { repositoryReviewSnippet } from "./repository-review-examples";
