@@ -95,7 +95,7 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/navigation/breadcrumb.stories.tsx": "fd0af0da20a726408f6a6b279e181a147213d1fe263c2b671c497c336500fd35",
     "src/components/navigation/breadcrumb.tsx": "b777f8880c92e1d4d47668bcc1d08e8e81836fb386adec11e790ba76bd8f9edf",
     "src/components/navigation/destination-nav.stories.tsx": "e7fe1665800d405ac05b25b063992a19cd708c4ad1e3d81ea5cfbc06c150c066",
-    "src/components/navigation/destination-nav.tsx": "4d154324014e1b41b50ef554713ec5ffadc04e9975909c25c3f8ecb3dfe41fe4",
+    "src/components/navigation/destination-nav.tsx": "666385f75a44290cefd043e13b7adf437ad06e73329fcdb5e3e6df44ca5194a5",
     "src/components/navigation/menu.stories.tsx": "4f113a266f63aeef2210628a77b65eba8874a84ae83579b000a5b07cd62dc7bf",
     "src/components/navigation/menu.tsx": "f720ec32d870c2e99bda046f475f270dc8ba55284f57d18aebef480301dbec5e",
     "src/components/navigation/pagination.stories.tsx": "8c4b2bc43f2de96569e8287d5fb590435e619a9bc1f6716bb6d078e1c7cbdb08",
@@ -115,7 +115,7 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/patterns/review-attachments.stories.tsx": "f69cd4cebe057e0188c7c168400602f223265759f197ec2af22f7dabc7e3099c",
     "src/components/patterns/support-conversation.stories.tsx": "10cb6eb6006a1902449f27b5db7e5a78a267b23f3f940b564b10966e327b0b9c",
     "src/components/patterns/wizard.stories.tsx": "a9701b7d536bea7fd29826044813eb096b9fbf73e03c513ab417d48398ae8521",
-    "src/components/patterns/workspace-administration.stories.tsx": "8e4faf3b72dc020830d616d0457f83bc6bdf9c0a3fe5b4ea6f2f1304778a9217",
+    "src/components/patterns/workspace-administration.stories.tsx": "b2d3d4832986ca3f5f2d68373afc9e9a723e7afda6be016410e89969876e6a02",
     "src/index.ts": "1caa707351bbc3e601d21345f825621c4a928b9df0520ffccf1e304bc4a5d8e3",
     "validation/menu-navigation.spec.ts": "014c8cfa98c667be8d86875ad220698ad912df08b70f23a03effad7f330f94d7",
 };
