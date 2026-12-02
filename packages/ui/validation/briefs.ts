@@ -57,6 +57,12 @@ export const briefs = [
     { id: "ui-046", task: "In a records table, let people open a popup checklist for optional columns, stage several choices, Apply them, Reset to all columns, or dismiss without applying." },
     { id: "ui-047", task: "A tablist must keep one tab stop and use Left/Right Arrow to move focus and selection between tabs, following the roving-tabindex pattern." },
     { id: "ui-048", task: "On a map, a View options button opens a popup. Keyboard users can toggle two independent map layers, hear each item's checked state, and return focus to the trigger on Escape. The control must work without rendering a table." },
+    { id: "ui-049", task: "A person must choose one or more local files through the native chooser. Show a visible label, allowed file types and an optional error. The application receives the chosen files." },
+    { id: "ui-050", task: "Show a labelled import indicator while the total is unknown, then display how much of a known total has completed." },
+    { id: "ui-051", task: "A keyboard user adjusts a bounded numeric value one step at a time with the arrow keys and hears its value and label." },
+    { id: "ui-052", task: "A report needs two labelled calendar dates. People may select one day for both boundaries; a reversed range must explain the error and prevent form submission." },
+    { id: "ui-053", task: "A person reading a document beside its index needs to give the index more width by dragging or using arrow keys, within caller-supplied limits." },
+    { id: "ui-054", task: "Choose a single existing recipient from a long list by typing part of a name. Arrow through suggestions and commit the chosen identity, or leave the previous selection on Escape." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -68,6 +74,7 @@ export const patternChoices: readonly string[] = [
     "description-list", "detail-card", "data-table", "table-find", "table-selection-actions",
     "table-expansion", "app-shell", "settings-screen", "account-screen", "avatar", "filter-chip",
     "removable-token", "split-button", "mobile-destination-bar", "table-view-options", "roving-tabs", "checkable-menu",
+    "file-selection", "measured-progress", "range-slider", "date-range", "resize-panes", "searchable-value",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 

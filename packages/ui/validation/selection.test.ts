@@ -7,8 +7,8 @@ import { parseAnswers, publicExports, scoreAnswers, validateCatalog } from "./se
 const pilot = getBriefs(true);
 const pilotAnswers = [
     { id: "ui-001", pattern: "single-select", component: "Select", reason: "The native select submits a fixed option." },
-    { id: "ui-002", pattern: "action-menu", component: null, reason: "The disclosure shows strings, and Menu is navigation." },
-    { id: "ui-003", pattern: "command-palette", component: null, reason: "The public entrypoint has no searchable command component." },
+    { id: "ui-002", pattern: "action-menu", component: "ActionMenu", reason: "The menu focuses and invokes its commands." },
+    { id: "ui-003", pattern: "command-palette", component: "CommandPalette", reason: "The dialog searches a list and invokes the chosen command." },
 ];
 
 const wrongControlExamples: readonly { id: CaseId; component: string; reason: string }[] = [
@@ -23,7 +23,7 @@ const wrongControlExamples: readonly { id: CaseId; component: string; reason: st
     { id: "ui-043", component: "Badge", reason: "A plain label has no remove callback or keyboard operation." },
     { id: "ui-044", component: "Button", reason: "One button has no separate secondary-action trigger." },
     { id: "ui-045", component: "Menu", reason: "Menu selects values through buttons but does not render real route links in a fixed mobile bar." },
-    { id: "ui-047", component: "Tabs", reason: "The current tabs have no arrow-key or roving-tabindex behavior." },
+    { id: "ui-047", component: "Steps", reason: "A progress indicator does not switch peer panels with the keyboard." },
     { id: "ui-048", component: "Table", reason: "The column chooser belongs to the table and cannot serve as a standalone map control." },
 ];
 

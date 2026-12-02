@@ -84,3 +84,16 @@ test("buttons, fields and selects use the documented control-height roles", asyn
         }
     }
 });
+
+test("an incident reader can follow cited evidence and reveal the log with the keyboard", async ({ page }) => {
+    await openStory(page, "patterns-reading-content--incident-report");
+    await page.getByRole("link", { name: "entry 04" }).click();
+    await expect(page).toHaveURL(/#dispatch-note$/);
+    const summary = page.locator("summary", { hasText: "View delivery log" });
+    await summary.focus();
+    await summary.press("Enter");
+    const log = page.getByRole("article").locator("details pre code");
+    await expect(log).toBeVisible();
+    await expect(log).toContainText(/10:15\s+pending=0/);
+    await expectWithinViewport(page, "article");
+});

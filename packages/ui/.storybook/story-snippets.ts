@@ -1222,3 +1222,17 @@ export function ReportExport({ onExport }: { onExport: (format: "csv" | "json") 
     return <SplitButton label="Export CSV" menuLabel="Other formats" onAction={() => onExport("csv")}
         items={[{ id: "json", kind: "action", label: "Export JSON", onSelect: () => onExport("json") }]} />;
 }`;
+
+export const readingReportSnippet = `import { Badge } from "@ui-starter/ui";
+
+export function IncidentSummary() {
+    return <article className="space-y-4 text-ink">
+        <Badge variant="success">Resolved</Badge>
+        <h1 className="text-xl font-semibold">Delayed delivery notifications</h1>
+        <p>Closed <time dateTime="2026-12-02">December 2</time>.</p>
+        <blockquote><p>Three updates arrived late.</p><cite><a href="#note">Dispatch handoff</a></cite></blockquote>
+        <section id="note"><h2>Evidence</h2><details><summary>View delivery log</summary>
+            <pre><code>pending=0</code></pre>
+        </details></section>
+    </article>;
+}`;
