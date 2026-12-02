@@ -1291,3 +1291,5 @@ export const controlHeightsSnippet = librarySnippet(
 );
 
 export { noteReadingSnippet, noteEditingSnippet, supportToolsSnippet } from "./note-examples";
+
+export { dockLabelLayoutSnippet, configurationReviewSnippet, incidentTriageSnippet } from "./workbench-examples";
