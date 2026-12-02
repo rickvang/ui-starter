@@ -4,7 +4,7 @@ import { cx } from "../../utils/cx";
 import { type Density, useDensity } from "./density";
 import { Field, fieldDescribedBy } from "./field";
 
-export type FileFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type" | "value"> & {
+export type FileFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type" | "value" | "defaultValue"> & {
     label: string;
     hint?: ReactNode;
     error?: ReactNode;
@@ -14,9 +14,9 @@ export type FileFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size" 
 };
 
 const fileClass: Record<Density, string> = {
-    dense: "min-h-spacing-06 w-full min-w-0 rounded-md border border-line bg-surface text-xs text-ink file:mr-spacing-03 file:h-spacing-06 file:border-0 file:bg-selected file:px-spacing-03 file:text-xs file:font-medium file:text-ink focus-visible:focus-ring disabled:cursor-not-allowed disabled:opacity-50",
-    standard: "min-h-spacing-07 w-full min-w-0 rounded-md border border-line bg-surface text-sm text-ink file:mr-spacing-03 file:h-spacing-07 file:border-0 file:bg-selected file:px-spacing-03 file:text-sm file:font-medium file:text-ink focus-visible:focus-ring disabled:cursor-not-allowed disabled:opacity-50",
-    wide: "min-h-spacing-08 w-full min-w-0 rounded-md border border-line bg-surface text-sm text-ink file:mr-spacing-04 file:h-spacing-08 file:border-0 file:bg-selected file:px-spacing-04 file:text-sm file:font-medium file:text-ink focus-visible:focus-ring disabled:cursor-not-allowed disabled:opacity-50",
+    dense: "h-control-dense w-full min-w-0 rounded-md border border-line bg-surface text-xs text-ink file:mr-spacing-03 file:h-control-dense file:border-0 file:bg-selected file:px-spacing-03 file:text-xs file:font-medium file:text-ink focus-visible:focus-ring disabled:cursor-not-allowed disabled:opacity-50",
+    standard: "h-control-standard w-full min-w-0 rounded-md border border-line bg-surface text-sm text-ink file:mr-spacing-03 file:h-control-standard file:border-0 file:bg-selected file:px-spacing-03 file:text-sm file:font-medium file:text-ink focus-visible:focus-ring disabled:cursor-not-allowed disabled:opacity-50",
+    wide: "h-control-wide w-full min-w-0 rounded-md border border-line bg-surface text-sm text-ink file:mr-spacing-04 file:h-control-wide file:border-0 file:bg-selected file:px-spacing-04 file:text-sm file:font-medium file:text-ink focus-visible:focus-ring disabled:cursor-not-allowed disabled:opacity-50",
 };
 
 /** A native file input with the shared Field label, hint, error, and required behavior. */
