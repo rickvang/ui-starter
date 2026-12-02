@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { getComponentIdFromEntry, getStoryImportPathFromEntry } from "storybook/internal/common";
 import type { ComponentManifest, ComponentsManifest, IndexEntry, StoryDocsPayload } from "storybook/internal/types";
 import ts from "typescript";
+import { consumerExamples, localRenderSource } from "./consumer-examples";
 
 type StoryDocsProvider = (input: { entry: IndexEntry }) => Promise<StoryDocsPayload | undefined>;
 
@@ -108,8 +109,8 @@ function publicExports(indexSource: string, indexPath: string): { byFile: Map<st
     return { byFile, all };
 }
 
-function collectConsumerImports(source: string, storyPath: string, exportsByFile: Map<string, PublicExport[]>, allExports: Map<string, PublicExport>): ConsumerImports {
-    const sourceFile = ts.createSourceFile(storyPath, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+function collectConsumerImports(sourceFile: ts.SourceFile, exportsByFile: Map<string, PublicExport[]>, allExports: Map<string, PublicExport>): ConsumerImports {
+    const storyPath = sourceFile.fileName;
     const imports: ConsumerImports = new Map();
     const add = (moduleName: string, category: "values" | "types", specifier: string) => {
         const bucket = imports.get(moduleName) ?? { values: [], types: [] };
@@ -182,6 +183,7 @@ export async function experimental_manifests(
     const indexPath = resolve(process.cwd(), "src/index.ts");
     const indexTs = await readFile(indexPath, "utf8");
     const { byFile: exportsByFile, all: allExports } = publicExports(indexTs, indexPath);
+    if (!options.manifestEntries?.length) return existing;
     const provider = (await options.presets.apply("experimental_storyDocsProvider", async () => undefined)) as StoryDocsProvider;
     const groupedEntries = new Map<string, IndexEntry[]>();
 
@@ -210,35 +212,46 @@ export async function experimental_manifests(
         if (!component) continue;
 
         const storyById = new Map(component.stories.map((story) => [story.id, story]));
-        const files = new Map<string, IndexEntry>();
+        const files = new Map<string, IndexEntry[]>();
         for (const entry of entries) {
-            const importPath = getStoryImportPathFromEntry(entry);
-            if (importPath && !files.has(importPath)) files.set(importPath, entry);
-            if (!storyById.has(entry.id)) storyById.set(entry.id, { id: entry.id, name: entry.name });
+            const path = getStoryImportPathFromEntry(entry);
+            if (!path) continue;
+            const siblings = files.get(path) ?? [];
+            siblings.push(entry);
+            files.set(path, siblings);
         }
 
         const consumerImports: ConsumerImports = new Map();
-        for (const [importPath, entry] of files) {
-            try {
-                const source = await readFile(resolve(process.cwd(), importPath), "utf8");
-                const fileImports = collectConsumerImports(source, resolve(process.cwd(), importPath), exportsByFile, allExports);
-                for (const [moduleName, names] of fileImports) {
-                    const bucket = consumerImports.get(moduleName) ?? { values: [], types: [] };
-                    bucket.values.push(...names.values);
-                    bucket.types.push(...names.types);
-                    consumerImports.set(moduleName, bucket);
-                }
-            } catch {
-                // The Storybook index remains authoritative for story discovery if a file is unreadable.
+        for (const [importPath, siblings] of files) {
+            // React already extracts the primary CSF file. Ask it only for sibling files it omitted.
+            if (siblings.some((entry) => !storyById.has(entry.id))) {
+                const docs = await provider({ entry: siblings[0] });
+                for (const story of Object.values(docs?.stories ?? {})) storyById.set(story.id, story);
             }
-            try {
-                const docs = await provider({ entry });
-                for (const story of Object.values(docs?.stories ?? {})) {
-                    const existingStory = storyById.get(story.id);
-                    storyById.set(story.id, { ...existingStory, ...story });
+
+            const fullPath = resolve(process.cwd(), importPath);
+            const source = ts.createSourceFile(fullPath, await readFile(fullPath, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+            for (const [moduleName, names] of collectConsumerImports(source, exportsByFile, allExports)) {
+                const bucket = consumerImports.get(moduleName) ?? { values: [], types: [] };
+                bucket.values.push(...names.values);
+                bucket.types.push(...names.types);
+                consumerImports.set(moduleName, bucket);
+            }
+
+            const examples = consumerExamples(source);
+            for (const entry of siblings) {
+                const story = storyById.get(entry.id) ?? { id: entry.id, name: entry.name };
+                const exportName = entry.type === "story" ? entry.exportName : undefined;
+                const example = exportName && examples.get(exportName);
+                const localRender = example ? undefined : localRenderSource(source, story.snippet);
+                const file = `packages/ui/${importPath.replace(/^\.\//, "")}`;
+                const origin = `Story source: \`${file}\`${exportName ? ` (\`${exportName}\`)` : ""}.`;
+                let guidance = origin;
+                if (example || localRender) {
+                    const label = example ? "Consumer example" : "Story implementation (uses the story file’s local fixtures)";
+                    guidance += `\n\n${label}\n\n\`\`\`tsx\n${example || localRender}\n\`\`\`\n\nStorybook render`;
                 }
-            } catch {
-                // Keep the indexed story ID even if static snippet extraction fails.
+                storyById.set(entry.id, { ...story, description: appendDescription(story.description, guidance) });
             }
         }
 
