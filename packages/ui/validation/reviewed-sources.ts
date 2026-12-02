@@ -103,7 +103,7 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/navigation/tabs.stories.tsx": "96d61ec569d2e3aff3e1b90ba69a969f80e98ad4de840ffa9a222ac828fb9db4",
     "src/components/navigation/tabs.tsx": "647ed5fc78bebeb76f25d4f88b5aa9fa1acda4bfcfa972035297607ff3a6921d",
     "src/components/patterns/review-attachments.stories.tsx": "f69cd4cebe057e0188c7c168400602f223265759f197ec2af22f7dabc7e3099c",
-    "src/components/patterns/support-conversation.stories.tsx": "7b159df7dd0e8d38469cd42c2892157a2013b963fb5e1a5dc376c96681d37ab2",
+    "src/components/patterns/support-conversation.stories.tsx": "10cb6eb6006a1902449f27b5db7e5a78a267b23f3f940b564b10966e327b0b9c",
     "src/components/patterns/wizard.stories.tsx": "a9701b7d536bea7fd29826044813eb096b9fbf73e03c513ab417d48398ae8521",
     "src/index.ts": "abe2c10886f8dd63ca456d8b6259032ddc1bd1265d2acee6495f69495e4c8022",
 };

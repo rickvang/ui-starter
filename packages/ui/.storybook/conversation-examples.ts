@@ -1,6 +1,6 @@
 import { catalogSetupSnippet } from "./copyable-snippets";
 
-export const conversationExample = `${catalogSetupSnippet}
+export const conversationSnippet = `${catalogSetupSnippet}
 import { useState } from "react";
 import { Button, Conversation, type ConversationMessage, type ConversationStatus } from "@ui-starter/ui";
 

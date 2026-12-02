@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { autodocsComponentParameters } from "../../../.storybook/copyable-snippets";
-import { conversationExample, docsFromSnippet } from "../../../.storybook/story-snippets";
+import { conversationSnippet, docsFromSnippet } from "../../../.storybook/story-snippets";
 import { Conversation, type ConversationMessage, type ConversationStatus } from "@ui-starter/ui";
 
 const initialMessages: ConversationMessage[] = [
@@ -61,6 +61,6 @@ function ControlledConversationExample() {
 }
 
 export const ControlledExample: Story = {
-    ...docsFromSnippet(conversationExample),
+    ...docsFromSnippet(conversationSnippet),
     render: () => <ControlledConversationExample />,
 };

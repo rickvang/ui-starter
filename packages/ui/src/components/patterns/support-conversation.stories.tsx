@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { compositionNote } from "../../../.storybook/copyable-snippets";
-import { conversationExample, docsFromSnippet } from "../../../.storybook/story-snippets";
+import { conversationSnippet, docsFromSnippet } from "../../../.storybook/story-snippets";
 import { DocCodeSection, DocDemo, DocList, DocPage, DocSection } from "../templates/doc";
 import { Button, Conversation, type ConversationMessage, type ConversationStatus } from "@ui-starter/ui";
 
@@ -96,7 +96,7 @@ function LocalSupportDemo() {
                 </DocDemo>
                 <p className="mt-spacing-03 text-xs text-muted">Local preview only. No network or support service is contacted.</p>
             </DocSection>
-            <DocCodeSection note={compositionNote} code={conversationExample} />
+            <DocCodeSection note={compositionNote} code={conversationSnippet} />
             <DocSection title="What the app controls">
                 <DocList items={[
                     { title: "Messages and draft", body: "The parent supplies transcript messages and decides when a submitted draft is cleared." },
@@ -109,7 +109,7 @@ function LocalSupportDemo() {
 }
 
 export const LocalSupportDemoStory: Story = {
-    ...docsFromSnippet(conversationExample),
+    ...docsFromSnippet(conversationSnippet),
     name: "Local support demo",
     render: () => <LocalSupportDemo />,
 };

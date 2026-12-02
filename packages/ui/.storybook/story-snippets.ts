@@ -1251,4 +1251,4 @@ export function DispatchPeriod() {
     ]} />;
 }`;
 
-export { conversationExample } from "./conversation-examples";
+export { conversationSnippet } from "./conversation-examples";
