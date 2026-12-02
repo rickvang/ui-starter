@@ -50,6 +50,12 @@ Run `bun run validate:ui` from the repository root.
 
 ### Checking a component choice
 
+Before writing code, use the live Storybook MCP catalog to find candidates: call `docs-list` with `withStoryIds: true`, then look up a promising component/group with `docs-show` and inspect the exact example with `docs-show-story`. Use canonical story IDs from the running Storybook index; a title can contain several stories. Compare package import examples with `packages/ui/src/index.ts`. A story composition is useful guidance to adapt, but it is not a public package export. If the catalog has no ready-made export for the whole request, record the gap and the closest composition; compose it in the consuming app and test the complete interaction there.
+
+Start the MCP-enabled local catalog with `bun run storybook:mcp`. It binds to `127.0.0.1:6026` and fails if that port is already occupied. Keep it running while using MCP; stop only the process you started.
+
+When adding a story, set its `Meta.title`, export each story with a stable descriptive name, and set `name` when the displayed story label should differ from the export. Storybook derives canonical IDs from the title and export; do not invent or copy an ID. Keep component examples explicit about their `@ui-starter/ui` imports. Mark composition examples as copy-and-adapt guidance, not package exports. Then run `bun run validate:ui`; the catalog validation compares discoverable story IDs with Storybook’s index, including sibling stories under one title, and checks example imports against the public entrypoint.
+
 From the repository root, run `bun run packages/ui/validation/run.ts briefs --pilot` to get the pilot. Use the public entrypoint, component source and stories to decide which ready-made export supplies the full interaction. Enter JSON null for a gap and give the evidence for your choice. Save all answers before scoring them.
 
 Run `bun run packages/ui/validation/run.ts score answers.json --pilot` to see the expected and observed choices. A changed source or newly available candidate needs review. The report is advisory. Run `bun run validate:ui` for the required type, catalog and browser checks. Omit `--pilot` to use the full case set.
