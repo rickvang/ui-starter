@@ -5,7 +5,7 @@
     "scripts": {
         "dev": "bun --cwd apps/web dev",
         "storybook": "bun --cwd packages/ui storybook",
-        "storybook:mcp": "bunx --no-install storybook dev --host 127.0.0.1 --port 6026 --exact-port --no-open",
+        "storybook:mcp": "bun --cwd packages/ui storybook --host 127.0.0.1 --port 6026 --exact-port",
         "typecheck": "bun --cwd packages/ui typecheck && bun --cwd apps/web typecheck",
         "validate:ui": "bun run typecheck && bun test packages/ui/validation/selection.test.ts && bun run validate:ui:browser",
         "validate:ui:browser": "bun --cwd packages/ui test:browser"

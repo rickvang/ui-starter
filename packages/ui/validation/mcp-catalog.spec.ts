@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
+import * as ts from "typescript";
 import { expect, test } from "@playwright/test";
+import { publicExports } from "./selection";
 
 interface StoryEntry {
     type: string;
@@ -11,6 +13,20 @@ interface StoryEntry {
 interface JsonRpcResponse {
     result?: unknown;
     error?: { code: number; message: string };
+}
+
+interface ToolResult {
+    isError?: boolean;
+    content?: Array<{ type?: string; text?: string }>;
+}
+
+interface ComponentManifest {
+    components?: Record<string, { import?: string }>;
+}
+
+interface ImportClaims {
+    runtime: string[];
+    types: string[];
 }
 
 const mcpHeaders = {
@@ -32,8 +48,10 @@ function parseRpcResponse(body: string): JsonRpcResponse {
     }
 }
 
-function textFromToolResult(result: unknown): string {
-    const content = (result as { content?: Array<{ type?: string; text?: string }> })?.content ?? [];
+function textFromToolResult(result: unknown, name: string): string {
+    const toolResult = result as ToolResult;
+    expect(toolResult?.isError, `${name} MCP tool result`).not.toBe(true);
+    const content = toolResult?.content ?? [];
     return content.filter((item) => item.type === "text").map((item) => item.text ?? "").join("\n");
 }
 
@@ -41,27 +59,53 @@ function storyIdsIn(text: string): string[] {
     return [...new Set(text.match(/\b[a-z0-9]+(?:-[a-z0-9]+)*--[a-z0-9]+(?:-[a-z0-9]+)*\b/g) ?? [])];
 }
 
-function runtimeExports(): Set<string> {
+function typeExports(): Set<string> {
     const source = readFileSync(new URL("../src/index.ts", import.meta.url), "utf8");
+    const file = ts.createSourceFile("src/index.ts", source, ts.ScriptTarget.Latest, true);
     const names = new Set<string>();
-    for (const match of source.matchAll(/\bexport\s*\{([^}]+)\}\s*from\s*["'][^"']+["']/gs)) {
-        for (const name of match[1].split(",")) {
-            const exported = name.trim().replace(/^type\s+/, "").split(/\s+as\s+/)[0].trim();
-            if (exported && !name.trim().startsWith("type ")) names.add(exported);
+    for (const statement of file.statements) {
+        if (!ts.isExportDeclaration(statement) || !statement.exportClause || !ts.isNamedExports(statement.exportClause)) continue;
+        for (const element of statement.exportClause.elements) {
+            if (statement.isTypeOnly || element.isTypeOnly) names.add(element.name.text);
         }
     }
     return names;
 }
 
-function publicImportClaims(text: string): string[] {
-    const claims: string[] = [];
-    for (const match of text.matchAll(/import\s*\{([\s\S]*?)\}\s*from\s*["']@ui-starter\/ui["']/g)) {
-        for (const claim of match[1].split(",")) {
+function publicImportClaims(text: string): ImportClaims {
+    const claims: ImportClaims = { runtime: [], types: [] };
+    for (const match of text.matchAll(/\bimport\s+(type\s+)?\{([^{}]*?)\}\s*from\s*["']@ui-starter\/ui["']/g)) {
+        const importIsTypeOnly = Boolean(match[1]);
+        for (const claim of match[2].split(",")) {
+            const typeOnly = importIsTypeOnly || /^\s*type\s+/.test(claim);
             const name = claim.trim().replace(/^type\s+/, "").split(/\s+as\s+/)[0].trim();
-            if (name) claims.push(name);
+            if (name) claims[typeOnly ? "types" : "runtime"].push(name);
         }
     }
-    return [...new Set(claims)];
+    return {
+        runtime: [...new Set(claims.runtime)],
+        types: [...new Set(claims.types)],
+    };
+}
+
+function expectPublicImports(text: string, label: string, exportedTypes: ReadonlySet<string>) {
+    const claims = publicImportClaims(text);
+    expect(claims.runtime.length, `${label} should expose a discoverable runtime package import`).toBeGreaterThan(0);
+    for (const name of claims.runtime) expect(publicExports, `${label} claims runtime export ${name}`).toContain(name);
+    for (const name of claims.types) expect(exportedTypes, `${label} claims type export ${name}`).toContain(name);
+}
+
+/*
+ * The manifest lists component examples, not every public runtime export. Utilities and hooks remain part
+ * of the package API without being presented as visual components.
+ */
+function validateManifestImports(manifest: ComponentManifest, exportedTypes: ReadonlySet<string>) {
+    const components = Object.entries(manifest.components ?? {});
+    expect(components.length, "Storybook should publish a discoverable component family").toBeGreaterThan(0);
+    for (const [id, component] of components) {
+        expect(component.import, `Manifest component ${id} should identify its package import`).toBeTruthy();
+        expectPublicImports(component.import ?? "", `Manifest component ${id}`, exportedTypes);
+    }
 }
 
 test("Storybook MCP initializes, looks up docs, and discovers every canonical story", async ({ request }, testInfo) => {
@@ -95,15 +139,19 @@ test("Storybook MCP initializes, looks up docs, and discovers every canonical st
     const toolNames = new Set((listing.tools ?? []).map((tool) => tool.name));
     for (const name of ["docs-list", "docs-show", "docs-show-story"]) expect(toolNames, `MCP tool ${name}`).toContain(name);
 
-    const [indexResponse, listResult] = await Promise.all([
+    const [indexResponse, manifestResponse, listResult] = await Promise.all([
         request.get("/index.json"),
+        request.get("/manifests/components.json"),
         rpc("tools/call", { name: "docs-list", arguments: { withStoryIds: true } }),
     ]);
     expect(indexResponse.ok()).toBe(true);
+    expect(manifestResponse.ok()).toBe(true);
+    const manifest = (await manifestResponse.json()) as ComponentManifest;
+    const exportedTypes = typeExports();
     const index = (await indexResponse.json()) as { entries: Record<string, StoryEntry> };
     const indexedStories = Object.values(index.entries).filter((entry) => entry.type === "story");
     const indexedIds = indexedStories.map((entry) => entry.id).sort();
-    const discoverableIds = storyIdsIn(textFromToolResult(listResult)).sort();
+    const discoverableIds = storyIdsIn(textFromToolResult(listResult, "docs-list")).sort();
     const componentStory = indexedStories.find((entry) => entry.title === "Components/Text field");
     const compositionStory = indexedStories.find((entry) => entry.title === "Patterns/Wizard");
     expect(componentStory, "Find the representative component by its current Storybook metadata").toBeDefined();
@@ -113,20 +161,16 @@ test("Storybook MCP initializes, looks up docs, and discovers every canonical st
     const groupResult = await rpc("tools/call", { name: "docs-show", arguments: { id: "components-text-field" } });
     const componentResult = await rpc("tools/call", { name: "docs-show-story", arguments: { storyId: componentStory!.id } });
     const compositionResult = await rpc("tools/call", { name: "docs-show-story", arguments: { storyId: compositionStory!.id } });
-    const groupText = textFromToolResult(groupResult);
-    const componentText = textFromToolResult(componentResult);
-    const compositionText = textFromToolResult(compositionResult);
+    const groupText = textFromToolResult(groupResult, "docs-show");
+    const componentText = textFromToolResult(componentResult, "docs-show-story component");
+    const compositionText = textFromToolResult(compositionResult, "docs-show-story composition");
     expect(groupText.trim().length, "Group lookup should return catalog documentation").toBeGreaterThan(0);
     expect(componentText).toContain("TextField");
     expect(compositionText).toContain("Wizard");
 
-    const exports = runtimeExports();
-    expect(exports.size, "src/index.ts should expose a runtime API").toBeGreaterThan(0);
-    for (const [label, docs] of [["component", componentText], ["composition", compositionText]] as const) {
-        const claims = publicImportClaims(docs);
-        expect(claims.length, `${label} docs should include a package import example`).toBeGreaterThan(0);
-        for (const claim of claims) expect(exports, `${label} docs claim ${claim} from @ui-starter/ui`).toContain(claim);
-    }
+    validateManifestImports(manifest, exportedTypes);
+    expectPublicImports(componentText, "Component story docs", exportedTypes);
+    expectPublicImports(compositionText, "Composition story docs", exportedTypes);
 
     expect(discoverableIds, "docs-list should preserve every published story ID, including siblings that share a title").toEqual(indexedIds);
 });
