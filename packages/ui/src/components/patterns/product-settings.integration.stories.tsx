@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import { compositionNote, copyableDocs } from "../../../.storybook/copyable-snippets";
+import { productSettingsSnippet } from "../../../.storybook/story-snippets";
 import { Button, Menu, SettingsScreen, Shell, ShellBar, type SettingsFacts } from "@ui-starter/ui";
 
 const meta = {
@@ -21,6 +23,7 @@ type Story = Omit<StoryObj<typeof meta>, "args">;
 
 export const ProductSettingsInShell: Story = {
     name: "Product settings in the shell",
+    parameters: { docs: copyableDocs(productSettingsSnippet, compositionNote) },
     render: function ProductSettingsInShell() {
         const [facts, setFacts] = useState<SettingsFacts>({ name: "North", description: "The open work for this product.", invite: "owners", membersCanCreate: false });
         const [removed, setRemoved] = useState(false);

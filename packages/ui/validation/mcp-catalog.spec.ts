@@ -177,5 +177,17 @@ test("Storybook MCP initializes, looks up docs, and discovers every canonical st
     expect(expectPublicImports(compositionText, "Composition story docs", exportedTypes)).toEqual(expect.arrayContaining(["Steps", "Button", "TextField", "Select"]));
     expect(compositionText, "The lookup should return the consumer example displayed in the story").toContain("export function");
 
+    for (const [title, example] of [
+        ["Patterns/Account information integration", "AccountInformation"],
+        ["Patterns/Product settings integration", "ProductSettings"],
+    ]) {
+        const story = indexedStories.find((entry) => entry.title === title);
+        expect(story, title).toBeDefined();
+        const result = await rpc("tools/call", { name: "docs-show-story", arguments: { storyId: story!.id } });
+        const docs = textFromToolResult(result, title);
+        expect(docs).toContain("Consumer example");
+        expect(docs).toContain(`export function ${example}(`);
+    }
+
     expect(discoverableIds, "docs-list should preserve every published story ID, including siblings that share a title").toEqual(indexedIds);
 });

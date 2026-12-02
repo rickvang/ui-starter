@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import { compositionNote, copyableDocs } from "../../../.storybook/copyable-snippets";
+import { accountInformationSnippet } from "../../../.storybook/story-snippets";
 import { AccountScreen, Button, Menu, Shell, ShellBar, type AccountFacts } from "@ui-starter/ui";
 
 const meta = {
@@ -21,6 +23,7 @@ type Story = Omit<StoryObj<typeof meta>, "args">;
 
 export const AccountInformationInShell: Story = {
     name: "Account information in the shell",
+    parameters: { docs: copyableDocs(accountInformationSnippet, compositionNote) },
     render: function AccountInformationInShell() {
         const [facts, setFacts] = useState<AccountFacts>({ name: "Alex Kim", email: "alex@north.example", emailNotices: true, language: "english" });
         const [removed, setRemoved] = useState(false);
