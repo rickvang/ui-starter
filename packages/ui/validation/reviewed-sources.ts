@@ -1,8 +1,8 @@
 // SHA-256 of each public source cited as current, normalized to LF. Any source drift prompts case review.
 export const reviewedSources: Readonly<Record<string, string>> = {
     ".storybook/date-time-examples.ts": "2d8bfb56c8e84df45ea974c1c6e63364dfa6ff9df936fee767ae85c33073753e",
-    "src/components/modules/calendar.stories.tsx": "8e74c56c001974c3c54e6bb6c86057c8f5ea104f88eba9e8a3d0023e89a11010",
-    "src/components/modules/calendar.tsx": "f7b2fa83939bd277543870097cbcbbe44a7028682496ce2f69735fbdd20f4106",
+    "src/components/modules/calendar.stories.tsx": "de677a008e3fde4819c43e7d504137473670b643ff1afdede4cccd4320588900",
+    "src/components/modules/calendar.tsx": "4d9f3a7078a1a1c5a168ad05af1b073c3c8eaf550f58814cd3e48f96bc66ad72",
     "src/components/modules/timer.stories.tsx": "210b111c0e4cb3072796c4d30a10e681190875e54ead5717b7719b6f2815124a",
     "src/components/modules/timer.tsx": "31c581b7df718310800be93297c7b95477f0ad5c6aa520fffdb7ee7fb1d2006d",
     "src/components/patterns/appointment-window.stories.tsx": "27caaf3333801872ea412ed104a81ba3025e4528d3ae77b2ff53fc92d84a4f7f",
@@ -113,5 +113,5 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/patterns/support-conversation.stories.tsx": "10cb6eb6006a1902449f27b5db7e5a78a267b23f3f940b564b10966e327b0b9c",
     "src/components/patterns/wizard.stories.tsx": "a9701b7d536bea7fd29826044813eb096b9fbf73e03c513ab417d48398ae8521",
     "src/index.ts": "0f32fd2c1cc3e0df35e32edb7994223ff7e01c9997dd2be439b311c5530a40ed",
-    "validation/calendar-timer.spec.ts": "bc0e539e72f1a1452f3066f347cc28c3acc1e0b805ea690ae71750d480903cad",
+    "validation/calendar-timer.spec.ts": "7d30eaeb473dc9885103b41d9550a2f141faed25af3870a59e4591901c21a7c4",
 };

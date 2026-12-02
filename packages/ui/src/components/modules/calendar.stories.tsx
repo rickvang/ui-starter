@@ -37,6 +37,18 @@ export const LocaleWeekStart: Story = {
     render: () => <Calendar label="Dates in France" locale="fr-FR" initialMonth="2024-03-01" value="2024-03-01" onChange={() => undefined} />,
 };
 
+export const PersianLocaleGregorianDates: Story = {
+    name: "Persian locale, Gregorian dates",
+    ...docsFromSnippet(singleCalendarSnippet),
+    render: () => <Calendar label="Persian locale Gregorian dates" locale="fa-IR" initialMonth="2024-03-01" value="2024-03-01" onChange={() => undefined} />,
+};
+
+export const BoundedWeekHomeEnd: Story = {
+    name: "Home and End within bounded week",
+    ...docsFromSnippet(singleCalendarSnippet),
+    render: () => <Calendar label="Bounded week navigation" locale="en-US" initialMonth="2024-02-01" value="2024-02-14" onChange={() => undefined} minDate="2024-02-13" maxDate="2024-02-15" />,
+};
+
 function RtlUnavailableMonthDemo() {
     const [selected, setSelected] = useState("2024-02-15");
     const [marchUnavailable, setMarchUnavailable] = useState(false);

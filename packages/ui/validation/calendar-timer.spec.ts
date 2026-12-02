@@ -41,6 +41,33 @@ test("calendar week headers follow the requested locale", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "mars 2024" })).toBeVisible();
 });
 
+test("fa-IR keeps localized labels on the Gregorian date-only calendar", async ({ page }) => {
+    await openStory(page, "modules-calendar--persian-locale-gregorian-dates");
+    const expected = await page.evaluate(() => {
+        const date = new Date(Date.UTC(2024, 2, 1));
+        return {
+            month: new Intl.DateTimeFormat("fa-IR", { month: "long", year: "numeric", calendar: "gregory", timeZone: "UTC" }).format(date),
+            date: new Intl.DateTimeFormat("fa-IR", { dateStyle: "full", calendar: "gregory", timeZone: "UTC" }).format(date),
+            nonGregorianMonth: new Intl.DateTimeFormat("fa-IR", { month: "long", year: "numeric", timeZone: "UTC" }).format(date),
+        };
+    });
+    const calendar = page.getByRole("region", { name: "Persian locale Gregorian dates" });
+    await expect(calendar.getByRole("heading")).toHaveText(expected.month);
+    await expect(calendar.getByRole("grid")).toHaveAttribute("aria-label", expected.month);
+    await expect(calendar.locator('[data-calendar-date="2024-03-01"]')).toHaveAttribute("aria-label", expected.date);
+    expect(expected.month).not.toBe(expected.nonGregorianMonth);
+});
+
+test("Home and End move inward when locale week edges cross min/max bounds", async ({ page }) => {
+    await openStory(page, "modules-calendar--bounded-week-home-end");
+    const tuesday = page.locator('[data-calendar-date="2024-02-14"]');
+    await tuesday.focus();
+    await tuesday.press("Home");
+    await expect(page.locator('[data-calendar-date="2024-02-13"]')).toBeFocused();
+    await page.locator('[data-calendar-date="2024-02-13"]').press("End");
+    await expect(page.locator('[data-calendar-date="2024-02-15"]')).toBeFocused();
+});
+
 test("calendar keeps an enabled RTL tab stop and browses beyond unavailable months", async ({ page }) => {
     await openStory(page, "modules-calendar--rtl-and-unavailable-month");
     const calendar = page.getByRole("region", { name: "RTL availability" });

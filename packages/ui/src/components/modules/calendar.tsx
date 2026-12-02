@@ -126,7 +126,7 @@ function dateForKey(value: string) {
 
 function localizedDate(value: string, locale: string, options: Intl.DateTimeFormatOptions = { dateStyle: "full" }) {
     if (!parseDateKey(value)) return value;
-    return new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(dateForKey(value));
+    return new Intl.DateTimeFormat(locale, { ...options, calendar: "gregory", timeZone: "UTC" }).format(dateForKey(value));
 }
 
 function selectedDate(props: CalendarProps) {
@@ -201,7 +201,7 @@ export function Calendar(props: CalendarProps) {
     const previousButton = useRef<HTMLButtonElement>(null);
     const nextButton = useRef<HTMLButtonElement>(null);
     const selectionId = useId();
-    const monthFormat = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" });
+    const monthFormat = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", calendar: "gregory", timeZone: "UTC" });
     const monthDate = dateForKey(viewMonth);
     const monthLabel = monthFormat.format(monthDate);
     const weekInfo = getLocaleMetadata(locale);
@@ -300,7 +300,21 @@ export function Calendar(props: CalendarProps) {
             changeMonth(direction * (event.shiftKey ? 12 : 1), Number(date.slice(8, 10)));
             return;
         }
-        const enabled = findEnabledDate(target, direction, event.key === "Home" || event.key === "End" ? 6 : 3660);
+        if (event.key === "Home" || event.key === "End") {
+            // Week edges can fall outside minDate/maxDate. Search the bounded
+            // seven-day week inward instead of aborting at the first out-of-range day.
+            let candidate = target;
+            for (let step = 0; step <= 6; step += 1) {
+                const withinBounds = (!props.minDate || candidate >= props.minDate) && (!props.maxDate || candidate <= props.maxDate);
+                if (withinBounds && !isDisabled(candidate)) {
+                    focusDate(candidate);
+                    return;
+                }
+                candidate = addDays(candidate, event.key === "Home" ? 1 : -1);
+            }
+            return;
+        }
+        const enabled = findEnabledDate(target, direction);
         if (enabled) focusDate(enabled);
     }
 
