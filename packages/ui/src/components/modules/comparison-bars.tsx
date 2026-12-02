@@ -32,17 +32,17 @@ export function ComparisonBars({ title, series, rows, formatValue = String }: Co
     return <figure aria-labelledby={id} className="min-w-0 space-y-spacing-04 text-ink">
         <figcaption id={id} className="text-lg font-semibold">{title}</figcaption>
         {rows.length === 0 ? <p role="status" className="text-sm text-muted">No data for this period.</p> : <>
-            <div aria-hidden="true" className="space-y-spacing-05">
-                {rows.map(row => <div key={row.id} className="space-y-spacing-02">
-                    <p className="break-words text-sm font-medium">{row.label}</p>
-                    {row.values.map((value, i) => <div key={i} className="grid grid-cols-[minmax(4rem,6rem)_minmax(2rem,1fr)_auto] items-center gap-spacing-03 text-xs">
+            <div aria-hidden="true" className="grid grid-cols-[minmax(4rem,6rem)_minmax(2rem,1fr)_minmax(0,max-content)] gap-x-spacing-03 gap-y-spacing-05">
+                {rows.map(row => <div key={row.id} className="col-span-full grid grid-cols-subgrid gap-y-spacing-02">
+                    <p className="col-span-full break-words text-sm font-medium">{row.label}</p>
+                    {row.values.map((value, i) => <div key={i} className="col-span-full grid grid-cols-subgrid items-center text-xs">
                         <span className="break-words text-muted">{series[i]}</span>
                         <span dir="ltr" className="relative block h-spacing-03 overflow-hidden rounded-sm bg-canvas">
                             <span className="absolute inset-y-0 w-px bg-line" style={{ left: zero + "%" }} />
                             {measured(value) && value !== 0 && <span className={"absolute inset-y-0 " + (i === 0 ? "bg-series-first" : "bg-series-second")}
                                 style={{ left: (value < 0 ? (value - min) / span * 100 : zero) + "%", width: Math.abs(value) / span * 100 + "%" }} />}
                         </span>
-                        <span className="min-w-12 text-end tabular-nums">{display(value)}</span>
+                        <span className="min-w-0 max-w-28 break-words text-end tabular-nums">{display(value)}</span>
                     </div>)}
                 </div>)}
             </div>

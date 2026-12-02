@@ -1,5 +1,5 @@
 export const shipmentInvestigationSnippet = `import { useState } from "react";
-import { Combobox, FilterChip, Table, TextField, type ComboboxOption, type TableColumn, type TableItem } from "@ui-starter/ui";
+import { Button, Combobox, FilterChip, Table, TextField, type ComboboxOption, type TableColumn, type TableItem } from "@ui-starter/ui";
 
 const columns: TableColumn[] = [
     { id: "name", header: "Shipment", kind: "name" },
@@ -27,6 +27,7 @@ export function ShipmentInvestigation({ shipments }: { shipments: readonly Table
     return <section className="grid gap-spacing-04">
         <TextField label="Search shipments" value={query} onChange={(event) => setQuery(event.currentTarget.value)} />
         <Combobox label="Route" options={routes} value={route} onValueChange={setRoute} />
+        {route && <Button variant="ghost" onClick={() => setRoute(null)}>Clear route filter</Button>}
         <FilterChip label="Delayed" selected={delayed} onSelectedChange={setDelayed} />
         <p role="status" aria-live="polite">{rows.length} shipments</p>
         <Table label="Shipment report" items={rows} columns={columns} selectable="multiple"

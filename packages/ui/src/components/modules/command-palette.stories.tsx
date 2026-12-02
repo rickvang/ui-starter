@@ -57,8 +57,8 @@ function GroupedShipmentCommands() {
                 dialogLabel="Shipment commands"
                 commands={[
                     { id: "open-review", group: "Shipment", label: "Review selected shipments", description: "Open the selected records for review.", onSelect: () => setResult("Shipment review opened") },
-                    { id: "open-exceptions", group: "Shipment", label: "Show exceptions", keywords: ["delayed", "hold"], onSelect: () => setResult("Shipment exceptions shown") },
                     { id: "export-report", group: "Report", label: "Export report", description: "Prepare a local report export.", onSelect: () => setResult("Report prepared") },
+                    { id: "open-exceptions", group: "Shipment", label: "Show exceptions", keywords: ["delayed", "hold"], onSelect: () => setResult("Shipment exceptions shown") },
                 ]}
                 footer="Type to search · ↑↓ move · Enter run · Esc close"
             />

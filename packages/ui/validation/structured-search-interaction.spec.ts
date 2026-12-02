@@ -52,6 +52,9 @@ test("shipment search, independent filter chips, native selection and summary st
     await page.getByRole("button", { name: "Delivered" }).click();
     await expect(page.getByText("2 of 4 shipments", { exact: true })).toBeVisible();
     await expect(grid.getByRole("row").filter({ hasText: "SH-1060" })).not.toContainText("Flagged for review");
+    await page.getByRole("button", { name: "Clear route filter" }).click();
+    await expect(route).toHaveValue("");
+    await expect(page.getByText("3 of 4 shipments", { exact: true })).toBeVisible();
 });
 
 test("shipment report error retries successfully without clearing the search query", async ({ page }) => {
@@ -84,6 +87,8 @@ test("grouped command palette names its groups and invokes the active command", 
     await expect(dialog.getByRole("group", { name: "Shipment" })).toBeVisible();
     await expect(dialog.getByRole("group", { name: "Report" })).toBeVisible();
     await expect(dialog.getByText("Type to search · ↑↓ move · Enter run · Esc close")).toBeVisible();
+    await input.press("ArrowDown");
+    await expect(dialog.getByRole("option", { name: "Show exceptions" })).toHaveAttribute("aria-selected", "true");
     await input.fill("exceptions");
     await input.press("ArrowDown");
     await input.press("Enter");

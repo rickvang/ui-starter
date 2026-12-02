@@ -65,15 +65,15 @@ export function CommandPalette({
     const activeOptionRef = useRef<HTMLDivElement>(null);
     const composing = useRef(false);
 
-    const filteredCommands = useMemo(() => filterCommands(commands, query), [commands, query]);
     const groupedCommands = useMemo(() => {
         const groups = new Map<string, CommandPaletteCommand[]>();
-        for (const command of filteredCommands) {
+        for (const command of filterCommands(commands, query)) {
             const label = command.group?.trim() || "Commands";
             groups.set(label, [...(groups.get(label) ?? []), command]);
         }
         return [...groups];
-    }, [filteredCommands]);
+    }, [commands, query]);
+    const filteredCommands = useMemo(() => groupedCommands.flatMap(([, items]) => items), [groupedCommands]);
     const activeCommand = filteredCommands[activeIndex];
 
     useLayoutEffect(() => {
@@ -97,7 +97,7 @@ export function CommandPalette({
 
     function openPalette() {
         setQuery("");
-        setActiveIndex(firstEnabledIndex(commands));
+        setActiveIndex(-1);
         setOpen(true);
     }
 
@@ -194,9 +194,8 @@ export function CommandPalette({
                                         onCompositionEnd={() => { composing.current = false; }}
                                         onChange={(event) => {
                                             const value = event.target.value;
-                                            const nextResults = filterCommands(commands, value);
                                             setQuery(value);
-                                            setActiveIndex(firstEnabledIndex(nextResults));
+                                            setActiveIndex(-1);
                                         }}
                                         onKeyDown={onSearchKeyDown}
                                         className="h-control-standard w-full min-w-0 rounded-md border border-line bg-surface px-spacing-03 text-sm text-ink outline-none placeholder:text-muted focus-visible:focus-ring"

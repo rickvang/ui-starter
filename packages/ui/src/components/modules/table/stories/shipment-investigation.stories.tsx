@@ -91,6 +91,7 @@ function ShipmentInvestigation() {
                     hint="Suggestions are supplied by this local fixture."
                 />
             </div>
+            {route && <Button variant="ghost" size="dense" className="justify-self-start" onClick={() => { setRoute(null); setRouteQuery(""); }}>Clear route filter</Button>}
             <fieldset className="flex flex-wrap items-center gap-spacing-02">
                 <legend className="mb-spacing-02 text-sm font-medium text-ink">Status filters</legend>
                 <FilterChip label="Delayed" selected={delayed} onSelectedChange={setDelayed} />
