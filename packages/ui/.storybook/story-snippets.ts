@@ -689,22 +689,24 @@ const steps = ["Name", "Access", "Review"] as const;
 
 export function CreateProjectWizard() {
     const [step, setStep] = useState(0);
+    const [name, setName] = useState("Studio");
+    const [access, setAccess] = useState("owners");
 
     return (
         <div className="flex max-w-md flex-col gap-spacing-05">
             <Steps items={steps} current={step} />
             {step === 0 ? (
-                <TextField label="Project name" defaultValue="Studio" hint="Later access depends on this name." />
+                <TextField label="Project name" value={name} onChange={(event) => setName(event.currentTarget.value)} />
             ) : step === 1 ? (
-                <Select label="Who can open it" defaultValue="owners" options={[{ value: "owners", label: "Owners" }, { value: "members", label: "Members" }]} />
+                <Select label="Who can open it" value={access} onChange={(event) => setAccess(event.currentTarget.value)} options={[{ value: "owners", label: "Owners" }, { value: "members", label: "Members" }]} />
             ) : (
-                <p className="text-sm text-ink">Studio is visible to owners. Review before saving.</p>
+                <p className="text-sm text-ink">{name} is visible to {access}.</p>
             )}
             <div className="flex gap-spacing-03">
                 <Button variant="secondary" disabled={step === 0} onClick={() => setStep((current) => Math.max(current - 1, 0))}>
                     Back
                 </Button>
-                <Button disabled={step === 2} onClick={() => setStep((current) => Math.min(current + 1, 2))}>
+                <Button disabled={step === 2 || !name.trim()} onClick={() => setStep((current) => Math.min(current + 1, 2))}>
                     Next
                 </Button>
             </div>

@@ -12,6 +12,23 @@ test("tabs switch the selected section with keyboard activation", async ({ page 
     await expect(page.getByText("Project name and access.", { exact: true })).toBeVisible();
 });
 
+test("project wizard retains the entered name and access through review and back", async ({ page }) => {
+    await openStory(page, "patterns-wizard--wizard");
+    const next = page.getByRole("button", { name: "Next", exact: true });
+    const back = page.getByRole("button", { name: "Back", exact: true });
+    const name = page.getByLabel("Project name", { exact: true });
+    await name.fill("Release desk");
+    await next.click();
+    const access = page.getByLabel("Who can open it", { exact: true });
+    await access.selectOption("members");
+    await next.click();
+    await expect(page.getByText("Release desk is visible to members.", { exact: true })).toBeVisible();
+    await back.click();
+    await expect(access).toHaveValue("members");
+    await back.click();
+    await expect(name).toHaveValue("Release desk");
+});
+
 test("pagination changes the current page and button availability", async ({ page }) => {
     await openStory(page, "components-pagination--default");
     const pagination = page.getByRole("navigation", { name: "Pagination" });
