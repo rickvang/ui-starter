@@ -1,5 +1,6 @@
 // SHA-256 of each public source cited as current, normalized to LF. Any source drift prompts case review.
 export const reviewedSources: Readonly<Record<string, string>> = {
+    ".storybook/date-time-examples.ts": "5499b8ad121a8e5b2e2969667528556c564d73d6c5e6ebfff87db8c16d6ba970",
     "src/components/base/avatar.stories.tsx": "e55d4c0b917eb09cb6baaac64cf8f51f9fd022a9f8f2bc5797ae9b0c35951a02",
     "src/components/base/avatar.tsx": "56ea31a0f4cd224633534113059477237773d1dac0f922db71567373c2e9dbde",
     "src/components/base/badge.stories.tsx": "67085c15f54d40ef9b04f6adca1ea6d403adf5f9997f2c74016200d21a68a3ab",
@@ -112,4 +113,5 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/patterns/wizard.stories.tsx": "a9701b7d536bea7fd29826044813eb096b9fbf73e03c513ab417d48398ae8521",
     "src/components/templates/overview.stories.tsx": "32fe6e677bc399a2c98b3a1597f3f8acd3a9e34caa3a18a63d9a5978daec7e14",
     "src/index.ts": "0f32fd2c1cc3e0df35e32edb7994223ff7e01c9997dd2be439b311c5530a40ed",
+    "validation/calendar-timer.spec.ts": "7d30eaeb473dc9885103b41d9550a2f141faed25af3870a59e4591901c21a7c4",
 };
