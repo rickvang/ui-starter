@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button, Calendar, type DateRange } from "@ui-starter/ui";
-import { boundedInitialCalendarSnippet, calendarSnippet, docsFromSnippet, multipleCalendarSnippet, rtlCalendarSnippet, singleCalendarSnippet } from "../../../.storybook/story-snippets";
+import { boundedInitialCalendarSnippet, calendarSnippet, docsFromSnippet, multipleCalendarSnippet, rtlCalendarSnippet, singleCalendarSnippet , frenchWeekSnippet, persianDatesSnippet, boundedWeekSnippet } from "../../../.storybook/story-snippets";
 
 const meta = { title: "Modules/Calendar", component: Calendar } satisfies Meta<typeof Calendar>;
 export default meta;
@@ -32,21 +32,26 @@ export const MultipleSelection: Story = {
     },
 };
 
+function LocalReviewDate({ label, locale, initialValue, minDate, maxDate }: { label: string; locale: string; initialValue: string; minDate?: string; maxDate?: string }) {
+    const [value, setValue] = useState(initialValue);
+    return <Calendar label={label} locale={locale} value={value} onChange={setValue} minDate={minDate} maxDate={maxDate} />;
+}
+
 export const LocaleWeekStart: Story = {
-    ...docsFromSnippet(singleCalendarSnippet),
-    render: () => <Calendar label="Dates in France" locale="fr-FR" initialMonth="2024-03-01" value="2024-03-01" onChange={() => undefined} />,
+    ...docsFromSnippet(frenchWeekSnippet),
+    render: () => <LocalReviewDate label="Dates in France" locale="fr-FR" initialValue="2024-03-01" />,
 };
 
 export const PersianLocaleGregorianDates: Story = {
     name: "Persian locale, Gregorian dates",
-    ...docsFromSnippet(singleCalendarSnippet),
-    render: () => <Calendar label="Persian locale Gregorian dates" locale="fa-IR" initialMonth="2024-03-01" value="2024-03-01" onChange={() => undefined} />,
+    ...docsFromSnippet(persianDatesSnippet),
+    render: () => <LocalReviewDate label="Persian locale Gregorian dates" locale="fa-IR" initialValue="2024-03-01" />,
 };
 
 export const BoundedWeekHomeEnd: Story = {
     name: "Home and End within bounded week",
-    ...docsFromSnippet(singleCalendarSnippet),
-    render: () => <Calendar label="Bounded week navigation" locale="en-US" initialMonth="2024-02-01" value="2024-02-14" onChange={() => undefined} minDate="2024-02-13" maxDate="2024-02-15" />,
+    ...docsFromSnippet(boundedWeekSnippet),
+    render: () => <LocalReviewDate label="Bounded week navigation" locale="en-US" initialValue="2024-02-14" minDate="2024-02-13" maxDate="2024-02-15" />,
 };
 
 function RtlUnavailableMonthDemo() {

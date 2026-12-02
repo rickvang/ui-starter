@@ -140,3 +140,14 @@ export function AppointmentWindow() {
 }`;
 
 export const appointmentWindowNote = `${compositionNote} The window is held in local story state; the consuming app owns timezone resolution, availability and booking persistence.`;
+
+function localeDateSnippet(label: string, locale: string, value: string, min = "", max = "") {
+    const bounds = (min ? " minDate=" + JSON.stringify(min) : "") + (max ? " maxDate=" + JSON.stringify(max) : "");
+    return 'import { useState } from "react";\nimport { Calendar } from "@ui-starter/ui";\n\nexport function LocalReviewDate() {\n    const [date, setDate] = useState(' +
+        JSON.stringify(value) + ');\n    return <Calendar label=' + JSON.stringify(label) + ' locale=' + JSON.stringify(locale) +
+        ' value={date} onChange={setDate}' + bounds + ' />;\n}';
+}
+
+export const frenchWeekSnippet = localeDateSnippet("Dates in France", "fr-FR", "2024-03-01");
+export const persianDatesSnippet = localeDateSnippet("Persian locale Gregorian dates", "fa-IR", "2024-03-01");
+export const boundedWeekSnippet = localeDateSnippet("Bounded week navigation", "en-US", "2024-02-14", "2024-02-13", "2024-02-15");
