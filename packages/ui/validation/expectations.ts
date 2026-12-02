@@ -388,14 +388,14 @@ export const expectations = {
     "ui-079": {
         pattern: "comparison-table",
         components: [],
-        evidence: ["src/components/patterns/carrier-offer-comparison.stories.tsx", ".storybook/comparison-examples.ts", ".storybook/story-snippets.ts", "src/components/templates/overview.stories.tsx"],
+        evidence: ["src/components/patterns/carrier-offer-comparison.stories.tsx", ".storybook/comparison-examples.ts", "validation/carrier-cohort-interaction.spec.ts", "src/components/templates/overview.stories.tsx"],
         explanation: "The carrier-offer workflow composes a semantic transposed comparison table with caller-owned choices, grouped criteria, optional tied-best marks and explicit missing values. Add/reorder controls are local story state; a future app owns its real offer data and actions.",
         watchExports: ["ComparisonTable"],
     },
     "ui-080": {
         pattern: "cohort-matrix",
         components: [],
-        evidence: ["src/components/patterns/dispatch-health.stories.tsx", ".storybook/comparison-examples.ts", ".storybook/story-snippets.ts", "src/components/templates/overview.stories.tsx"],
+        evidence: ["src/components/patterns/dispatch-health.stories.tsx", ".storybook/comparison-examples.ts", "validation/carrier-cohort-interaction.spec.ts", "src/components/templates/overview.stories.tsx"],
         explanation: "The existing Dispatch health workflow adds an age-by-booking-cohort table with filtered denominators, visible counts and percentages, and text values that do not depend on color. It is a dashboard composition, not a reusable cohort component.",
         watchExports: ["CohortMatrix"],
     },

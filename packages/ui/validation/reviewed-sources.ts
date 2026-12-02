@@ -1,7 +1,6 @@
 // SHA-256 of each public source cited as current, normalized to LF. Any source drift prompts case review.
 export const reviewedSources: Readonly<Record<string, string>> = {
-    ".storybook/comparison-examples.ts": "3a55ee9c7a24c09a953ab75b829b79016ca724611b782e790cc7d7b4fafd9c5e",
-    ".storybook/story-snippets.ts": "49735b9493bba74f2ca9260c11b1f2947fc55d1ac714251350d1a37d197044ea",
+    ".storybook/comparison-examples.ts": "56f51a437235bcbc7abfdd8a8247c5256cf218bb2995358de01ddd0d6558631b",
     "src/components/base/avatar.stories.tsx": "e55d4c0b917eb09cb6baaac64cf8f51f9fd022a9f8f2bc5797ae9b0c35951a02",
     "src/components/base/avatar.tsx": "56ea31a0f4cd224633534113059477237773d1dac0f922db71567373c2e9dbde",
     "src/components/base/badge.stories.tsx": "67085c15f54d40ef9b04f6adca1ea6d403adf5f9997f2c74016200d21a68a3ab",
@@ -108,11 +107,12 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/navigation/tabs.stories.tsx": "96d61ec569d2e3aff3e1b90ba69a969f80e98ad4de840ffa9a222ac828fb9db4",
     "src/components/navigation/tabs.tsx": "647ed5fc78bebeb76f25d4f88b5aa9fa1acda4bfcfa972035297607ff3a6921d",
     "src/components/patterns/carrier-offer-comparison.stories.tsx": "4374db767deaa448521afee4df1f0bd9804329945664c884894b21cdfaab0c25",
-    "src/components/patterns/dispatch-health.stories.tsx": "cd2b5ac53853d199d5cc5dfb0ed2449e059e2201794bfe75cac1c089474e8f95",
+    "src/components/patterns/dispatch-health.stories.tsx": "9eea29f07f881bdf11a3e7f7e13978512342274ebaf2a1d83326a1b2a51e01ab",
     "src/components/patterns/review-attachments.stories.tsx": "f69cd4cebe057e0188c7c168400602f223265759f197ec2af22f7dabc7e3099c",
     "src/components/patterns/shipment-comparison.stories.tsx": "7b5d609b8e898062d97ff56b2a14e1ed0200d7b87f05b25a502d1dadd74c09df",
     "src/components/patterns/support-conversation.stories.tsx": "10cb6eb6006a1902449f27b5db7e5a78a267b23f3f940b564b10966e327b0b9c",
     "src/components/patterns/wizard.stories.tsx": "a9701b7d536bea7fd29826044813eb096b9fbf73e03c513ab417d48398ae8521",
-    "src/components/templates/overview.stories.tsx": "d965aa22ed19f526a968dbfd139776ca752b5ba3f7d978e0a30c822bdb80edda",
+    "src/components/templates/overview.stories.tsx": "f53bf70b10044e3daef47b648e6435a53b45555a816346c3f9b07723e8df9597",
     "src/index.ts": "c30858b1f0682b13a35fedb40eebfd43b6ce78def982c653b98876ad6815a908",
+    "validation/carrier-cohort-interaction.spec.ts": "00afc42093e6ef5543d9c43f72e1e2742842a5b142accf0f1670dd5af83bf7cf",
 };
