@@ -21,5 +21,6 @@ export const Indeterminate: Story = {
 };
 
 export const Measured: Story = {
+    ...docsFromSnippet(progressBarSnippet),
     args: { label: "Processing records", value: 42 },
 };

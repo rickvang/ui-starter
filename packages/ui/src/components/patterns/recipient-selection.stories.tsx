@@ -65,7 +65,6 @@ function LocalRecipientPreview() {
 
     return (
         <DocPage title="Recipient selection" intro="Search people, add each person once, and remove a recipient without leaving the field.">
-            <DocCodeSection note={compositionNote} code={recipientPickerSnippet} />
             <DocSection title="Local preview">
                 <DocDemo className="max-w-md">
                     <RecipientComposition options={people} selected={selected} onChange={setSelected} />
@@ -73,6 +72,7 @@ function LocalRecipientPreview() {
                     <p className="mt-spacing-02 text-xs text-muted">Local preview only. No message is sent.</p>
                 </DocDemo>
             </DocSection>
+            <DocCodeSection note={compositionNote} code={recipientPickerSnippet} />
             <DocSection title="Behavior">
                 <DocList items={[
                     { title: "Caller-owned values", body: "The parent supplies stable person IDs and the selected recipient list." },

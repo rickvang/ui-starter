@@ -55,13 +55,13 @@ export const ReviewAttachments: Story = {
     name: "Review attachments",
     render: () => (
         <DocPage title="Review attachments" intro="Inspect a named attachment at a readable size, open the expanded viewer when details matter, and return to the list without losing your place.">
-            <DocSection title="Code example">
-                <DocCodeSection note={`${compositionNote} Keep attachment content local to the consuming app and supply meaningful labels and image alternative text.`} code={reviewAttachmentsSnippet} />
-            </DocSection>
             <DocSection title="Order 4182">
                 <DocDemo className="max-w-3xl">
                     <MediaGallery label="Order attachments" items={attachments} />
                 </DocDemo>
+            </DocSection>
+            <DocSection title="Code example">
+                <DocCodeSection note={`${compositionNote} Keep attachment content local to the consuming app and supply meaningful labels and image alternative text.`} code={reviewAttachmentsSnippet} />
             </DocSection>
         </DocPage>
     ),

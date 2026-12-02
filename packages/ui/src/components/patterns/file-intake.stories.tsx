@@ -91,13 +91,13 @@ export const FileIntake: Story = {
     parameters: { docs: copyableDocs(fileIntakeSnippet, compositionNote) },
     render: () => (
         <DocPage title="File intake" intro="Let someone choose and review a file before starting work, then show a clear local progress and completion state.">
-            <DocSection title="Code example">
-                <DocCodeSection note={`${compositionNote} The button handler here runs a local simulation; connect your own import action in the consuming app.`} code={fileIntakeSnippet} />
-            </DocSection>
             <DocSection title="Local import">
                 <DocDemo className="max-w-2xl">
                     <FileIntakeDemo />
                 </DocDemo>
+            </DocSection>
+            <DocSection title="Code example">
+                <DocCodeSection note={`${compositionNote} The button handler here runs a local simulation; connect your own import action in the consuming app.`} code={fileIntakeSnippet} />
             </DocSection>
         </DocPage>
     ),
