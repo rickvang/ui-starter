@@ -43,7 +43,7 @@ export const Overview: Story = {
                         { title: "One object", body: "Use create a record to make it. Use modifying a record to change it. Use a wizard when a later answer depends on an earlier one." },
                         { title: "First run", body: "Use onboarding to name the workspace and offer one invite." },
                         { title: "A queue", body: "Use task management to see status, open one item, and return." },
-                        { title: "A set of numbers", body: "Use the visualization page. It stays its own page until there is a chart module." },
+                        { title: "A set of numbers", body: "Use Compare shipment backlog for two series on a shared scale, including negative or unavailable measurements. Use the data table for precise values." },
                         { title: "A file to import", body: "Use File intake to select, review, cancel, and retry. The application supplies upload or processing." },
                         { title: "People to include", body: "Use Recipient selection to search names, add them once, and remove them before sending." },
                         { title: "Evidence to inspect", body: "Use Review attachments to step through a shipment’s documents. Use Reading content for a report with cited evidence and a delivery log." },

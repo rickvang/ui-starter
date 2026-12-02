@@ -1291,3 +1291,5 @@ export const controlHeightsSnippet = librarySnippet(
 </div>`,
     "ControlHeights",
 );
+
+export { comparisonBarsSnippet, shipmentComparisonSnippet } from "./comparison-examples";

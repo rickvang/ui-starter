@@ -70,6 +70,7 @@ export const briefs = [
     { id: "ui-063", task: "A searchable command dialog groups related shipment actions under accessible names and keeps a keyboard hint footer visible." },
     { id: "ui-064", task: "A selectable report needs custom shipment cells and a summary footer whose values align with the visible table columns and reflect filtered records." },
     { id: "ui-065", task: "Investigate shipments with named text and route queries, independent status filters, accessible result counts, report loading/error retry, and native multi-select review actions." },
+    { id: "ui-077", task: "Compare two sites’ signed counts in the same time window, see an exact numeric alternative, and distinguish missing measurements from zero." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -85,6 +86,7 @@ export const patternChoices: readonly string[] = [
     "attachment-review", "segmented-setting",
     "conversation",
     "async-suggestions", "grouped-commands", "table-summary-footer", "structured-search",
+    "compare-series",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 

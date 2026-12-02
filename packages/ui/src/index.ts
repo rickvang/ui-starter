@@ -129,3 +129,5 @@ export { MediaGallery } from "./components/modules/media-gallery";
 export type { MediaGalleryContentItem, MediaGalleryImageItem, MediaGalleryItem, MediaGalleryProps } from "./components/modules/media-gallery";
 export { Conversation } from "./components/modules/conversation";
 export type { ConversationMessage, ConversationProps, ConversationStatus } from "./components/modules/conversation";
+export { ComparisonBars } from "./components/modules/comparison-bars";
+export type { ComparisonRow, ComparisonBarsProps } from "./components/modules/comparison-bars";

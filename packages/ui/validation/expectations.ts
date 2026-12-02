@@ -379,4 +379,10 @@ export const expectations = {
         explanation: "The local shipment investigation composes search, remote-suggestion state, filter chips, retry, counts and the existing Table selection bar. The app owns this workflow and its shipment data.",
         watchExports: ["StructuredSearch"],
     },
+    "ui-077": {
+        pattern: "compare-series",
+        components: ["ComparisonBars"],
+        evidence: ["src/components/modules/comparison-bars.tsx","src/components/patterns/shipment-comparison.stories.tsx"],
+        explanation: "ComparisonBars uses one signed scale, labels each series and supplies a native data table with the same values.",
+    },
 } satisfies Record<CaseId, Expectation>;
