@@ -10,6 +10,8 @@ export function RoleCombobox() {
     return (
         <Combobox
             label="Role"
+            name="role"
+            required
             options={[
                 { value: "owner", label: "Owner" },
                 { value: "editor", label: "Editor" },

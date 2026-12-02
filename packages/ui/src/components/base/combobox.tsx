@@ -1,5 +1,5 @@
 import type { InputHTMLAttributes, Ref } from "react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { type Density, useDensity } from "./density";
 import { Field, fieldDescribedBy } from "./field";
@@ -23,7 +23,7 @@ export type ComboboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type" |
 };
 
 export function Combobox({
-    label, options, value, onValueChange, hint, error, required, density, inputRef, id, className, disabled,
+    label, options, value, onValueChange, hint, error, required, density, inputRef, id, className, disabled, name, form,
     onCompositionStart, onCompositionEnd, ...inputProps
 }: ComboboxProps) {
     const resolved = useDensity(density);
@@ -36,6 +36,11 @@ export function Combobox({
     const [open, setOpen] = useState(false);
     const [activeIndex, setActiveIndex] = useState(-1);
     const activeRef = useRef<HTMLDivElement>(null);
+    const searchRef = useRef<HTMLInputElement>(null);
+    useImperativeHandle(inputRef, () => searchRef.current!, []);
+    useLayoutEffect(() => {
+        searchRef.current?.setCustomValidity(required && !value ? "Choose an option from the list." : "");
+    }, [required, value]);
     const [composing, setComposing] = useState(false);
     const displayedValue = editing ? query : selected?.label || "";
     const normalizedQuery = query.trim().toLocaleLowerCase();
@@ -79,15 +84,18 @@ export function Combobox({
             <div className="relative min-w-0" onBlur={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget as Node | null)) resetSearch();
             }}>
+                {name && <input type="hidden" form={form} name={name} value={value ?? ""} disabled={disabled} />}
                 <input
                     {...inputProps}
-                    ref={inputRef}
+                    form={form}
+                    ref={searchRef}
                     id={inputId}
                     type="text"
                     role="combobox"
                     autoComplete="off"
                     disabled={disabled}
-                    required={required}
+                    required={required && !value}
+                    aria-required={required || undefined}
                     value={displayedValue}
                     aria-autocomplete="list"
                     aria-expanded={open}

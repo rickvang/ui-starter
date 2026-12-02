@@ -66,3 +66,19 @@ test("a segmented field commits one native value and arrow keys skip unavailable
     await expect(month).toBeChecked();
     await expect(week).not.toBeChecked();
 });
+
+test("a required named combobox submits the committed identity through native FormData", async ({ page }) => {
+    await openStory(page, "components-combobox--controlled");
+    const field = page.getByRole("combobox", { name: "Role" });
+    await field.fill("edi");
+    expect(await field.evaluate((node: HTMLInputElement) => node.checkValidity())).toBe(false);
+    await field.press("ArrowDown");
+    await field.press("Enter");
+    await expect(field).toHaveValue("Editor");
+    await field.fill("another search");
+    const ids = await field.evaluate((node: HTMLInputElement) => new FormData(node.form!).getAll("role"));
+    expect(ids).toEqual(["editor"]);
+    await field.press("Escape");
+    await page.getByRole("button", { name: "Save role" }).click();
+    await expect(page.getByText("Saved role ID: editor")).toBeVisible();
+});

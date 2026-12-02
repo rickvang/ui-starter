@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { autodocsComponentParameters } from "../../../.storybook/copyable-snippets";
-import { docsFromSnippet, sliderSnippet } from "../../../.storybook/story-snippets";
+import { docsFromSnippet, sliderSnippet, frequencySliderSnippet } from "../../../.storybook/story-snippets";
 import { Slider } from "./slider";
 
 const meta = {
@@ -20,5 +20,6 @@ export const Standard: Story = {
 };
 
 export const WithHint: Story = {
+    ...docsFromSnippet(frequencySliderSnippet),
     args: { label: "Notification frequency", min: 1, max: 10, defaultValue: 4, hint: "Choose a value from 1 to 10." },
 };

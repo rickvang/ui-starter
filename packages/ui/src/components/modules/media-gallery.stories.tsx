@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { autodocsComponentParameters } from "../../../.storybook/copyable-snippets";
-import { docsFromSnippet, mediaGallerySnippet } from "../../../.storybook/story-snippets";
+import { docsFromSnippet, mediaGallerySnippet, emptyMediaGallerySnippet, singleMediaGallerySnippet } from "../../../.storybook/story-snippets";
 import { type MediaGalleryItem, MediaGallery } from "./media-gallery";
 
 const galleryItems: MediaGalleryItem[] = [
@@ -38,9 +38,11 @@ export const Standard: Story = {
 };
 
 export const Empty: Story = {
+    ...docsFromSnippet(emptyMediaGallerySnippet),
     args: { label: "Order attachments", items: [] },
 };
 
 export const Single: Story = {
+    ...docsFromSnippet(singleMediaGallerySnippet),
     args: { label: "Order attachments", items: galleryItems, allowExpand: false },
 };

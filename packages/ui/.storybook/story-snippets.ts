@@ -11,7 +11,7 @@ import {
     projectFormSnippet,
 } from "./copyable-snippets";
 
-export { mediaGallerySnippet, reviewAttachmentsSnippet } from "./media-examples";
+export { emptyMediaGallerySnippet, mediaGallerySnippet, reviewAttachmentsSnippet, singleMediaGallerySnippet } from "./media-examples";
 
 export { catalogSetupSnippet, compositionNote, drawerCompositionSnippet, libraryExportNote, membersTableSnippet } from "./copyable-snippets";
 
@@ -166,6 +166,18 @@ export const progressBarSnippet = librarySnippet(
     "ProgressBar",
     '<>\n    <ProgressBar label="Importing members" />\n    <ProgressBar label="Processing records" value={42} />\n</>',
     "ImportProgress",
+);
+
+export const requiredFileFieldSnippet = librarySnippet(
+    "FileField",
+    '<FileField label="Choose a source file" accept=".csv,text/csv" required error="Select a file to continue." hint="CSV files up to 10 MB." />',
+    "RequiredSourceFile",
+);
+
+export const frequencySliderSnippet = librarySnippet(
+    "Slider",
+    '<Slider label="Notification frequency" min={1} max={10} defaultValue={4} hint="Choose a value from 1 to 10." />',
+    "NotificationFrequency",
 );
 
 export const sliderSnippet = librarySnippet(
@@ -1252,3 +1264,28 @@ export function DispatchPeriod() {
 }`;
 
 export { conversationSnippet } from "./conversation-examples";
+
+export const focusRingSnippet = librarySnippet(
+    "Button",
+    `<div className="flex gap-spacing-04">
+    <Button variant="secondary">Review changes</Button>
+    <a href="#notes" className="focus-visible:focus-ring text-accent underline">Review notes</a>
+    <p id="notes">Payment terms updated.</p>
+</div>`,
+    "KeyboardFocus",
+);
+
+export const controlHeightsSnippet = librarySnippet(
+    "Button, Select, TextField",
+    `<div className="grid gap-spacing-04">
+    {(["dense", "standard", "wide"] as const).map((density) => (
+        <fieldset key={density} className="flex flex-wrap items-end gap-spacing-03">
+            <legend>{density}</legend>
+            <Button size={density}>Review</Button>
+            <TextField density={density} label="Name" />
+            <Select density={density} label="Status" options={[{ value: "open", label: "Open" }]} />
+        </fieldset>
+    ))}
+</div>`,
+    "ControlHeights",
+);

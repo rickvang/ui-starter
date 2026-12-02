@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "@ui-starter/ui";
+import { docsFromSnippet, focusRingSnippet } from "../../../.storybook/story-snippets";
 import { FoundationPage } from "./catalog";
 
 const meta = { title: "Foundations/Keyboard focus" } satisfies Meta;
 export default meta;
 
 export const FocusRing: StoryObj<typeof meta> = {
+    ...docsFromSnippet(focusRingSnippet),
     render: () => (
         <FoundationPage title="Keyboard focus" intro="Tab between the controls. The outline uses the theme’s focus color, width and offset.">
             <div className="flex flex-wrap items-center gap-spacing-05">

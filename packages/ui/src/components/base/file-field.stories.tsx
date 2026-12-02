@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { autodocsComponentParameters } from "../../../.storybook/copyable-snippets";
-import { docsFromSnippet, fileFieldSnippet } from "../../../.storybook/story-snippets";
+import { docsFromSnippet, fileFieldSnippet, requiredFileFieldSnippet } from "../../../.storybook/story-snippets";
 import { FileField } from "./file-field";
 
 const meta = {
@@ -20,5 +20,6 @@ export const Standard: Story = {
 };
 
 export const Required: Story = {
+    ...docsFromSnippet(requiredFileFieldSnippet),
     args: { label: "Choose a source file", required: true, error: "Select a file to continue." },
 };

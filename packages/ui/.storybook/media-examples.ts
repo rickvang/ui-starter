@@ -1,6 +1,6 @@
-import { catalogSetupSnippet } from "./copyable-snippets";
+import { catalogSetupSnippet, librarySnippet } from "./copyable-snippets";
 
-export const mediaGallerySnippet = `${catalogSetupSnippet}
+const packingSlipExampleSource = `${catalogSetupSnippet}
 import { MediaGallery, type MediaGalleryItem } from "@ui-starter/ui";
 
 const attachments: MediaGalleryItem[] = [
@@ -19,7 +19,9 @@ const attachments: MediaGalleryItem[] = [
         ),
         thumbnail: <span className="text-xs font-semibold">PACKING SLIP</span>,
     },
-];
+];`;
+
+export const mediaGallerySnippet = `${packingSlipExampleSource}
 
 export function AttachmentGallery() {
     return <MediaGallery label="Order attachments" items={attachments} allowExpand />;
@@ -65,4 +67,12 @@ const attachments: MediaGalleryItem[] = [
 
 export function ReviewAttachments() {
     return <MediaGallery label="Order attachments" items={attachments} allowExpand />;
+}`;
+
+export const emptyMediaGallerySnippet = librarySnippet("MediaGallery", '<MediaGallery label="Order attachments" items={[]} />', "EmptyAttachments");
+
+export const singleMediaGallerySnippet = `${packingSlipExampleSource}
+
+export function SinglePackingSlip() {
+    return <MediaGallery label="Order attachments" items={attachments} allowExpand={false} />;
 }`;
