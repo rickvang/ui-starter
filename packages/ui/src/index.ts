@@ -46,6 +46,13 @@ export { Toast } from "./components/base/toast";
 export type { ToastPlacement, ToastProps } from "./components/base/toast";
 export { DescriptionList } from "./components/base/description-list";
 export type { DescriptionAlign, DescriptionItem, DescriptionLayout, DescriptionListProps } from "./components/base/description-list";
+export { Combobox } from "./components/base/combobox";
+export type { ComboboxOption, ComboboxProps } from "./components/base/combobox";
+export { FilterChip } from "./components/base/filter-chip";
+export type { FilterChipProps } from "./components/base/filter-chip";
+export { ValueTokens } from "./components/base/value-tokens";
+export type { ValueTokenItem, ValueTokensProps } from "./components/base/value-tokens";
+
 export { Dialog } from "./components/layout/dialog";
 export type { DialogConfirmVariant, DialogProps } from "./components/layout/dialog";
 export { Drawer } from "./components/layout/drawer";
@@ -78,6 +85,7 @@ export { Card } from "./components/layout/card";
 export type { CardProps, CardVariant } from "./components/layout/card";
 export { Splitter } from "./components/layout/splitter";
 export type { PaneResizeOptions, SplitterProps } from "./components/layout/splitter";
+
 export { Anchor } from "./components/navigation/anchor";
 export type { AnchorItem, AnchorProps } from "./components/navigation/anchor";
 export { Breadcrumb } from "./components/navigation/breadcrumb";
@@ -94,6 +102,11 @@ export { Steps } from "./components/navigation/steps";
 export type { StepsProps } from "./components/navigation/steps";
 export { Tabs } from "./components/navigation/tabs";
 export type { TabItem, TabsProps } from "./components/navigation/tabs";
+export { DestinationNav } from "./components/navigation/destination-nav";
+export type { Destination, DestinationNavProps } from "./components/navigation/destination-nav";
+export { SplitButton } from "./components/navigation/split-button";
+export type { SplitButtonProps } from "./components/navigation/split-button";
+
 export { FormGroup } from "./components/modules/form-group";
 export type { FormGroupProps } from "./components/modules/form-group";
 export { DetailCard } from "./components/modules/detail-card";
@@ -110,20 +123,9 @@ export { ShellBar, shellDomainHelp } from "./components/modules/shell-actions";
 export type { ShellDomain } from "./components/modules/shell-actions";
 export { Table } from "./components/modules/table";
 export type { TableColumn, TableItem, TableProps } from "./components/modules/table";
-export { DestinationNav } from "./components/navigation/destination-nav";
-export type { Destination, DestinationNavProps } from "./components/navigation/destination-nav";
 export { DateRangeField } from "./components/modules/date-range-field";
 export type { DateRange, DateRangeFieldProps } from "./components/modules/date-range-field";
-export { SplitButton } from "./components/navigation/split-button";
-export type { SplitButtonProps } from "./components/navigation/split-button";
-
-
-export { Combobox } from "./components/base/combobox";
-export type { ComboboxOption, ComboboxProps } from "./components/base/combobox";
-export { FilterChip } from "./components/base/filter-chip";
-export type { FilterChipProps } from "./components/base/filter-chip";
-export { ValueTokens } from "./components/base/value-tokens";
-export type { ValueTokenItem, ValueTokensProps } from "./components/base/value-tokens";
-
 export { MediaGallery } from "./components/modules/media-gallery";
 export type { MediaGalleryContentItem, MediaGalleryImageItem, MediaGalleryItem, MediaGalleryProps } from "./components/modules/media-gallery";
+export { Conversation } from "./components/modules/conversation";
+export type { ConversationMessage, ConversationProps, ConversationStatus } from "./components/modules/conversation";
