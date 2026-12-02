@@ -6,6 +6,7 @@ export type DialogConfirmVariant = "primary" | "danger";
 
 export type DialogProps = {
     open: boolean;
+    role?: "dialog" | "alertdialog";
     title: string;
     children: ReactNode;
     confirmLabel: string;
@@ -29,6 +30,7 @@ function prefersReducedMotion() {
 
 export function Dialog({
     open,
+    role = "dialog",
     title,
     children,
     confirmLabel,
@@ -71,6 +73,7 @@ export function Dialog({
 
     return (
         <DialogFrame
+            role={role}
             title={title}
             shown={shown}
             reduce={reduce}
@@ -86,6 +89,7 @@ export function Dialog({
 }
 
 function DialogFrame({
+    role,
     title,
     children,
     shown,
@@ -96,6 +100,7 @@ function DialogFrame({
     onConfirm,
     onCancel,
 }: {
+    role: "dialog" | "alertdialog";
     title: string;
     children: ReactNode;
     shown: boolean;
@@ -107,6 +112,8 @@ function DialogFrame({
     onCancel: () => void;
 }) {
     const titleId = useId();
+    const descriptionId = useId();
+    const panel = useRef<HTMLDivElement>(null);
     const cancelRef = useRef<HTMLButtonElement>(null);
     const onCancelRef = useRef(onCancel);
     onCancelRef.current = onCancel;
@@ -116,6 +123,14 @@ function DialogFrame({
         cancelRef.current?.focus();
 
         function onKey(event: KeyboardEvent) {
+            if (event.key === "Tab" && panel.current) {
+                const stops = Array.from(panel.current.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex]')).filter(element => element.tabIndex >= 0 && !element.matches(":disabled") && element.getClientRects().length);
+                const first = stops[0], last = stops.at(-1);
+                if (first && last && (event.shiftKey ? document.activeElement === first : document.activeElement === last)) {
+                    event.preventDefault();
+                    (event.shiftKey ? last : first).focus();
+                }
+            }
             if (event.key !== "Escape") {
                 return;
             }
@@ -134,12 +149,12 @@ function DialogFrame({
 
     return createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center p-spacing-05">
-            <button type="button" aria-label="Close" className={`absolute inset-0 bg-overlay ${fade} ${shown ? "opacity-100" : "opacity-0"}`} onClick={onCancel} />
-            <div role="dialog" aria-modal="true" aria-labelledby={titleId} className={`relative flex w-full max-w-sm flex-col gap-spacing-04 rounded-md bg-surface p-spacing-05 shadow-xl ${fade} ${shown ? "opacity-100" : "opacity-0"}`}>
+            <button type="button" tabIndex={-1} aria-label="Close" className={`absolute inset-0 bg-overlay ${fade} ${shown ? "opacity-100" : "opacity-0"}`} onClick={onCancel} />
+            <div ref={panel} role={role} aria-describedby={role === "alertdialog" ? descriptionId : undefined} aria-modal="true" aria-labelledby={titleId} className={`relative flex w-full max-w-sm flex-col gap-spacing-04 rounded-md bg-surface p-spacing-05 shadow-xl ${fade} ${shown ? "opacity-100" : "opacity-0"}`}>
                 <h2 id={titleId} className="text-lg font-semibold text-ink">
                     {title}
                 </h2>
-                <div className="flex flex-col gap-spacing-04 text-sm text-ink">{children}</div>
+                <div id={descriptionId} className="flex flex-col gap-spacing-04 text-sm text-ink">{children}</div>
                 <div className="flex justify-end gap-spacing-03">
                     <Button ref={cancelRef} variant="secondary" onClick={onCancel}>
                         Cancel

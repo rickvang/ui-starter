@@ -1,7 +1,7 @@
 // SHA-256 of each public source cited as current, normalized to LF. Any source drift prompts case review.
 export const reviewedSources: Readonly<Record<string, string>> = {
-    "src/components/base/avatar.stories.tsx": "e55d4c0b917eb09cb6baaac64cf8f51f9fd022a9f8f2bc5797ae9b0c35951a02",
-    "src/components/base/avatar.tsx": "56ea31a0f4cd224633534113059477237773d1dac0f922db71567373c2e9dbde",
+    "src/components/base/avatar.stories.tsx": "ff8ffaaf41b47e7527c895bb67ef63a38e7cc7483fe966bbc4e9dfb80ce5f1da",
+    "src/components/base/avatar.tsx": "eef51d222791c1dd2df2fbe1122f83ed85409fd48cf45cc816bdcb38eeb3927d",
     "src/components/base/badge.stories.tsx": "67085c15f54d40ef9b04f6adca1ea6d403adf5f9997f2c74016200d21a68a3ab",
     "src/components/base/badge.tsx": "6d1ce3b944de496caef9d1aa242eaf1f2348d019d28d7535cee05ab540ee0d6c",
     "src/components/base/banner.stories.tsx": "467c7d7f8b7870ca80b8d21b9f0d1d84d7d2ae157bb6af58a164862780188a9b",
@@ -46,7 +46,8 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/base/value-tokens.stories.tsx": "7e920b882d2ba3ae987143f25de98c218d1d77799cba9ff511e889df7214f8a1",
     "src/components/base/value-tokens.tsx": "2e1182e97c07d6d916d972f9af9f74c89a814c620a857aee23f38a11297c4f06",
     "src/components/layout/bottom-sheet.tsx": "6f4f8486c79ddca364e2da6d0258c725d2b24a700b2e6e584d46cb07fc4e260d",
-    "src/components/layout/dialog.tsx": "b3825e55a64864ee694875b05977ad00fffbc23c91e3e45f1c96e9f711d21d00",
+    "src/components/layout/dialog.stories.tsx": "4ac55045a12049f74c952c0302b5f35601892a9db6e806f0321c8dbb61a9ea35",
+    "src/components/layout/dialog.tsx": "d27e21b2b50923f9641f7eb4b21a2d59f0cd124c1a5d2d436f4227d2ced486bf",
     "src/components/layout/drawer.stories.tsx": "bc3539ec859488bcb464e3c967b561bc4d434c244f36f28bb2a176de33131f47",
     "src/components/layout/drawer.tsx": "f1860e336a1f4995588a755957b1623f0642980f9615377dc0ddb635f40e93c9",
     "src/components/layout/expandable.tsx": "837d5991223a3d46ae7576c80da769dc4c8ac5e2167fba7082e43b0c5a16927d",
@@ -105,5 +106,5 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/patterns/review-attachments.stories.tsx": "f69cd4cebe057e0188c7c168400602f223265759f197ec2af22f7dabc7e3099c",
     "src/components/patterns/support-conversation.stories.tsx": "10cb6eb6006a1902449f27b5db7e5a78a267b23f3f940b564b10966e327b0b9c",
     "src/components/patterns/wizard.stories.tsx": "a9701b7d536bea7fd29826044813eb096b9fbf73e03c513ab417d48398ae8521",
-    "src/index.ts": "abe2c10886f8dd63ca456d8b6259032ddc1bd1265d2acee6495f69495e4c8022",
+    "src/index.ts": "cb7037b278cb24ea57595d44a51d30487a09fb8e97f409fd396c9927900d5d8d",
 };

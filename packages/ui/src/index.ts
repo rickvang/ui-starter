@@ -1,5 +1,5 @@
-export { Avatar } from "./components/base/avatar";
-export type { AvatarProps } from "./components/base/avatar";
+export { Avatar, AvatarGroup } from "./components/base/avatar";
+export type { AvatarMember, AvatarPresence, AvatarProps } from "./components/base/avatar";
 export { Badge } from "./components/base/badge";
 export type { BadgeProps } from "./components/base/badge";
 export { Loader } from "./components/base/loader";

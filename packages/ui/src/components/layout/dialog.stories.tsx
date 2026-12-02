@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { dialogSnippet, libraryExportNote } from "../../../.storybook/story-snippets";
+import { confirmReleaseSnippet, dialogSnippet, docsFromSnippet, libraryExportNote } from "../../../.storybook/story-snippets";
 import { Button } from "../base/button";
 import { TextField } from "../base/text-field";
 import { DocBullets, DocCodeSection, DocDemo, DocPage, DocRows, DocSection } from "../templates/doc";
@@ -101,4 +101,22 @@ export const DialogStory: Story = {
             </DocPage>
         );
     },
+};
+
+function ReleaseReservation() {
+    const [open, setOpen] = useState(false);
+    const [released, setReleased] = useState(false);
+    return <div className="space-y-spacing-04 p-spacing-05">
+        <Button variant="secondary" onClick={() => setOpen(true)}>Release reservation</Button>
+        <Dialog open={open} role="alertdialog" title="Release this reservation?" confirmLabel="Release"
+            onCancel={() => setOpen(false)} onConfirm={() => { setReleased(true); setOpen(false); }}>
+            Another dispatcher can claim the reserved appointment.
+        </Dialog>
+        <p role="status">{released ? "Reservation released." : "Reservation held."}</p>
+    </div>;
+}
+
+export const ConfirmRelease: Story = {
+    ...docsFromSnippet(confirmReleaseSnippet),
+    render: () => <ReleaseReservation />,
 };

@@ -354,4 +354,16 @@ export const expectations = {
         evidence: ["src/components/modules/conversation.tsx","src/components/patterns/support-conversation.stories.tsx"],
         explanation: "Conversation provides the transcript, draft composer and status actions. The caller owns messages, delivery, errors and retry, as demonstrated in the local support pattern.",
     },
+    "ui-069": {
+        pattern: "reviewer-group",
+        components: ["AvatarGroup"],
+        evidence: ["src/components/base/avatar.tsx","src/components/base/avatar.stories.tsx"],
+        explanation: "AvatarGroup discloses overflow members and supplies each presence as text.",
+    },
+    "ui-072": {
+        pattern: "urgent-acknowledgement",
+        components: ["Dialog"],
+        evidence: ["src/components/layout/dialog.tsx","src/components/layout/dialog.stories.tsx"],
+        explanation: "Dialog exposes alertdialog semantics, focuses Cancel and contains keyboard traversal until dismissal.",
+    },
 } satisfies Record<CaseId, Expectation>;
