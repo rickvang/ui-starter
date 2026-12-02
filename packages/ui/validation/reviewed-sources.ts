@@ -1,5 +1,10 @@
 // SHA-256 of each public source cited as current, normalized to LF. Any source drift prompts case review.
 export const reviewedSources: Readonly<Record<string, string>> = {
+    "src/components/modules/calendar.stories.tsx": "80d4f1699ff908bd70dff68d433f87aed2dd6688e4a2df95061d7e228f1ce644",
+    "src/components/modules/calendar.tsx": "d63e63f70d655a1cf6409ae017d25e0c99dbbd45ec4103cf76900dc1aaa2a511",
+    "src/components/modules/timer.stories.tsx": "210b111c0e4cb3072796c4d30a10e681190875e54ead5717b7719b6f2815124a",
+    "src/components/modules/timer.tsx": "31c581b7df718310800be93297c7b95477f0ad5c6aa520fffdb7ee7fb1d2006d",
+    "src/components/patterns/appointment-window.stories.tsx": "d1d33d09ea794925c3661ae6ae6ff721a30b427e0046ad5b9434c51b7bfbe2bc",
     "src/components/base/avatar.stories.tsx": "e55d4c0b917eb09cb6baaac64cf8f51f9fd022a9f8f2bc5797ae9b0c35951a02",
     "src/components/base/avatar.tsx": "56ea31a0f4cd224633534113059477237773d1dac0f922db71567373c2e9dbde",
     "src/components/base/badge.stories.tsx": "67085c15f54d40ef9b04f6adca1ea6d403adf5f9997f2c74016200d21a68a3ab",
@@ -105,5 +110,6 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/patterns/review-attachments.stories.tsx": "f69cd4cebe057e0188c7c168400602f223265759f197ec2af22f7dabc7e3099c",
     "src/components/patterns/support-conversation.stories.tsx": "10cb6eb6006a1902449f27b5db7e5a78a267b23f3f940b564b10966e327b0b9c",
     "src/components/patterns/wizard.stories.tsx": "a9701b7d536bea7fd29826044813eb096b9fbf73e03c513ab417d48398ae8521",
-    "src/index.ts": "abe2c10886f8dd63ca456d8b6259032ddc1bd1265d2acee6495f69495e4c8022",
+    "src/index.ts": "0f32fd2c1cc3e0df35e32edb7994223ff7e01c9997dd2be439b311c5530a40ed",
+    "validation/calendar-timer.spec.ts": "ac187c26792a940570335f2eb280e8dceb9609b8ef0445c0d8defab7a519dec0",
 };

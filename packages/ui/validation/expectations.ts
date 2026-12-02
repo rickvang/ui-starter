@@ -354,4 +354,22 @@ export const expectations = {
         evidence: ["src/components/modules/conversation.tsx","src/components/patterns/support-conversation.stories.tsx"],
         explanation: "Conversation provides the transcript, draft composer and status actions. The caller owns messages, delivery, errors and retry, as demonstrated in the local support pattern.",
     },
+    "ui-066": {
+        pattern: "calendar-selection",
+        components: ["Calendar"],
+        evidence: ["src/index.ts", "src/components/modules/calendar.tsx", "src/components/modules/calendar.stories.tsx", "validation/calendar-timer.spec.ts"],
+        explanation: "Calendar supplies controlled single, multiple and range selection, locale-derived weekday order, bounded date-only navigation, and keyboard focus movement. The calendar stories and focused test exercise leap-day and disabled-date edges.",
+    },
+    "ui-067": {
+        pattern: "elapsed-timer",
+        components: ["Timer"],
+        evidence: ["src/index.ts", "src/components/modules/timer.tsx", "src/components/modules/timer.stories.tsx", "validation/calendar-timer.spec.ts"],
+        explanation: "Timer derives elapsed or remaining time from caller-owned epoch anchors. Its timer output is aria-live off while a separate status reports threshold or completion changes.",
+    },
+    "ui-068": {
+        pattern: "appointment-window",
+        components: [],
+        evidence: ["src/components/patterns/appointment-window.stories.tsx", "validation/calendar-timer.spec.ts"],
+        explanation: "No single export owns an appointment workflow. The local story composes Calendar, DateRangeField, native time TextFields and Timer; a consuming app still owns timezone resolution, availability and booking persistence.",
+    },
 } satisfies Record<CaseId, Expectation>;

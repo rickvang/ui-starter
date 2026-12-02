@@ -66,6 +66,9 @@ export const briefs = [
     { id: "ui-055", task: "Review a shipment’s label and signed receipt at a readable size. Move between the attachments with the keyboard, close the expanded viewer, and return to the opener." },
     { id: "ui-056", task: "Select precisely one reporting interval using an inline strip of two or three labelled options. Arrow keys must change the submitted setting and skip unavailable choices." },
     { id: "ui-057", task: "Read earlier support messages, send a multiline reply, stop an in-progress response or retry a failed one while keeping an unsent draft and the reader’s place." },
+    { id: "ui-066", task: "Choose dates in a locale-aware month calendar using single, multiple, or range selection. Keep dates date-only, enforce disabled and min/max days, and navigate the grid by arrows, Home/End, PageUp/PageDown and year jumps while focus follows across month boundaries." },
+    { id: "ui-067", task: "Display elapsed time from an app-owned start or time remaining to an app-owned deadline. Announce threshold and completion changes, never announce every second, and respect reduced motion." },
+    { id: "ui-068", task: "Compose an appointment window from a calendar, typed local dates and wall-clock times. Accept a valid cross-midnight window, reject a reversed date/time range, report the local outcome and start an app-owned elapsed timer without claiming a booking or resolving timezone rules." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -79,7 +82,7 @@ export const patternChoices: readonly string[] = [
     "removable-token", "split-button", "mobile-destination-bar", "table-view-options", "roving-tabs", "checkable-menu",
     "file-selection", "measured-progress", "range-slider", "date-range", "resize-panes", "searchable-value",
     "attachment-review", "segmented-setting",
-    "conversation",
+    "conversation", "calendar-selection", "elapsed-timer", "appointment-window",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 
