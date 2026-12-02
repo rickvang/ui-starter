@@ -5,9 +5,23 @@ test("nested contextual actions work by keyboard and keep the visible touch trig
     await openStory(page, "components-action-menu--nested-context-actions");
     const trigger = page.getByRole("button", { name: "Invoice actions" });
     await expect(trigger).toBeVisible();
-    await trigger.click();
+    const status = page.getByRole("status");
+    const statusBefore = await status.boundingBox();
+    const triggerBox = await trigger.boundingBox();
+    await trigger.tap();
 
     const menu = page.getByRole("menu", { name: "Invoice actions" });
+    await expect(menu).toBeVisible();
+    const menuBox = await menu.boundingBox();
+    const statusAfterOpen = await status.boundingBox();
+    if (menuBox!.x > 8) {
+        expect(Math.abs(menuBox!.x + menuBox!.width - (triggerBox!.x + triggerBox!.width))).toBeLessThan(2);
+    } else {
+        expect(menuBox!.x).toBeGreaterThanOrEqual(8);
+    }
+    expect(menuBox!.x + menuBox!.width).toBeLessThanOrEqual(page.viewportSize()!.width - 8);
+    expect(statusAfterOpen!.y).toBe(statusBefore!.y);
+    await expectWithinViewport(page, '[role="menu"][aria-label="Invoice actions"]');
     const openInvoice = menu.getByRole("menuitem", { name: "Open invoice" });
     const delivery = menu.getByRole("menuitem", { name: "Delivery method" });
     await expect(openInvoice).toBeFocused();
@@ -16,6 +30,7 @@ test("nested contextual actions work by keyboard and keep the visible touch trig
     await page.keyboard.press("ArrowRight");
 
     const submenu = page.getByRole("menu", { name: "Delivery method" });
+    await expectWithinViewport(page, '[role="menu"][aria-label="Delivery method"]');
     const email = submenu.getByRole("menuitemradio", { name: "Email" });
     const inApp = submenu.getByRole("menuitemradio", { name: "In app" });
     await expect(email).toHaveAttribute("aria-checked", "true");
@@ -42,6 +57,48 @@ test("nested contextual actions work by keyboard and keep the visible touch trig
     await openInvoice.click();
     await expect(page.getByRole("status")).toContainText("Invoice 1042 opened.");
     await expect(trigger).toBeFocused();
+});
+
+test("a submenu inside a group remains keyboard-navigable and hittable at viewport edges", async ({ page }) => {
+    await openStory(page, "components-action-menu--nested-context-actions");
+    const trigger = page.getByRole("button", { name: "Invoice actions" });
+    await trigger.tap();
+    await page.keyboard.press("End");
+
+    const shareOptions = page.getByRole("menuitem", { name: "Share options" });
+    await expect(shareOptions).toBeFocused();
+    await page.keyboard.press("ArrowRight");
+    const shareMenu = page.getByRole("menu", { name: "Share options" });
+    const copyLink = shareMenu.getByRole("menuitem", { name: "Copy secure link" });
+    const emailLink = shareMenu.getByRole("menuitem", { name: "Email a link" });
+    await expect(copyLink).toBeFocused();
+    await expectWithinViewport(page, '[role="menu"][aria-label="Share options"]');
+    await page.keyboard.press("ArrowDown");
+    await expect(emailLink).toBeFocused();
+    await page.keyboard.press("ArrowLeft");
+    await expect(shareOptions).toBeFocused();
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("End");
+    const downloadOptions = shareMenu.getByRole("menuitem", { name: "Download options" });
+    await expect(downloadOptions).toBeFocused();
+    await page.keyboard.press("ArrowRight");
+    const downloadMenu = page.getByRole("menu", { name: "Download options" });
+    const downloadPdf = downloadMenu.getByRole("menuitem", { name: "Download PDF" });
+    await expect(downloadPdf).toBeFocused();
+    await expectWithinViewport(page, '[role="menu"][aria-label="Download options"]');
+    await page.keyboard.press("ArrowLeft");
+    await expect(downloadOptions).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("menu")).toHaveCount(0);
+
+    await trigger.tap();
+    await expect(page.getByRole("menuitem", { name: "Open invoice" })).toBeFocused();
+    await page.keyboard.press("End");
+    await expect(shareOptions).toBeFocused();
+    await page.keyboard.press("ArrowRight");
+    await copyLink.tap();
+    await expect(page.getByRole("status")).toContainText("Secure invoice link copied.");
+    await expect(page.getByRole("menu")).toHaveCount(0);
 });
 
 test("interactive hover card preserves pointer travel and restores focus on Escape from its action", async ({ page }) => {

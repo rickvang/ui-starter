@@ -88,8 +88,8 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/modules/table/table-parts.tsx": "5312f549bac6e60227826f29a7bad5dae577c4a94c9ef6dfa29c3e763f679568",
     "src/components/modules/table/table-toolbar.tsx": "5eae14ead6201b6ace7a7bc0fb185d1789b255c94b4c8c86f34a9d0317b75dcf",
     "src/components/modules/table/table.tsx": "0c5ff1f14feef0405f0022f429591852a998e0bcdfb10c8f3d333747c11aca79",
-    "src/components/navigation/action-menu.stories.tsx": "14747bc3913fb300a24cdd21c62ef11c2c9db0c44541189e1745faba568dcb9d",
-    "src/components/navigation/action-menu.tsx": "fa83dbda9773e48d1be922ee362b35a6187fc5741fb1260dbb9c0ec5f0b66130",
+    "src/components/navigation/action-menu.stories.tsx": "b1d414135759a7e582dc317364c6f03b14338779cf2d622a085ecb6f91927436",
+    "src/components/navigation/action-menu.tsx": "83d196ecbd72245411c170683d3b22a27559ced65dfafa25eeeddc7681bf84b6",
     "src/components/navigation/anchor.stories.tsx": "63f764ebed52f7589cfcea7b459959848c9b72e4ab1469ca491eea1b726e127a",
     "src/components/navigation/anchor.tsx": "eaa73d7dc4ba39d1c4d90ab6458fbd8dbf746c424f3917d8d4c8cf4501b9520d",
     "src/components/navigation/breadcrumb.stories.tsx": "fd0af0da20a726408f6a6b279e181a147213d1fe263c2b671c497c336500fd35",
@@ -117,5 +117,5 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/patterns/wizard.stories.tsx": "a9701b7d536bea7fd29826044813eb096b9fbf73e03c513ab417d48398ae8521",
     "src/components/patterns/workspace-administration.stories.tsx": "8e4faf3b72dc020830d616d0457f83bc6bdf9c0a3fe5b4ea6f2f1304778a9217",
     "src/index.ts": "1caa707351bbc3e601d21345f825621c4a928b9df0520ffccf1e304bc4a5d8e3",
-    "validation/menu-navigation.spec.ts": "d08a3b9c98cb61db6a478ad960f0c75e0593c6345155a7f4b00ed40b35fc9d8e",
+    "validation/menu-navigation.spec.ts": "014c8cfa98c667be8d86875ad220698ad912df08b70f23a03effad7f330f94d7",
 };

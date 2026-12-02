@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { cx } from "../../utils/cx";
 import { Button } from "../base/button";
 
@@ -75,6 +76,46 @@ export function ActionMenu({
     const menuRef = useRef<HTMLDivElement>(null);
     const itemRefs = useRef(new Map<string, HTMLButtonElement>());
     const rootRef = useRef<HTMLDivElement>(null);
+    const [submenuPositions, setSubmenuPositions] = useState<Record<string, { left: number; top: number }>>({});
+    const [rootMenuPosition, setRootMenuPosition] = useState<{ left: number; top: number; maxHeight: number }>();
+
+    function getSubmenuPosition(path: string) {
+        const anchor = itemRefs.current.get(path);
+        if (!anchor) return undefined;
+        const rect = anchor.getBoundingClientRect();
+        const width = Math.min(208, window.innerWidth - 16);
+        const placeLeft = window.innerWidth - rect.right < width + 8;
+        return {
+            left: placeLeft ? Math.max(8, rect.left - width) : Math.min(rect.right, window.innerWidth - width - 8),
+            top: Math.max(8, Math.min(rect.top, window.innerHeight - 264)),
+        };
+    }
+
+    function updateSubmenuPositions(paths = openSubmenus) {
+        const next: Record<string, { left: number; top: number }> = {};
+        for (const path of paths) {
+            const position = getSubmenuPosition(path);
+            if (position) next[path] = position;
+        }
+        setSubmenuPositions(next);
+    }
+
+    function updateRootMenuPosition() {
+        if (contextPosition || !triggerRef.current || !menuRef.current) return;
+        const trigger = triggerRef.current.getBoundingClientRect();
+        const menu = menuRef.current.getBoundingClientRect();
+        const maxHeight = Math.max(96, window.innerHeight - 16);
+        const width = Math.min(menu.width, window.innerWidth - 16);
+        const preferredLeft = align === "end" ? trigger.right - width : trigger.left;
+        const left = Math.max(8, Math.min(preferredLeft, window.innerWidth - width - 8));
+        const preferredTop = trigger.bottom + 8;
+        const top = preferredTop + Math.min(menu.height, maxHeight) > window.innerHeight - 8 && trigger.top - menu.height - 8 >= 8
+            ? trigger.top - menu.height - 8
+            : Math.max(8, Math.min(preferredTop, window.innerHeight - Math.min(menu.height, maxHeight) - 8));
+        setRootMenuPosition((previous) => previous?.left === left && previous.top === top && previous.maxHeight === maxHeight
+            ? previous
+            : { left, top, maxHeight });
+    }
 
     function focusPath(path: string) {
         setActivePath(path);
@@ -84,6 +125,8 @@ export function ActionMenu({
     function close(restoreFocus: boolean) {
         setOpen(false);
         setOpenSubmenus([]);
+        setSubmenuPositions({});
+        setRootMenuPosition(undefined);
         setContextPosition(undefined);
         if (restoreFocus && triggerRef.current?.isConnected && !triggerRef.current.disabled) triggerRef.current.focus();
     }
@@ -92,6 +135,8 @@ export function ActionMenu({
         const first = entry ?? entries(items)[0];
         setActivePath(first?.path ?? "");
         setOpenSubmenus([]);
+        setSubmenuPositions({});
+        setRootMenuPosition(undefined);
         setContextPosition(position);
         setOpen(true);
     }
@@ -100,6 +145,8 @@ export function ActionMenu({
         const next = openSubmenus.filter((existing) => pathIsWithin(path, existing));
         next.push(path);
         setOpenSubmenus(next);
+        const position = getSubmenuPosition(path);
+        if (position) setSubmenuPositions((previous) => ({ ...previous, [path]: position }));
         const first = entries(submenuItems, path)[0];
         if (first) focusPath(first.path);
     }
@@ -114,6 +161,7 @@ export function ActionMenu({
         function dismissOutside(event: PointerEvent) {
             const target = event.target;
             if (!(target instanceof Node) || rootRef.current?.contains(target)) return;
+            if (target instanceof Element && target.closest(`[data-action-menu-portal="${menuId}"]`)) return;
             close(false);
         }
 
@@ -122,7 +170,31 @@ export function ActionMenu({
             cancelAnimationFrame(frame);
             document.removeEventListener("pointerdown", dismissOutside);
         };
-    }, [open]);
+    }, [open, menuId]);
+
+    useEffect(() => {
+        if (!open || !openSubmenus.length) return;
+        const update = () => updateSubmenuPositions();
+        document.addEventListener("scroll", update, true);
+        window.addEventListener("resize", update);
+        update();
+        return () => {
+            document.removeEventListener("scroll", update, true);
+            window.removeEventListener("resize", update);
+        };
+    }, [open, openSubmenus]);
+
+    useLayoutEffect(() => {
+        if (!open || contextPosition) return;
+        const update = () => updateRootMenuPosition();
+        update();
+        document.addEventListener("scroll", update, true);
+        window.addEventListener("resize", update);
+        return () => {
+            document.removeEventListener("scroll", update, true);
+            window.removeEventListener("resize", update);
+        };
+    }, [open, contextPosition, align]);
 
     function onMenuKeyDown(event: KeyboardEvent<HTMLDivElement>, branchPath: string) {
         event.stopPropagation();
@@ -170,7 +242,7 @@ export function ActionMenu({
         let level = items;
         for (const segment of path.split("/")) {
             const item = level[Number(segment)];
-            if (item?.kind !== "submenu") return [];
+            if (item?.kind !== "submenu" && item?.kind !== "group") return [];
             level = item.items;
         }
         return level;
@@ -226,7 +298,11 @@ export function ActionMenu({
                     onPointerEnter={() => {
                         if (item.kind === "submenu" && !item.disabled) {
                             const ancestors = openSubmenus.filter((existing) => pathIsWithin(path, existing));
-                            if (!ancestors.includes(path)) setOpenSubmenus([...ancestors, path]);
+                            if (!ancestors.includes(path)) {
+                                setOpenSubmenus([...ancestors, path]);
+                                const position = getSubmenuPosition(path);
+                                if (position) setSubmenuPositions((previous) => ({ ...previous, [path]: position }));
+                            }
                         }
                     }}
                     onClick={() => {
@@ -234,7 +310,10 @@ export function ActionMenu({
                         if (item.kind === "checkable") item.onCheckedChange(!item.checked);
                         else if (item.kind === "radio") item.onSelect();
                         else if (item.kind === "submenu") {
-                            if (submenuOpen) setOpenSubmenus((previous) => previous.filter((entry) => !pathIsWithin(entry, path)));
+                            if (submenuOpen) {
+                                setOpenSubmenus((previous) => previous.filter((entry) => !pathIsWithin(entry, path)));
+                                setSubmenuPositions((previous) => Object.fromEntries(Object.entries(previous).filter(([entry]) => !pathIsWithin(entry, path))));
+                            }
                             else openSubmenu(path, item.items);
                         } else {
                             item.onSelect();
@@ -249,22 +328,28 @@ export function ActionMenu({
             );
 
             if (item.kind !== "submenu") return button;
+            const position = submenuPositions[path] ?? getSubmenuPosition(path);
             return (
-                <div key={path} className="relative">
+                <div key={path}>
                     {button}
-                    {submenuOpen ? (
-                        <div className="absolute left-0 top-full z-40 min-w-48 rounded-md border border-line bg-surface p-spacing-02 shadow-lg sm:left-full sm:top-0">
+                    {submenuOpen && position ? createPortal(
+                        <div data-action-menu-portal={menuId} style={{ position: "fixed", left: position.left, top: position.top, width: "min(13rem, calc(100vw - 1rem))", zIndex: 40 }} className="rounded-md border border-line bg-surface p-spacing-02 shadow-lg">
                             <div role="menu" aria-label={item.label} aria-orientation="vertical" onKeyDown={(event) => onMenuKeyDown(event, path)} className="flex max-h-64 min-w-48 flex-col gap-spacing-01 overflow-y-auto">
                                 {renderItems(item.items, path)}
                             </div>
-                        </div>
+                        </div>,
+                        document.body,
                     ) : null}
                 </div>
             );
         });
     }
 
-    const menuStyle = contextPosition ? { position: "fixed" as const, left: contextPosition.x, top: contextPosition.y } : undefined;
+    const menuStyle = contextPosition
+        ? { position: "fixed" as const, left: contextPosition.x, top: contextPosition.y, maxHeight: Math.max(96, window.innerHeight - 16) }
+        : rootMenuPosition
+            ? { position: "fixed" as const, left: rootMenuPosition.left, top: rootMenuPosition.top, maxHeight: rootMenuPosition.maxHeight }
+            : { position: "fixed" as const, visibility: "hidden" as const };
 
     return (
         <div ref={rootRef} className={cx("relative inline-flex flex-col items-start gap-spacing-02", className)}>
@@ -280,6 +365,7 @@ export function ActionMenu({
                     {children}
                 </div>
             ) : null}
+            <div className="relative inline-flex">
             <Button
                 ref={triggerRef}
                 variant="secondary"
@@ -317,13 +403,13 @@ export function ActionMenu({
                     style={menuStyle}
                     onKeyDown={(event) => onMenuKeyDown(event, "")}
                     className={cx(
-                        "z-30 mt-spacing-02 flex max-h-80 min-w-48 flex-col gap-spacing-01 overflow-y-auto rounded-md border border-line bg-surface p-spacing-02 shadow-lg focus-visible:focus-ring",
-                        contextPosition ? "" : align === "end" ? "right-0 top-full" : "left-0 top-full",
+                        "z-30 flex max-h-80 min-w-48 flex-col gap-spacing-01 overflow-y-auto rounded-md border border-line bg-surface p-spacing-02 shadow-lg focus-visible:focus-ring",
                     )}
                 >
                     {items.length ? renderItems(items) : <p className="px-spacing-03 py-spacing-02 text-sm text-muted">No actions available.</p>}
                 </div>
             ) : null}
+            </div>
         </div>
     );
 }

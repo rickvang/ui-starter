@@ -32,6 +32,7 @@ function NestedContextExample() {
         <div className="flex flex-col items-start gap-spacing-03">
             <ActionMenu
                 label="Invoice actions"
+                align="end"
                 contextMenuEnabled
                 contextLabel="Invoice context actions"
                 items={[
@@ -45,6 +46,22 @@ function NestedContextExample() {
                     ] },
                     { kind: "checkable", id: "completed", label: "Show completed", checked: showCompleted, onCheckedChange: setShowCompleted },
                     { kind: "action", id: "delete", label: "Delete invoice", disabled: true, onSelect: () => setResult("Delete invoice") },
+                    { kind: "group", id: "invoice-sharing", label: "Share and export", items: [
+                        { kind: "submenu", id: "share-options", label: "Share options", items: [
+                            { kind: "group", id: "share-targets", label: "Available recipients", items: [
+                                { kind: "action", id: "copy-link", label: "Copy secure link", onSelect: () => setResult("Secure invoice link copied.") },
+                                { kind: "action", id: "email-link", label: "Email a link", onSelect: () => setResult("Invoice link ready to email.") },
+                            ] },
+                        { kind: "group", id: "share-more", label: "More options", items: [
+                            { kind: "submenu", id: "download-options", label: "Download options", items: [
+                                { kind: "group", id: "download-formats", label: "File format", items: [
+                                    { kind: "action", id: "download-pdf", label: "Download PDF", onSelect: () => setResult("Invoice PDF ready to download.") },
+                                    { kind: "action", id: "download-csv", label: "Download CSV", onSelect: () => setResult("Invoice CSV ready to download.") },
+                                ] },
+                            ] },
+                        ] },
+                        ] },
+                    ] },
                 ]}
             >
                 <article className="w-full max-w-md rounded-lg border border-line bg-surface p-spacing-05">
