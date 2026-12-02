@@ -1049,3 +1049,60 @@ export function StarterForm() {
     </form>
   );
 }`;
+
+export const destinationNavSnippet = `import { DestinationNav } from "@ui-starter/ui";
+
+export function WorkspaceDestinations({ currentHref }: { currentHref: string }) {
+    return <DestinationNav label="Workspace" currentHref={currentHref} destinations={[
+        { href: "/inbox", label: "Inbox" }, { href: "/review", label: "Review" },
+    ]} />;
+}`;
+
+export const workspaceNavSnippet = `import { DestinationNav, Tabs } from "@ui-starter/ui";
+
+export function ReviewPage({ currentHref }: { currentHref: string }) {
+    return (
+        <div className="grid gap-4 pb-24 sm:grid-cols-[10rem_minmax(0,1fr)] sm:pb-0">
+            <DestinationNav label="Workspace" currentHref={currentHref} destinations={[
+                { href: "/inbox", label: "Inbox" }, { href: "/review", label: "Review" },
+            ]} />
+            <main>
+                <h1>Review</h1>
+                <Tabs label="Review queue" items={[
+                    { value: "assigned", label: "Assigned to me", content: "Review the purchasing policy." },
+                    { value: "team", label: "Team queue", content: "Three team requests." },
+                ]} />
+            </main>
+        </div>
+    );
+}`;
+
+export const adjustableSplitterSnippet = `import { Splitter } from "@ui-starter/ui";
+
+export function DocumentPreview() {
+    return <Splitter
+        start={<h2>Documents</h2>}
+        end={<article><h2>Purchase request</h2><p>Approval is due on Friday.</p></article>}
+        resize={{ label: "Documents", defaultValue: 35, min: 20, max: 70 }}
+    />;
+}`;
+
+export const dateRangeSnippet = `import { useState } from "react";
+import { DateRangeField, type DateRange } from "@ui-starter/ui";
+
+export function ReportingPeriod() {
+    const [value, setValue] = useState<DateRange>({ start: "", end: "" });
+    return <DateRangeField label="Reporting period" required
+        startName="start" endName="end" value={value} onChange={setValue} />;
+}`;
+
+export const reportingPeriodSnippet = `import { useState } from "react";
+import { Button, DateRangeField, type DateRange } from "@ui-starter/ui";
+
+export function ReportFilters({ initial, onApply }: { initial: DateRange; onApply: (range: DateRange) => void }) {
+    const [draft, setDraft] = useState(initial);
+    return <form onSubmit={(event) => { event.preventDefault(); onApply(draft); }}>
+        <DateRangeField label="Reporting period" value={draft} onChange={setDraft} required />
+        <Button type="submit">Apply dates</Button>
+    </form>;
+}`;

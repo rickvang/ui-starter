@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { libraryExportNote, splitterSnippet } from "../../../.storybook/story-snippets";
+import { adjustableSplitterSnippet, docsFromSnippet, libraryExportNote, splitterSnippet } from "../../../.storybook/story-snippets";
 import { DocBullets, DocCodeSection, DocDemo, DocPage, DocParagraph, DocSection } from "../templates/doc";
 import { Splitter } from "./splitter";
 
@@ -30,5 +30,18 @@ export const TwoPanes: Story = {
             </DocSection>
             <DocCodeSection note={libraryExportNote} code={splitterSnippet} />
         </DocPage>
+    ),
+};
+
+export const DocumentPreview: Story = {
+    ...docsFromSnippet(adjustableSplitterSnippet),
+    render: () => (
+        <div className="mx-auto max-w-4xl p-spacing-04">
+            <Splitter
+                start={<section><h2 className="font-semibold">Documents</h2><p>Purchase request</p></section>}
+                end={<article><h2 className="font-semibold">Purchase request</h2><p>Approval is due on Friday.</p></article>}
+                resize={{ label: "Documents", defaultValue: 35, min: 20, max: 70 }}
+            />
+        </div>
     ),
 };

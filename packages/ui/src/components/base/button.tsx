@@ -19,9 +19,9 @@ const variantClass: Record<ButtonVariant, string> = {
 };
 
 const sizeClass: Record<Density, string> = {
-    dense: "h-spacing-06 px-spacing-03 text-xs",
-    standard: "h-spacing-07 px-spacing-04 text-sm",
-    wide: "h-spacing-08 px-spacing-05 text-sm",
+    dense: "h-control-dense px-spacing-03 text-xs",
+    standard: "h-control-standard px-spacing-04 text-sm",
+    wide: "h-control-wide px-spacing-05 text-sm",
 };
 
 export function Button({ variant = "primary", size, type = "button", className, children, ref, ...props }: ButtonProps) {
@@ -32,7 +32,7 @@ export function Button({ variant = "primary", size, type = "button", className, 
             ref={ref}
             type={type}
             className={cx(
-                "inline-flex items-center justify-center gap-spacing-03 rounded-md font-medium transition-[color,background-color,border-color,box-shadow,transform,opacity] motion-feedback motion-reduce:transition-none active:enabled:scale-[var(--motion-scale-press)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-spacing-01 focus-visible:outline-focus",
+                "inline-flex items-center justify-center gap-spacing-03 rounded-md font-medium transition-[color,background-color,border-color,box-shadow,transform,opacity] motion-feedback motion-reduce:transition-none active:enabled:scale-[var(--motion-scale-press)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:focus-ring",
                 variantClass[variant],
                 sizeClass[density],
                 className,

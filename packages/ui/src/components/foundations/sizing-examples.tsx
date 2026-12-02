@@ -9,9 +9,9 @@ export function SizingExamples() {
                 <ExampleSpecimen
                     name="Controls"
                     uses={[
-                        ["Dense", "h-spacing-06"],
-                        ["Standard", "h-spacing-07"],
-                        ["Wide and row", "h-spacing-08"],
+                        ["Dense", "h-control-dense"],
+                        ["Standard", "h-control-standard"],
+                        ["Wide controls", "h-control-wide"],
                     ]}
                 >
                     <div className="flex max-w-sm flex-col gap-spacing-04">

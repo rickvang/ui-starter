@@ -20,9 +20,9 @@ export type SelectProps = Omit<SelectHTMLAttributes<HTMLSelectElement>, "size"> 
 };
 
 const selectClass: Record<Density, string> = {
-    dense: "h-spacing-06 w-full appearance-none rounded-md bg-surface px-spacing-03 pr-spacing-06 text-xs text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-spacing-01 focus-visible:outline-focus",
-    standard: "h-spacing-07 w-full appearance-none rounded-md bg-surface px-spacing-03 pr-spacing-07 text-sm text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-spacing-01 focus-visible:outline-focus",
-    wide: "h-spacing-08 w-full appearance-none rounded-md bg-surface px-spacing-04 pr-spacing-08 text-sm text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-spacing-01 focus-visible:outline-focus",
+    dense: "h-control-dense w-full appearance-none rounded-md bg-surface px-spacing-03 pr-spacing-06 text-xs text-ink outline-none focus-visible:focus-ring",
+    standard: "h-control-standard w-full appearance-none rounded-md bg-surface px-spacing-03 pr-spacing-07 text-sm text-ink outline-none focus-visible:focus-ring",
+    wide: "h-control-wide w-full appearance-none rounded-md bg-surface px-spacing-04 pr-spacing-08 text-sm text-ink outline-none focus-visible:focus-ring",
 };
 
 const chevronClass: Record<Density, string> = {

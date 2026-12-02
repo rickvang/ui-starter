@@ -16,9 +16,9 @@ export type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size">
 };
 
 const inputClass: Record<Density, string> = {
-    dense: "h-spacing-06 w-full min-w-0 rounded-md bg-surface px-spacing-03 text-xs text-ink outline-none placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-spacing-01 focus-visible:outline-focus",
-    standard: "h-spacing-07 w-full min-w-0 rounded-md bg-surface px-spacing-03 text-sm text-ink outline-none placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-spacing-01 focus-visible:outline-focus",
-    wide: "h-spacing-08 w-full min-w-0 rounded-md bg-surface px-spacing-04 text-sm text-ink outline-none placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-spacing-01 focus-visible:outline-focus",
+    dense: "h-control-dense w-full min-w-0 rounded-md bg-surface px-spacing-03 text-xs text-ink outline-none placeholder:text-muted focus-visible:focus-ring",
+    standard: "h-control-standard w-full min-w-0 rounded-md bg-surface px-spacing-03 text-sm text-ink outline-none placeholder:text-muted focus-visible:focus-ring",
+    wide: "h-control-wide w-full min-w-0 rounded-md bg-surface px-spacing-04 text-sm text-ink outline-none placeholder:text-muted focus-visible:focus-ring",
 };
 
 export function TextField({ label, hint, error, required, layout = "stacked", density, id, className, type, ...props }: TextFieldProps) {

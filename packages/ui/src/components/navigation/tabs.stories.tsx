@@ -51,7 +51,7 @@ export const Motion: Story = {
                     </DocDemo>
                 </DocSection>
                 <DocSection title="When to use">
-                    <DocBullets items={["The sections are peers on one surface.", "The person should see which tab is current while the mark moves."]} />
+                    <DocBullets items={["The sections are peers on one surface.", "Use Left and Right Arrow, Home, or End to move between sections. Tab moves on to the current panel."]} />
                 </DocSection>
                 <DocSection title="When not to use">
                     <DocBullets items={["A route change. Use the shell.", "A pill bar from another system. These tabs stay an underline."]} />
