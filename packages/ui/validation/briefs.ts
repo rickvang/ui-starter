@@ -71,6 +71,8 @@ export const briefs = [
     { id: "ui-064", task: "A selectable report needs custom shipment cells and a summary footer whose values align with the visible table columns and reflect filtered records." },
     { id: "ui-065", task: "Investigate shipments with named text and route queries, independent status filters, accessible result counts, report loading/error retry, and native multi-select review actions." },
     { id: "ui-077", task: "Compare two sites’ signed counts in the same time window, see an exact numeric alternative, and distinguish missing measurements from zero." },
+    { id: "ui-079", task: "Compare several carrier offers in a transposed table with carriers as columns and grouped route criteria as rows. Add and reorder offers, identify ties, and keep unavailable values distinct from zero." },
+    { id: "ui-080", task: "Review a dispatch dashboard’s aging shipment distribution by booking cohort. Read each age-band count against the cohort denominator and keep the values understandable without color." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -86,7 +88,7 @@ export const patternChoices: readonly string[] = [
     "attachment-review", "segmented-setting",
     "conversation",
     "async-suggestions", "grouped-commands", "table-summary-footer", "structured-search",
-    "compare-series",
+    "compare-series", "comparison-table", "cohort-matrix",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 
