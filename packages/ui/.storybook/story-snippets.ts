@@ -11,6 +11,8 @@ import {
     projectFormSnippet,
 } from "./copyable-snippets";
 
+export { mediaGallerySnippet, reviewAttachmentsSnippet } from "./media-examples";
+
 export { catalogSetupSnippet, compositionNote, drawerCompositionSnippet, libraryExportNote, membersTableSnippet } from "./copyable-snippets";
 
 export function docsFromSnippet(code: string) {

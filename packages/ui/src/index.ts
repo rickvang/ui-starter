@@ -124,3 +124,6 @@ export { FilterChip } from "./components/base/filter-chip";
 export type { FilterChipProps } from "./components/base/filter-chip";
 export { ValueTokens } from "./components/base/value-tokens";
 export type { ValueTokenItem, ValueTokensProps } from "./components/base/value-tokens";
+
+export { MediaGallery } from "./components/modules/media-gallery";
+export type { MediaGalleryContentItem, MediaGalleryImageItem, MediaGalleryItem, MediaGalleryProps } from "./components/modules/media-gallery";
