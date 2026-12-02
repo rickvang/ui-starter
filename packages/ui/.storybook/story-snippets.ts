@@ -188,6 +188,48 @@ export const dropdownSnippet = librarySnippet(
     "RowActionsDropdown",
 );
 
+export const actionMenuSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { ActionMenu } from "@ui-starter/ui";
+
+export function ProjectActions() {
+    const [showLabels, setShowLabels] = useState(false);
+    const [result, setResult] = useState("Choose an action.");
+
+    return (
+        <div className="flex flex-col items-start gap-spacing-03">
+            <ActionMenu
+                label="Project actions"
+                items={[
+                    { kind: "action", id: "rename", label: "Rename", onSelect: () => setResult("Rename project") },
+                    { kind: "action", id: "duplicate", label: "Duplicate", onSelect: () => setResult("Duplicate project") },
+                    { kind: "checkable", id: "labels", label: "Show labels", checked: showLabels, onCheckedChange: setShowLabels },
+                ]}
+            />
+            <p role="status" className="text-sm text-muted">{showLabels ? "Labels are visible." : result}</p>
+        </div>
+    );
+}`;
+
+export const commandPaletteSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { CommandPalette } from "@ui-starter/ui";
+
+export function WorkspaceCommands() {
+    const [result, setResult] = useState("No command has run.");
+    const commands = [
+        { id: "create-project", label: "Create project", onSelect: () => setResult("Create project") },
+        { id: "invite-member", label: "Invite member", keywords: ["people"], onSelect: () => setResult("Invite member") },
+    ];
+
+    return (
+        <div className="flex flex-col items-start gap-spacing-03">
+            <CommandPalette commands={commands} />
+            <p role="status" className="text-sm text-muted">{result}</p>
+        </div>
+    );
+}`;
+
 export const menuSnippet = librarySnippet(
     "Menu",
     `<nav aria-label="Account">

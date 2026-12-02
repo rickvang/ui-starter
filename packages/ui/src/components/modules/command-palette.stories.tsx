@@ -1,0 +1,43 @@
+import { useState } from "react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { commandPaletteSnippet, docsFromSnippet } from "../../../.storybook/story-snippets";
+import { CommandPalette } from "./command-palette";
+
+function CommandPaletteExample() {
+    const [result, setResult] = useState("No command has run.");
+    const commands = [
+        { id: "create-project", label: "Create project", description: "Start a new project.", keywords: ["new"], onSelect: () => setResult("Create project") },
+        { id: "open-project-settings", label: "Open project settings", description: "Change project details and access.", keywords: ["edit"], onSelect: () => setResult("Project settings") },
+        { id: "invite-member", label: "Invite member", description: "Add someone to the workspace.", keywords: ["people"], onSelect: () => setResult("Invite member") },
+        { id: "sync", label: "Sync workspace", description: "Unavailable while offline.", disabled: true, onSelect: () => setResult("Sync workspace") },
+    ];
+
+    return (
+        <div className="flex flex-col items-start gap-spacing-03">
+            <CommandPalette commands={commands} />
+            <p role="status" className="text-sm text-muted">{result}</p>
+        </div>
+    );
+}
+
+const meta = {
+    title: "Modules/Command Palette",
+    component: CommandPalette,
+    parameters: {
+        docs: {
+            description: {
+                component: "A caller-triggered searchable command dialog. It has no built-in keyboard shortcut; the app owns how it opens.",
+            },
+        },
+    },
+} satisfies Meta<typeof CommandPalette>;
+
+export default meta;
+
+type Story = Omit<StoryObj<typeof meta>, "args">;
+
+export const Default: Story = {
+    name: "Search and run commands",
+    render: () => <CommandPaletteExample />,
+    ...docsFromSnippet(commandPaletteSnippet),
+};
