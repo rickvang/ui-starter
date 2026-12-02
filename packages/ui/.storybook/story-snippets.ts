@@ -1290,3 +1290,5 @@ export const controlHeightsSnippet = librarySnippet(
 </div>`,
     "ControlHeights",
 );
+
+export { publicationBoardSnippet } from "./publication-examples";
