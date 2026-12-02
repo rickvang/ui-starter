@@ -354,4 +354,16 @@ export const expectations = {
         evidence: ["src/components/modules/conversation.tsx","src/components/patterns/support-conversation.stories.tsx"],
         explanation: "Conversation provides the transcript, draft composer and status actions. The caller owns messages, delivery, errors and retry, as demonstrated in the local support pattern.",
     },
+    "ui-075": {
+        pattern: "edit-markdown-note",
+        components: ["@ui-starter/ui/rich-content#MarkdownNoteEditor"],
+        evidence: ["src/optional/rich-content/index.ts","src/optional/rich-content/markdown-note-editor.tsx","src/components/patterns/support-handoff.stories.tsx"],
+        explanation: "The optional editor preserves the source draft, wraps the selected text, validates links and offers a separate reading preview.",
+    },
+    "ui-076": {
+        pattern: "read-markdown-note",
+        components: ["@ui-starter/ui/rich-content#MarkdownNote"],
+        evidence: ["src/optional/rich-content/index.ts","src/optional/rich-content/markdown-note.tsx","src/optional/rich-content/note.stories.tsx"],
+        explanation: "Import the reader from the optional rich-content entry point. It renders Markdown and uses the library’s syntax roles for JSON.",
+    },
 } satisfies Record<CaseId, Expectation>;

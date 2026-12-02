@@ -1289,3 +1289,5 @@ export const controlHeightsSnippet = librarySnippet(
 </div>`,
     "ControlHeights",
 );
+
+export { noteReadingSnippet, noteEditingSnippet, supportToolsSnippet } from "./note-examples";

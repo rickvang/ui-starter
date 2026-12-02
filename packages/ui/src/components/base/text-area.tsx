@@ -1,4 +1,4 @@
-import type { ReactNode, TextareaHTMLAttributes } from "react";
+import type { ReactNode, Ref, TextareaHTMLAttributes } from "react";
 import { useId } from "react";
 import { cx } from "../../utils/cx";
 import { type Density, useDensity } from "./density";
@@ -8,6 +8,7 @@ type TextAreaLayout = "stacked" | "horizontal";
 
 export type TextAreaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
     label: string;
+    ref?: Ref<HTMLTextAreaElement>;
     hint?: ReactNode;
     error?: ReactNode;
     required?: boolean;

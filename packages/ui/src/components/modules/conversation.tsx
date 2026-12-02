@@ -23,6 +23,8 @@ export type ConversationProps = {
     onStop: () => void;
     onRetry: () => void;
     statusMessage?: ReactNode;
+    /** Optional app-owned reply tools, such as attachments or dictation. */
+    composerTools?: ReactNode;
     disabled?: boolean;
     className?: string;
 };
@@ -37,6 +39,7 @@ export function Conversation({
     onStop,
     onRetry,
     statusMessage,
+    composerTools,
     disabled = false,
     className,
 }: ConversationProps) {
@@ -191,7 +194,8 @@ export function Conversation({
                         hint="Press Enter to send. Use Shift+Enter for a new line."
                         className="min-w-0"
                     />
-                    <div className="flex justify-end">
+                    <div className="flex flex-wrap items-center justify-end gap-spacing-03">
+                        {composerTools}
                         <Button type="submit" disabled={disabled || !draft.trim()}>Send reply</Button>
                     </div>
                 </form>

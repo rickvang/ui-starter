@@ -76,7 +76,7 @@ const supplementaryExports = {
     ],
 } as const;
 
-type PublicExport = { exportedName: string; sourceName: string; isTypeOnly: boolean };
+type PublicExport = { moduleName: string; exportedName: string; sourceName: string; isTypeOnly: boolean };
 type ConsumerImports = Map<string, { values: string[]; types: string[] }>;
 
 function findSourceFile(modulePath: string, fromFile: string): string | undefined {
@@ -85,7 +85,7 @@ function findSourceFile(modulePath: string, fromFile: string): string | undefine
     return candidates.find((candidate) => existsSync(candidate));
 }
 
-function publicExports(indexSource: string, indexPath: string): { byFile: Map<string, PublicExport[]>; all: Map<string, PublicExport> } {
+function publicExports(indexSource: string, indexPath: string, moduleName: string): { byFile: Map<string, PublicExport[]>; all: Map<string, PublicExport> } {
     const sourceFile = ts.createSourceFile(indexPath, indexSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
     const byFile = new Map<string, PublicExport[]>();
     const all = new Map<string, PublicExport>();
@@ -96,6 +96,7 @@ function publicExports(indexSource: string, indexPath: string): { byFile: Map<st
         if (!target) continue;
         for (const element of statement.exportClause.elements) {
             const item = {
+                moduleName,
                 exportedName: element.name.text,
                 sourceName: element.propertyName?.text ?? element.name.text,
                 isTypeOnly: statement.isTypeOnly || element.isTypeOnly,
@@ -109,7 +110,7 @@ function publicExports(indexSource: string, indexPath: string): { byFile: Map<st
     return { byFile, all };
 }
 
-function collectConsumerImports(sourceFile: ts.SourceFile, exportsByFile: Map<string, PublicExport[]>, allExports: Map<string, PublicExport>): ConsumerImports {
+function collectConsumerImports(sourceFile: ts.SourceFile, exportsByFile: Map<string, PublicExport[]>, packages: Map<string, Map<string, PublicExport>>): ConsumerImports {
     const storyPath = sourceFile.fileName;
     const imports: ConsumerImports = new Map();
     const add = (moduleName: string, category: "values" | "types", specifier: string) => {
@@ -123,11 +124,11 @@ function collectConsumerImports(sourceFile: ts.SourceFile, exportsByFile: Map<st
         const moduleName = statement.moduleSpecifier.text;
         const bindings = statement.importClause.namedBindings;
         if (!bindings || !ts.isNamedImports(bindings)) continue;
-        const sourceModule = moduleName === "@ui-starter/ui" ? allExports : undefined;
-        const localExports = moduleName !== "@ui-starter/ui" && moduleName !== "react"
+        const sourceModule = packages.get(moduleName);
+        const localExports = moduleName.startsWith(".")
             ? exportsByFile.get(findSourceFile(moduleName, storyPath) ?? "")
             : undefined;
-        if (moduleName !== "@ui-starter/ui" && moduleName !== "react" && !localExports) continue;
+        if (!sourceModule && moduleName !== "react" && !localExports) continue;
         for (const element of bindings.elements) {
             const localName = element.propertyName?.text ?? element.name.text;
             if (moduleName === "react") {
@@ -136,7 +137,7 @@ function collectConsumerImports(sourceFile: ts.SourceFile, exportsByFile: Map<st
             }
             const exported = sourceModule?.get(localName) ?? localExports?.find((item) => item.sourceName === localName);
             if (!exported) continue;
-            add("@ui-starter/ui", statement.importClause.isTypeOnly || element.isTypeOnly || exported.isTypeOnly ? "types" : "values", element.propertyName ? `${exported.exportedName} as ${element.name.text}` : exported.exportedName);
+            add(exported.moduleName, statement.importClause.isTypeOnly || element.isTypeOnly || exported.isTypeOnly ? "types" : "values", element.propertyName ? `${exported.exportedName} as ${element.name.text}` : exported.exportedName);
         }
     }
     return imports;
@@ -180,9 +181,20 @@ export async function experimental_manifests(
     options: PresetOptions,
 ): Promise<ManifestCollection> {
     const components = existing.components?.components ?? {};
-    const indexPath = resolve(process.cwd(), "src/index.ts");
-    const indexTs = await readFile(indexPath, "utf8");
-    const { byFile: exportsByFile, all: allExports } = publicExports(indexTs, indexPath);
+    const manifest = JSON.parse(await readFile(resolve(process.cwd(), "package.json"), "utf8")) as {
+        name: string; exports: Record<string, string | { types?: string }>;
+    };
+    const packages = new Map<string, Map<string, PublicExport>>();
+    const exportsByFile = new Map<string, PublicExport[]>();
+    for (const [key, entry] of Object.entries(manifest.exports)) {
+        if (typeof entry === "string" || !entry.types) continue;
+        const moduleName = manifest.name + (key === "." ? "" : key.slice(1));
+        const indexPath = resolve(process.cwd(), entry.types);
+        const parsed = publicExports(await readFile(indexPath, "utf8"), indexPath, moduleName);
+        packages.set(moduleName, parsed.all);
+        for (const [file, entries] of parsed.byFile) exportsByFile.set(file, [...(exportsByFile.get(file) ?? []), ...entries]);
+    }
+    const allExports = packages.get(manifest.name);
     if (!options.manifestEntries?.length) return existing;
     const provider = (await options.presets.apply("experimental_storyDocsProvider", async () => undefined)) as StoryDocsProvider;
     const groupedEntries = new Map<string, IndexEntry[]>();
@@ -231,7 +243,7 @@ export async function experimental_manifests(
 
             const fullPath = resolve(process.cwd(), importPath);
             const source = ts.createSourceFile(fullPath, await readFile(fullPath, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-            for (const [moduleName, names] of collectConsumerImports(source, exportsByFile, allExports)) {
+            for (const [moduleName, names] of collectConsumerImports(source, exportsByFile, packages)) {
                 const bucket = consumerImports.get(moduleName) ?? { values: [], types: [] };
                 bucket.values.push(...names.values);
                 bucket.types.push(...names.types);
@@ -267,7 +279,7 @@ export async function experimental_manifests(
         if (related) {
             component.subcomponents = { ...component.subcomponents };
             for (const item of related) {
-                if (!allExports.has(item.name)) continue;
+                if (!allExports?.has(item.name)) continue;
                 component.subcomponents[item.name] = relatedExport(item.name, item.path, item.description);
             }
         }

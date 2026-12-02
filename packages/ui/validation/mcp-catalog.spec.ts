@@ -189,5 +189,13 @@ test("Storybook MCP initializes, looks up docs, and discovers every canonical st
         expect(docs).toContain(`export function ${example}(`);
     }
 
+    const note = indexedStories.find(entry => entry.title === "Modules/Markdown note");
+    expect(note).toBeDefined();
+    const richGroup = textFromToolResult(await rpc("tools/call", { name: "docs-show", arguments: { id: note!.id.split("--")[0] } }), "Optional note group");
+    expect(richGroup).toContain("@ui-starter/ui/rich-content");
+    const richStory = textFromToolResult(await rpc("tools/call", { name: "docs-show-story", arguments: { storyId: note!.id } }), "Optional note story");
+    expect(richStory).toContain("Consumer example");
+    expect(richStory).toContain("@ui-starter/ui/rich-content");
+
     expect(discoverableIds, "docs-list should preserve every published story ID, including siblings that share a title").toEqual(indexedIds);
 });
