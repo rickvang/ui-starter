@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { AccountScreen, type AccountFacts } from "@ui-starter/ui";
 import { accountInformationSnippet, compositionNote } from "../../../.storybook/story-snippets";
 import { Badge } from "../base/badge";
 import { Button } from "../base/button";
-import { AccountScreen, type AccountFacts } from "../modules/account-screen";
 import { Shell } from "../modules/shell";
 import { ShellBar, shellDomainHelp } from "../modules/shell-actions";
 import { Menu } from "../navigation/menu";
@@ -71,7 +71,13 @@ function placeHelp(place: Place, domain: Domain): { title: string; body: string 
 
 const meta = {
     title: "Patterns/Account information",
-    parameters: { layout: "fullscreen" },
+    component: AccountScreen,
+    parameters: {
+        layout: "fullscreen",
+        docs: {
+            description: { component: "Account information opened from the person's avatar. The shell and current domain remain available while profile, sign-in, notices, language, and removal stay person-scoped. Use `patterns-account-information-integration--account-information-in-shell` for a consumer-ready composition; this story is the full interactive preview." },
+        },
+    },
 } satisfies Meta;
 
 export default meta;
@@ -80,6 +86,12 @@ type Story = StoryObj<typeof meta>;
 
 export const AccountInformation: Story = {
     name: "Account information",
+    args: {
+        facts: { name: "Alex Kim", email: "alex@north.example", emailNotices: true, language: "english" },
+        removed: false,
+        onChange: () => undefined,
+        onRemove: () => undefined,
+    },
     render: () => {
         const [facts, setFacts] = useState<AccountFacts>({
             name: "Alex Kim",

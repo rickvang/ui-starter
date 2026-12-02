@@ -15,10 +15,15 @@ export const inviteRules = ["owners", "members"] as const;
 
 export type InviteRule = (typeof inviteRules)[number];
 
+/** The product-specific values shown and edited by SettingsScreen. */
 export type SettingsFacts = {
+    /** Product name; used to identify the product during removal. */
     name: string;
+    /** Optional description shown in the Product section. */
     description: string;
+    /** Who may invite people to this product. */
     invite: InviteRule;
+    /** Whether members may create projects. */
     membersCanCreate: boolean;
 };
 
@@ -28,13 +33,20 @@ export const settingsSections = [
     { value: "remove", label: "Remove" },
 ] as const;
 
-export type SettingsSection = (typeof settingsSections)[number]["value"];
+/** A product settings section that can be mounted as a standalone shell page. */
+export type SettingsSection = "product" | "access" | "remove";
 
+/** Props for the product settings module. Keep persistence and routing in the consuming app. */
 export type SettingsScreenProps = {
+    /** Product values displayed and edited by the settings screen. */
     facts: SettingsFacts;
+    /** Show the completed removal state instead of the settings controls. */
     removed: boolean;
+    /** Persist the edited product values in the consuming app. */
     onChange: (facts: SettingsFacts) => void;
+    /** Run the consuming app's product removal action after confirmation. */
     onRemove: () => void;
+    /** Render one section in a shell sidebar instead of the tabbed screen. */
     section?: SettingsSection;
 };
 
@@ -257,6 +269,12 @@ function SettingsPart({ section, facts, onChange, onRemove }: { section: Setting
     }
 }
 
+/**
+ * Product settings for name, access rules, and guarded product removal.
+ * Import from `@ui-starter/ui`; the app owns persistence and routing.
+ * Consumer shell example: `patterns-product-settings-integration--product-settings-in-shell`.
+ * Full interactive preview: `patterns-product-settings--product-settings`.
+ */
 export function SettingsScreen({ facts, removed, onChange, onRemove, section }: SettingsScreenProps) {
     const titleId = useId();
 

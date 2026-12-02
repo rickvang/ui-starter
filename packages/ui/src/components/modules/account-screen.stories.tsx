@@ -1,8 +1,8 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { AccountScreen, type AccountFacts } from "@ui-starter/ui";
 import { accountScreenSnippet, libraryExportNote } from "../../../.storybook/story-snippets";
 import { DocDemo, DocList, DocCodeSection, DocPage, DocSection } from "../templates/doc";
-import { AccountScreen, type AccountFacts } from "./account-screen";
 
 const initialFacts: AccountFacts = {
     name: "Alex Kim",
@@ -13,7 +13,13 @@ const initialFacts: AccountFacts = {
 
 const meta = {
     title: "Modules/Account",
-    parameters: { layout: "fullscreen" },
+    component: AccountScreen,
+    parameters: {
+        layout: "fullscreen",
+        docs: {
+            description: { component: "The person's profile, sign-in, email notices, language, and confirmed account removal. The app owns persistence and routing; account details stay independent of the current product or organization. Use `patterns-account-information-integration--account-information-in-shell` for the consumer composition; `patterns-account-information--account-information` keeps the full interactive preview." },
+        },
+    },
 } satisfies Meta;
 
 export default meta;
@@ -22,6 +28,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Account: Story = {
     name: "Account",
+    args: { facts: initialFacts, removed: false, onChange: () => undefined, onRemove: () => undefined },
     render: () => {
         const [facts, setFacts] = useState(initialFacts);
         const [removed, setRemoved] = useState(false);

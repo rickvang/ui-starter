@@ -1,10 +1,11 @@
 import { useState, type ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { SettingsScreen, type SettingsFacts } from "@ui-starter/ui";
 import { compositionNote, productSettingsSnippet } from "../../../.storybook/story-snippets";
 import { Avatar } from "../base/avatar";
 import { Badge } from "../base/badge";
 import { Button } from "../base/button";
-import { SettingsScreen, settingsSections, type SettingsFacts, type SettingsSection } from "../modules/settings-screen";
+import { settingsSections, type SettingsSection } from "../modules/settings-screen";
 import { Shell } from "../modules/shell";
 import { ShellBar, shellDomainHelp } from "../modules/shell-actions";
 import { Menu } from "../navigation/menu";
@@ -138,7 +139,13 @@ function SectionSettings() {
 
 const meta = {
     title: "Patterns/Product settings",
-    parameters: { layout: "fullscreen" },
+    component: SettingsScreen,
+    parameters: {
+        layout: "fullscreen",
+        docs: {
+            description: { component: "Product settings within the application shell. The settings action opens the product module while domain navigation stays available. Use `patterns-product-settings-integration--product-settings-in-shell` for a consumer-ready composition; this story is the full interactive preview." },
+        },
+    },
 } satisfies Meta;
 
 export default meta;
@@ -147,6 +154,12 @@ type Story = StoryObj<typeof meta>;
 
 export const ProductSettings: Story = {
     name: "Product settings",
+    args: {
+        facts: { name: "North", description: "The open work for this product.", invite: "owners", membersCanCreate: false },
+        removed: false,
+        onChange: () => undefined,
+        onRemove: () => undefined,
+    },
     render: () => {
         const [facts, setFacts] = useState<SettingsFacts>({
             name: "North",

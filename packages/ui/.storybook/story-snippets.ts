@@ -567,26 +567,51 @@ export const shellSnippet = moduleSnippet(
     "MembersShell",
 );
 
-export const settingsScreenSnippet = moduleSnippet(
-    "SettingsScreen",
-    `<SettingsScreen
-    product="North"
-    sections={[{ id: "general", label: "General" }]}
-    facts={{ name: "North", slug: "north" }}
-/>`,
-    "NorthSettings",
-);
+export const settingsScreenSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { SettingsScreen, type SettingsFacts } from "@ui-starter/ui";
 
-export const accountScreenSnippet = moduleSnippet(
-    "AccountScreen",
-    `<AccountScreen
-    name="Alex Kim"
-    email="alex@example.com"
-    languages={[{ id: "en", label: "English" }]}
-    facts={{ role: "Owner" }}
-/>`,
-    "OwnerAccount",
-);
+export function ProductSettingsScreen() {
+    const [facts, setFacts] = useState<SettingsFacts>({
+        name: "North",
+        description: "The open work for this product.",
+        invite: "owners",
+        membersCanCreate: false,
+    });
+    const [removed, setRemoved] = useState(false);
+
+    return (
+        <SettingsScreen
+            facts={facts}
+            removed={removed}
+            onChange={setFacts}
+            onRemove={() => setRemoved(true)}
+        />
+    );
+}`;
+
+export const accountScreenSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { AccountScreen, type AccountFacts } from "@ui-starter/ui";
+
+export function PersonAccount() {
+    const [facts, setFacts] = useState<AccountFacts>({
+        name: "Alex Kim",
+        email: "alex@north.example",
+        emailNotices: true,
+        language: "english",
+    });
+    const [removed, setRemoved] = useState(false);
+
+    return (
+        <AccountScreen
+            facts={facts}
+            removed={removed}
+            onChange={setFacts}
+            onRemove={() => setRemoved(true)}
+        />
+    );
+}`;
 
 export const tableFindSnippet = `${membersTableSnippet}
 
@@ -684,9 +709,90 @@ export const navigatingDomainsSnippet = shellSnippet;
 
 export const switchingOrganizationsSnippet = shellSnippet;
 
-export const productSettingsSnippet = settingsScreenSnippet;
+export const productSettingsSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { Button, Menu, SettingsScreen, Shell, ShellBar, type SettingsFacts } from "@ui-starter/ui";
 
-export const accountInformationSnippet = accountScreenSnippet;
+const domains = [
+    { value: "projects", label: "Projects" },
+    { value: "members", label: "Members" },
+];
+
+export function ProductSettings() {
+    const [facts, setFacts] = useState<SettingsFacts>({
+        name: "North",
+        description: "The open work for this product.",
+        invite: "owners",
+        membersCanCreate: false,
+    });
+    const [removed, setRemoved] = useState(false);
+    const [settingsOpen, setSettingsOpen] = useState(false);
+
+    return (
+        <Shell
+            frame="side-header"
+            product={<span>North</span>}
+            navigation={<Menu items={domains} defaultValue="projects" />}
+            settings={<Button variant="ghost" onClick={() => setSettingsOpen((open) => !open)}>Settings</Button>}
+            header={<ShellBar title={settingsOpen ? "Settings" : "Projects"} helpTitle="Projects" helpBody="Open work in this organization." name="Alex Kim" />}
+            help={null}
+            user={null}
+        >
+            {settingsOpen ? (
+                <SettingsScreen facts={facts} removed={removed} onChange={setFacts} onRemove={() => setRemoved(true)} />
+            ) : (
+                <main>Project page</main>
+            )}
+        </Shell>
+    );
+}`;
+
+export const accountInformationSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { AccountScreen, Button, Menu, Shell, ShellBar, type AccountFacts } from "@ui-starter/ui";
+
+const domains = [
+    { value: "projects", label: "Projects" },
+    { value: "members", label: "Members" },
+];
+
+export function AccountInformation() {
+    const [facts, setFacts] = useState<AccountFacts>({
+        name: "Alex Kim",
+        email: "alex@north.example",
+        emailNotices: true,
+        language: "english",
+    });
+    const [removed, setRemoved] = useState(false);
+    const [accountOpen, setAccountOpen] = useState(false);
+
+    return (
+        <Shell
+            frame="side-header"
+            product={<span>North</span>}
+            navigation={<Menu items={domains} defaultValue="projects" />}
+            settings={<Button variant="ghost">Settings</Button>}
+            header={
+                <ShellBar
+                    title={accountOpen ? "Account" : "Projects"}
+                    helpTitle="Projects"
+                    helpBody="Open work in this organization."
+                    name={facts.name}
+                    accountCurrent={accountOpen}
+                    onAccount={() => setAccountOpen((open) => !open)}
+                />
+            }
+            help={null}
+            user={null}
+        >
+            {accountOpen ? (
+                <AccountScreen facts={facts} removed={removed} onChange={setFacts} onRemove={() => setRemoved(true)} />
+            ) : (
+                <main>Project page</main>
+            )}
+        </Shell>
+    );
+}`;
 
 export const templatesOverviewSnippet = `${catalogSetupSnippet}
 import { Button, TextField } from "@ui-starter/ui";

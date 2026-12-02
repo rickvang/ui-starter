@@ -3,7 +3,8 @@ import type { StorybookConfig } from "@storybook/react-vite";
 
 const config: StorybookConfig = {
     stories: ["../src/**/*.stories.tsx"],
-    addons: ["@storybook/addon-docs"],
+    addons: ["@storybook/addon-docs", "@storybook/addon-mcp"],
+    features: { componentsManifest: true },
     framework: "@storybook/react-vite",
     async viteFinal(config) {
         config.plugins = [...(config.plugins ?? []), tailwindcss()];
