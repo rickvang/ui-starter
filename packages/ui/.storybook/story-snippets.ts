@@ -160,6 +160,73 @@ export const textFieldSnippet = librarySnippet(
     "ProjectName",
 );
 
+export const progressBarSnippet = librarySnippet(
+    "ProgressBar",
+    '<>\n    <ProgressBar label="Importing members" />\n    <ProgressBar label="Processing records" value={42} />\n</>',
+    "ImportProgress",
+);
+
+export const sliderSnippet = librarySnippet(
+    "Slider",
+    '<Slider label="Volume" min={0} max={100} defaultValue={65} />',
+    "VolumeControl",
+);
+
+export const fileFieldSnippet = librarySnippet(
+    "FileField",
+    '<FileField label="Choose a CSV file" accept=".csv,text/csv" hint="CSV files up to 10 MB." />',
+    "CsvUploadField",
+);
+
+export const fileIntakeSnippet = `${catalogSetupSnippet}
+import { useEffect, useRef, useState } from "react";
+import { Badge, Button, FileField, ProgressBar } from "@ui-starter/ui";
+
+// Pattern composition — this example simulates local processing only.
+export function FileIntake() {
+    const [file, setFile] = useState<File | null>(null);
+    const [progress, setProgress] = useState<number | undefined>();
+    const [status, setStatus] = useState<"idle" | "running" | "cancelled" | "complete">("idle");
+    const timer = useRef<number | undefined>(undefined);
+
+    useEffect(() => () => window.clearInterval(timer.current), []);
+
+    function start() {
+        if (!file) return;
+        window.clearInterval(timer.current);
+        setProgress(0);
+        setStatus("running");
+        let next = 0;
+        timer.current = window.setInterval(() => {
+            next += 25;
+            setProgress(next);
+            if (next >= 100) {
+                window.clearInterval(timer.current);
+                setStatus("complete");
+            }
+        }, 250);
+    }
+
+    function cancel() {
+        window.clearInterval(timer.current);
+        setStatus("cancelled");
+    }
+
+    return (
+        <div className="flex max-w-xl flex-col gap-spacing-05">
+            <FileField label="Choose a file" accept=".csv,text/csv" onChange={(event) => { window.clearInterval(timer.current); setFile(event.currentTarget.files?.[0] ?? null); setProgress(undefined); setStatus("idle"); }} />
+            {file && <p className="text-sm text-ink">Selected: {file.name}</p>}
+            {status === "running" && <ProgressBar label="Importing file" value={progress} />}
+            {status === "complete" && <Badge variant="success">File imported locally</Badge>}
+            {status === "cancelled" && <p role="status" className="text-sm text-muted">Import cancelled. You can try again.</p>}
+            <div className="flex flex-wrap gap-spacing-03">
+                <Button disabled={!file || status === "running"} onClick={start}>{status === "cancelled" ? "Retry import" : "Start import"}</Button>
+                {status === "running" && <Button variant="secondary" onClick={cancel}>Cancel import</Button>}
+            </div>
+        </div>
+    );
+}`;
+
 export const anchorSnippet = librarySnippet(
     "Anchor",
     `<Anchor
