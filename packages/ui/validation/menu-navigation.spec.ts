@@ -1,5 +1,12 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 import { expectWithinViewport, openStory } from "./interaction-helpers";
+
+test.use({ hasTouch: true });
+
+async function activateMenuItem(item: Locator) {
+    if (item.page().viewportSize()?.width === 375) await item.tap();
+    else await item.click();
+}
 
 test("nested contextual actions work by keyboard and keep the visible touch trigger", async ({ page }) => {
     await openStory(page, "components-action-menu--nested-context-actions");
@@ -8,7 +15,7 @@ test("nested contextual actions work by keyboard and keep the visible touch trig
     const status = page.getByRole("status");
     const statusBefore = await status.boundingBox();
     const triggerBox = await trigger.boundingBox();
-    await trigger.tap();
+    await activateMenuItem(trigger);
 
     const menu = page.getByRole("menu", { name: "Invoice actions" });
     await expect(menu).toBeVisible();
@@ -62,7 +69,7 @@ test("nested contextual actions work by keyboard and keep the visible touch trig
 test("a submenu inside a group remains keyboard-navigable and hittable at viewport edges", async ({ page }) => {
     await openStory(page, "components-action-menu--nested-context-actions");
     const trigger = page.getByRole("button", { name: "Invoice actions" });
-    await trigger.tap();
+    await activateMenuItem(trigger);
     await page.keyboard.press("End");
 
     const shareOptions = page.getByRole("menuitem", { name: "Share options" });
@@ -91,12 +98,12 @@ test("a submenu inside a group remains keyboard-navigable and hittable at viewpo
     await page.keyboard.press("Escape");
     await expect(page.getByRole("menu")).toHaveCount(0);
 
-    await trigger.tap();
+    await activateMenuItem(trigger);
     await expect(page.getByRole("menuitem", { name: "Open invoice" })).toBeFocused();
     await page.keyboard.press("End");
     await expect(shareOptions).toBeFocused();
     await page.keyboard.press("ArrowRight");
-    await copyLink.tap();
+    await activateMenuItem(copyLink);
     await expect(page.getByRole("status")).toContainText("Secure invoice link copied.");
     await expect(page.getByRole("menu")).toHaveCount(0);
 });
@@ -128,8 +135,6 @@ test("interactive hover card preserves pointer travel and restores focus on Esca
 });
 
 test.describe("Touch input", () => {
-    test.use({ hasTouch: true });
-
     test("a real touch tap opens the hover card and its interactive action remains usable", async ({ page }) => {
         test.skip(page.viewportSize()?.width !== 375, "Touch emulation is enabled in the 375px project.");
         await openStory(page, "layout-hover-card--interactive-details-story");

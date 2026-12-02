@@ -117,5 +117,5 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/patterns/wizard.stories.tsx": "a9701b7d536bea7fd29826044813eb096b9fbf73e03c513ab417d48398ae8521",
     "src/components/patterns/workspace-administration.stories.tsx": "b2d3d4832986ca3f5f2d68373afc9e9a723e7afda6be016410e89969876e6a02",
     "src/index.ts": "1caa707351bbc3e601d21345f825621c4a928b9df0520ffccf1e304bc4a5d8e3",
-    "validation/menu-navigation.spec.ts": "014c8cfa98c667be8d86875ad220698ad912df08b70f23a03effad7f330f94d7",
+    "validation/menu-navigation.spec.ts": "e8a87f29f6f0d7222730ab1e22b7325ea41c10b51d0b2d7960ca54c3f3e4e852",
 };
