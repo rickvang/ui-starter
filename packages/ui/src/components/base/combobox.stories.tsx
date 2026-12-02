@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { autodocsComponentParameters } from "../../../.storybook/copyable-snippets";
-import { docsFromSnippet } from "../../../.storybook/story-snippets";
-import { comboboxSnippet } from "../../../.storybook/selection-examples";
+import { docsFromSnippet, comboboxSnippet } from "../../../.storybook/story-snippets";
 import { Combobox, type ComboboxOption } from "./combobox";
 
 const meta = {

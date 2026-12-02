@@ -336,4 +336,16 @@ export const expectations = {
         evidence: ["src/components/base/combobox.tsx", "src/components/base/combobox.stories.tsx"],
         explanation: "The combobox filters value suggestions, exposes the active option and reports the committed value.",
     },
+    "ui-055": {
+        pattern: "attachment-review",
+        components: ["MediaGallery"],
+        evidence: ["src/components/modules/media-gallery.tsx","src/components/patterns/review-attachments.stories.tsx"],
+        explanation: "MediaGallery names and counts attachments, bounds navigation, and restores focus after the native enlarged view closes.",
+    },
+    "ui-056": {
+        pattern: "segmented-setting",
+        components: ["RadioGroup"],
+        evidence: ["src/components/base/radio.tsx","src/components/base/radio.stories.tsx"],
+        explanation: "RadioGroup with segmented appearance keeps one named native radio group with arrow keys and disabled options.",
+    },
 } satisfies Record<CaseId, Expectation>;

@@ -1,5 +1,5 @@
 import type { InputHTMLAttributes, Ref } from "react";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { type Density, useDensity } from "./density";
 import { Field, fieldDescribedBy } from "./field";
@@ -35,16 +35,16 @@ export function Combobox({
     const [editing, setEditing] = useState(false);
     const [open, setOpen] = useState(false);
     const [activeIndex, setActiveIndex] = useState(-1);
+    const activeRef = useRef<HTMLDivElement>(null);
     const [composing, setComposing] = useState(false);
     const displayedValue = editing ? query : selected?.label || "";
     const normalizedQuery = query.trim().toLocaleLowerCase();
     const filteredOptions = options.filter((option) => option.label.toLocaleLowerCase().includes(normalizedQuery));
     const activeOption = filteredOptions[activeIndex];
 
-    const setInputRef = (node: HTMLInputElement | null) => {
-        if (typeof inputRef === "function") inputRef(node);
-        else if (inputRef) inputRef.current = node;
-    };
+    useEffect(() => {
+        if (open) activeRef.current?.scrollIntoView({ block: "nearest" });
+    }, [open, activeIndex, query]);
 
     const resetSearch = () => {
         setOpen(false);
@@ -81,7 +81,7 @@ export function Combobox({
             }}>
                 <input
                     {...inputProps}
-                    ref={setInputRef}
+                    ref={inputRef}
                     id={inputId}
                     type="text"
                     role="combobox"
@@ -91,12 +91,13 @@ export function Combobox({
                     value={displayedValue}
                     aria-autocomplete="list"
                     aria-expanded={open}
-                    aria-controls={listboxId}
+                    aria-controls={open ? listboxId : undefined}
                     aria-activedescendant={open && activeOption && !activeOption.disabled ? `${listboxId}-${activeOption.value}` : undefined}
                     aria-describedby={fieldDescribedBy(inputId, hint, error)}
                     aria-invalid={error ? true : undefined}
                     className={cx(
-                        "h-spacing-07 w-full rounded-md border bg-surface px-spacing-03 text-sm text-ink outline-none placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-spacing-01 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50",
+                        "w-full min-w-0 rounded-md border bg-surface text-ink outline-none placeholder:text-muted focus-visible:focus-ring disabled:cursor-not-allowed disabled:opacity-50",
+                        { dense: "h-control-dense px-spacing-03 text-xs", standard: "h-control-standard px-spacing-03 text-sm", wide: "h-control-wide px-spacing-04 text-sm" }[resolved],
                         error ? "border-danger" : "border-line",
                     )}
                     onFocus={(event) => {
@@ -122,7 +123,7 @@ export function Combobox({
                     }}
                     onKeyDown={(event) => {
                         inputProps.onKeyDown?.(event);
-                        if (event.defaultPrevented || composing || event.nativeEvent.isComposing) return;
+                        if (event.defaultPrevented || composing || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
                         if (event.key === "ArrowDown") {
                             event.preventDefault();
                             moveActive(1);
@@ -146,12 +147,13 @@ export function Combobox({
                             <div
                                 key={option.value}
                                 id={`${listboxId}-${option.value}`}
+                                ref={index === activeIndex ? activeRef : undefined}
                                 role="option"
                                 aria-selected={option.value === value}
                                 aria-disabled={option.disabled || undefined}
                                 className={cx(
                                     "cursor-pointer rounded-sm px-spacing-03 py-spacing-02 text-sm text-ink",
-                                    index === activeIndex && !option.disabled ? "bg-canvas" : undefined,
+                                    index === activeIndex && !option.disabled ? "bg-selected" : undefined,
                                     option.disabled ? "cursor-not-allowed opacity-50" : "",
                                 )}
                                 onMouseDown={(event) => event.preventDefault()}

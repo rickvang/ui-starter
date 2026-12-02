@@ -1240,3 +1240,13 @@ export function IncidentSummary() {
 }`;
 
 export { comboboxSnippet, filterChipSnippet, recipientPickerSnippet, valueTokensSnippet } from "./selection-examples";
+
+export const segmentedRadioSnippet = `import { RadioGroup } from "@ui-starter/ui";
+
+export function DispatchPeriod() {
+  return <RadioGroup label="Dispatch period" name="period" appearance="segmented"
+    defaultValue="week" options={[
+      { value: "week", label: "Week" }, { value: "closed", label: "Closed", disabled: true },
+      { value: "month", label: "Month" },
+    ]} />;
+}`;

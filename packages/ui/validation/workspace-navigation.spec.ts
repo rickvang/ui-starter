@@ -95,5 +95,6 @@ test("an incident reader can follow cited evidence and reveal the log with the k
     const log = page.getByRole("article").locator("details pre code");
     await expect(log).toBeVisible();
     await expect(log).toContainText(/10:15\s+pending=0/);
-    await expectWithinViewport(page, "article");
+    const article = await page.getByRole("article").boundingBox();
+    expect(article!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
 });

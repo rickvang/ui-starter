@@ -1,5 +1,5 @@
 import type { KeyboardEvent, MouseEvent, ReactNode } from "react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { Button } from "../base/button";
 
@@ -108,12 +108,16 @@ export function MediaGallery({ label, items, allowExpand = true, emptyMessage = 
         }
     }, [items.length, selectedIndex]);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
+        if (!allowExpand || !items.length) {
+            if (expanded) setExpanded(false);
+            return;
+        }
         const dialog = dialogRef.current;
         if (!dialog) return;
         if (expanded && !dialog.open) dialog.showModal();
         if (!expanded && dialog.open) dialog.close();
-    }, [expanded]);
+    }, [allowExpand, expanded, items.length]);
 
     if (items.length === 0) {
         return (
@@ -147,6 +151,8 @@ export function MediaGallery({ label, items, allowExpand = true, emptyMessage = 
     }
 
     function handleDialogKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
+        const target = event.target as HTMLElement;
+        if (event.defaultPrevented || target.closest('input, textarea, select, [contenteditable="true"], [role="slider"]')) return;
         if (event.key === "ArrowLeft") {
             event.preventDefault();
             previous();
@@ -160,7 +166,7 @@ export function MediaGallery({ label, items, allowExpand = true, emptyMessage = 
         <section aria-labelledby={headingId} className={cx("flex w-full flex-col gap-spacing-04", className)}>
             <h2 id={headingId} className="text-base font-semibold text-ink">{label}</h2>
             <div className="flex flex-col gap-spacing-03">
-                <ViewerContent item={current} />
+                {!expanded && <ViewerContent item={current} />}
                 <div className="flex flex-wrap items-center justify-between gap-spacing-03">
                     <PositionAnnouncement index={index} total={items.length} label={current.label} />
                     <NavigationControls index={index} total={items.length} onPrevious={previous} onNext={next} />
@@ -199,6 +205,7 @@ export function MediaGallery({ label, items, allowExpand = true, emptyMessage = 
                         event.preventDefault();
                         closeViewer();
                     }}
+                    onClose={() => setExpanded(false)}
                     onKeyDown={handleDialogKeyDown}
                     className="fixed inset-0 m-auto max-h-[min(90vh,48rem)] w-[min(90vw,64rem)] max-w-none overflow-auto rounded-lg border border-line bg-surface p-spacing-05 text-ink shadow-xl backdrop:bg-overlay"
                 >
@@ -210,7 +217,7 @@ export function MediaGallery({ label, items, allowExpand = true, emptyMessage = 
                             </div>
                             <Button variant="ghost" size="dense" onClick={closeViewer} aria-label="Close expanded viewer">Close</Button>
                         </div>
-                        <ViewerContent item={current} />
+                        {expanded && <ViewerContent item={current} />}
                         <NavigationControls index={index} total={items.length} onPrevious={previous} onNext={next} />
                     </div>
                 </dialog>

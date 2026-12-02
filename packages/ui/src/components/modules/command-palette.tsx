@@ -188,7 +188,7 @@ export function CommandPalette({
                                             setActiveIndex(firstEnabledIndex(nextResults));
                                         }}
                                         onKeyDown={onSearchKeyDown}
-                                        className="h-spacing-07 w-full min-w-0 rounded-md border border-line bg-surface px-spacing-03 text-sm text-ink outline-none placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-spacing-01 focus-visible:outline-focus"
+                                        className="h-control-standard w-full min-w-0 rounded-md border border-line bg-surface px-spacing-03 text-sm text-ink outline-none placeholder:text-muted focus-visible:focus-ring"
                                     />
                                 </div>
                                 <p role="status" aria-live="polite" className="text-xs text-muted">

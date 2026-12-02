@@ -132,7 +132,7 @@ export function ActionMenu({ label, items, className, triggerClassName, align = 
                     tabIndex={-1}
                     onKeyDown={onMenuKeyDown}
                     className={cx(
-                        "absolute top-full z-30 mt-spacing-02 flex max-h-80 min-w-48 flex-col overflow-y-auto rounded-md border border-line bg-surface p-spacing-02 shadow-lg focus-visible:outline-2 focus-visible:outline-focus",
+                        "absolute top-full z-30 mt-spacing-02 flex max-h-80 min-w-48 flex-col overflow-y-auto rounded-md border border-line bg-surface p-spacing-02 shadow-lg focus-visible:focus-ring",
                         align === "end" ? "right-0" : "left-0",
                     )}
                 >
@@ -148,7 +148,7 @@ export function ActionMenu({ label, items, className, triggerClassName, align = 
                                 aria-disabled={item.disabled || undefined}
                                 disabled={item.disabled}
                                 tabIndex={index === activeIndex && !item.disabled ? 0 : -1}
-                                className="flex min-h-spacing-08 w-full items-center gap-spacing-03 rounded-sm px-spacing-03 text-left text-sm text-ink hover:bg-canvas focus-visible:bg-canvas focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50"
+                                className="flex min-h-spacing-08 w-full items-center gap-spacing-03 rounded-sm px-spacing-03 text-left text-sm text-ink hover:bg-canvas focus-visible:bg-canvas focus-visible:focus-ring disabled:cursor-not-allowed disabled:opacity-50"
                                 onFocus={() => setActiveIndex(index)}
                                 onClick={() => {
                                     if (item.disabled) return;

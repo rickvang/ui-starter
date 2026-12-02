@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useRef, useState } from "react";
-import { compositionNote } from "../../../.storybook/copyable-snippets";
+import { compositionNote, copyableDocs } from "../../../.storybook/copyable-snippets";
 import { DocCodeSection, DocDemo, DocList, DocPage, DocSection } from "../templates/doc";
 import { Combobox, type ComboboxOption } from "../base/combobox";
 import { ValueTokens, type ValueTokenItem } from "../base/value-tokens";
-import { recipientPickerSnippet } from "../../../.storybook/selection-examples";
+import { recipientPickerSnippet } from "../../../.storybook/story-snippets";
 
 const people: readonly ComboboxOption[] = [
     { value: "alex", label: "Alex Kim" },
@@ -86,5 +86,6 @@ function LocalRecipientPreview() {
 
 export const LocalPreview: Story = {
     name: "Local preview",
+    parameters: { docs: copyableDocs(recipientPickerSnippet, compositionNote) },
     render: () => <LocalRecipientPreview />,
 };

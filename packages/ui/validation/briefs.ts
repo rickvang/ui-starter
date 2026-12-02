@@ -63,6 +63,8 @@ export const briefs = [
     { id: "ui-052", task: "A report needs two labelled calendar dates. People may select one day for both boundaries; a reversed range must explain the error and prevent form submission." },
     { id: "ui-053", task: "A person reading a document beside its index needs to give the index more width by dragging or using arrow keys, within caller-supplied limits." },
     { id: "ui-054", task: "Choose a single existing recipient from a long list by typing part of a name. Arrow through suggestions and commit the chosen identity, or leave the previous selection on Escape." },
+    { id: "ui-055", task: "Review a shipment’s label and signed receipt at a readable size. Move between the attachments with the keyboard, close the expanded viewer, and return to the opener." },
+    { id: "ui-056", task: "Select precisely one reporting interval using an inline strip of two or three labelled options. Arrow keys must change the submitted setting and skip unavailable choices." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -75,6 +77,7 @@ export const patternChoices: readonly string[] = [
     "table-expansion", "app-shell", "settings-screen", "account-screen", "avatar", "filter-chip",
     "removable-token", "split-button", "mobile-destination-bar", "table-view-options", "roving-tabs", "checkable-menu",
     "file-selection", "measured-progress", "range-slider", "date-range", "resize-panes", "searchable-value",
+    "attachment-review", "segmented-setting",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 

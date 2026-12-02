@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { autodocsComponentParameters } from "../../../.storybook/copyable-snippets";
-import { docsFromSnippet } from "../../../.storybook/story-snippets";
-import { filterChipSnippet } from "../../../.storybook/selection-examples";
+import { docsFromSnippet, filterChipSnippet } from "../../../.storybook/story-snippets";
 import { FilterChip } from "./filter-chip";
 
 const meta = {

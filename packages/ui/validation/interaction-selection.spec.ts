@@ -51,3 +51,17 @@ test("recipient picker avoids duplicates, reports local changes, and restores in
     await page.getByRole("button", { name: "Remove Jordan Lee" }).click();
     await expect(page.getByText("No recipients selected.", { exact: true })).toBeVisible();
 });
+
+test("a segmented field commits one native value and arrow keys skip unavailable choices", async ({ page }) => {
+    await openStory(page, "components-radio--segmented");
+    const group = page.getByRole("group", { name: "Dispatch period" });
+    const week = group.getByRole("radio", { name: "Week" });
+    const month = group.getByRole("radio", { name: "Month" });
+    await expect(week).toBeChecked();
+    await expect(group.getByRole("radio", { name: "Closed" })).toBeDisabled();
+    await week.focus();
+    await week.press("ArrowRight");
+    await expect(month).toBeFocused();
+    await expect(month).toBeChecked();
+    await expect(week).not.toBeChecked();
+});
