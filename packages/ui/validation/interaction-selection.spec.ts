@@ -48,6 +48,7 @@ test("recipient picker avoids duplicates, reports local changes, and restores in
     await page.getByRole("button", { name: "Remove Alex Kim" }).click();
     await expect(page.getByText("Recipients: Jordan Lee", { exact: true })).toBeVisible();
     await expect(input).toBeFocused();
+    await expect(input).toHaveAttribute("aria-expanded", "false");
     await page.getByRole("button", { name: "Remove Jordan Lee" }).click();
     await expect(page.getByText("No recipients selected.", { exact: true })).toBeVisible();
 });

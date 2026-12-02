@@ -22,7 +22,7 @@ export function ValueTokens({ label, items, onRemove, className, disabled }: Val
                         size="dense"
                         disabled={disabled}
                         aria-label={`Remove ${item.label}`}
-                        className="size-spacing-05 rounded-full p-0"
+                        className="min-w-control-dense rounded-full p-0"
                         onClick={() => onRemove(item.value)}
                     >
                         <span aria-hidden="true">×</span>

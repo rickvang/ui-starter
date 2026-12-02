@@ -100,12 +100,9 @@ export function Combobox({
                         { dense: "h-control-dense px-spacing-03 text-xs", standard: "h-control-standard px-spacing-03 text-sm", wide: "h-control-wide px-spacing-04 text-sm" }[resolved],
                         error ? "border-danger" : "border-line",
                     )}
-                    onFocus={(event) => {
-                        inputProps.onFocus?.(event);
-                        setEditing(true);
-                        setQuery("");
-                        setActiveIndex(-1);
-                        setOpen(true);
+                    onClick={(event) => {
+                        inputProps.onClick?.(event);
+                        if (!event.defaultPrevented) setOpen(true);
                     }}
                     onChange={(event) => {
                         setEditing(true);
