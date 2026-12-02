@@ -70,7 +70,7 @@ function WorkspaceAdministration() {
                                 <ul className="grid list-none gap-spacing-02 sm:grid-cols-2 lg:grid-cols-3">
                                     {featured.map((href) => (
                                         <li key={href}>
-                                            <a href={href} className="flex min-h-11 items-center rounded-md px-spacing-03 text-sm text-ink hover:bg-selected focus-visible:focus-ring">
+                                            <a href={href} target="_self" className="flex min-h-11 items-center rounded-md px-spacing-03 text-sm text-ink hover:bg-selected focus-visible:focus-ring">
                                                 {pages[href].title}
                                             </a>
                                         </li>
@@ -86,10 +86,10 @@ function WorkspaceAdministration() {
                     <p role="status" className="mt-spacing-04 text-sm text-ink">Showing {current.title.toLowerCase()} settings.</p>
                 </section>
                 <div className="grid gap-spacing-03 sm:grid-cols-2">
-                    <a href="#notifications" className="rounded-lg border border-line p-spacing-04 text-sm text-ink hover:bg-selected focus-visible:focus-ring">
+                    <a href="#notifications" target="_self" className="rounded-lg border border-line p-spacing-04 text-sm text-ink hover:bg-selected focus-visible:focus-ring">
                         <strong className="block">Notifications</strong><span className="mt-spacing-01 block text-muted">{pages["#notifications"].detail}</span>
                     </a>
-                    <a href="#billing" className="rounded-lg border border-line p-spacing-04 text-sm text-ink hover:bg-selected focus-visible:focus-ring">
+                    <a href="#billing" target="_self" className="rounded-lg border border-line p-spacing-04 text-sm text-ink hover:bg-selected focus-visible:focus-ring">
                         <strong className="block">Plan and billing</strong><span className="mt-spacing-01 block text-muted">{pages["#billing"].detail}</span>
                     </a>
                 </div>

@@ -56,6 +56,7 @@ export function DestinationNav({
                                             <li key={href}>
                                                 <a
                                                     href={href}
+                                                    target={href.startsWith("#") ? "_self" : undefined}
                                                     aria-current={href === currentHref ? "page" : undefined}
                                                     className="m-spacing-01 flex min-h-11 items-center rounded-md px-spacing-03 text-sm text-muted hover:bg-selected aria-[current=page]:bg-selected aria-[current=page]:font-semibold aria-[current=page]:text-ink focus-visible:focus-ring"
                                                 >
@@ -75,6 +76,7 @@ export function DestinationNav({
                         <li key={href} className="flex min-w-0 flex-1 sm:flex-none">
                             <a
                                 href={href}
+                                target={href.startsWith("#") ? "_self" : undefined}
                                 aria-current={href === currentHref ? "page" : undefined}
                                 className="focus-visible:focus-ring m-spacing-01 flex min-h-11 flex-1 items-center justify-center rounded-md px-spacing-03 text-center text-sm text-muted hover:bg-selected aria-[current=page]:bg-selected aria-[current=page]:font-semibold aria-[current=page]:text-ink sm:justify-start sm:text-left"
                             >
