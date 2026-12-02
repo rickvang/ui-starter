@@ -373,4 +373,18 @@ export const expectations = {
         explanation: "No single export owns an appointment workflow. The local story composes Calendar, DateRangeField, native time TextFields and Timer; the confirmed window remains a snapshot while edits are a separate draft. A consuming app still owns timezone resolution, availability and booking persistence.",
         watchExports: ["AppointmentWindow"],
     },
+    "ui-083": {
+        pattern: "workshop-study-plan",
+        components: [],
+        evidence: ["src/components/patterns/workshop-planning.stories.tsx", ".storybook/workshop-planner-example.ts", "validation/workshop-planning.spec.ts", "src/components/templates/overview.stories.tsx"],
+        explanation: "Compose TextField and RadioGroup for workshop discovery, then Calendar and Slider for a date-only study plan. The catalog owns filtering, duration math, saved session state and focus on return.",
+        watchExports: ["WorkshopPlanner"],
+    },
+    "ui-084": {
+        pattern: "review-team-estimate",
+        components: [],
+        evidence: ["src/components/patterns/workshop-planning.stories.tsx", ".storybook/workshop-planner-example.ts", "validation/workshop-planning.spec.ts"],
+        explanation: "Compose Dialog, TextField and RadioGroup with caller-owned price and review state. The local estimate validates quantities and restores focus. Payment and enrollment belong to the application.",
+        watchExports: ["CheckoutWizard"],
+    },
 } satisfies Record<CaseId, Expectation>;

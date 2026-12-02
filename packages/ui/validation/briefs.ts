@@ -69,6 +69,8 @@ export const briefs = [
     { id: "ui-066", task: "Choose dates in a locale-aware month calendar using single, multiple, or range selection. Keep dates date-only, enforce disabled and min/max days, and navigate the grid by arrows, Home/End, PageUp/PageDown and year jumps while focus follows across month boundaries." },
     { id: "ui-067", task: "Display elapsed time from an app-owned start or time remaining to an app-owned deadline. Announce threshold and completion changes, never announce every second, and respect reduced motion." },
     { id: "ui-068", task: "Compose an appointment window from a calendar, typed local dates and wall-clock times. Accept a valid cross-midnight window, reject a reversed date/time range, report the local outcome and start an app-owned elapsed timer without claiming a booking or resolving timezone rules." },
+    { id: "ui-083", task: "Find a workshop by search and track, review a syllabus, then choose a study start and weekly pace to calculate and save a finish date. Returning to the catalog must keep the filters and focus." },
+    { id: "ui-084", task: "Estimate seats for a team workshop in a two-step dialog. Recalculate the total as quantity and format change, prevent invalid quantities, review and edit, then save the estimate locally and restore focus." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -82,7 +84,7 @@ export const patternChoices: readonly string[] = [
     "removable-token", "split-button", "mobile-destination-bar", "table-view-options", "roving-tabs", "checkable-menu",
     "file-selection", "measured-progress", "range-slider", "date-range", "resize-panes", "searchable-value",
     "attachment-review", "segmented-setting",
-    "conversation", "calendar-selection", "elapsed-timer", "appointment-window",
+    "conversation", "calendar-selection", "elapsed-timer", "appointment-window", "workshop-study-plan", "review-team-estimate",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 

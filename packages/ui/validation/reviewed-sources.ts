@@ -1,6 +1,7 @@
 // SHA-256 of each public source cited as current, normalized to LF. Any source drift prompts case review.
 export const reviewedSources: Readonly<Record<string, string>> = {
     ".storybook/date-time-examples.ts": "5499b8ad121a8e5b2e2969667528556c564d73d6c5e6ebfff87db8c16d6ba970",
+    ".storybook/workshop-planner-example.ts": "5e045f049b5093d53bf4132a93f00c7b683c82c6549f544a884982e8ac98885d",
     "src/components/base/avatar.stories.tsx": "e55d4c0b917eb09cb6baaac64cf8f51f9fd022a9f8f2bc5797ae9b0c35951a02",
     "src/components/base/avatar.tsx": "56ea31a0f4cd224633534113059477237773d1dac0f922db71567373c2e9dbde",
     "src/components/base/badge.stories.tsx": "67085c15f54d40ef9b04f6adca1ea6d403adf5f9997f2c74016200d21a68a3ab",
@@ -111,7 +112,9 @@ export const reviewedSources: Readonly<Record<string, string>> = {
     "src/components/patterns/review-attachments.stories.tsx": "f69cd4cebe057e0188c7c168400602f223265759f197ec2af22f7dabc7e3099c",
     "src/components/patterns/support-conversation.stories.tsx": "10cb6eb6006a1902449f27b5db7e5a78a267b23f3f940b564b10966e327b0b9c",
     "src/components/patterns/wizard.stories.tsx": "a9701b7d536bea7fd29826044813eb096b9fbf73e03c513ab417d48398ae8521",
-    "src/components/templates/overview.stories.tsx": "32fe6e677bc399a2c98b3a1597f3f8acd3a9e34caa3a18a63d9a5978daec7e14",
+    "src/components/patterns/workshop-planning.stories.tsx": "e16f7e8388b908d7be89145410cd42d415539dd49e4952fdf77479626c34dfa3",
+    "src/components/templates/overview.stories.tsx": "ac7b982e0428a36300952e573d195d55dc5fd0c9fda98b0cbe21014efcc0c923",
     "src/index.ts": "0f32fd2c1cc3e0df35e32edb7994223ff7e01c9997dd2be439b311c5530a40ed",
     "validation/calendar-timer.spec.ts": "7d30eaeb473dc9885103b41d9550a2f141faed25af3870a59e4591901c21a7c4",
+    "validation/workshop-planning.spec.ts": "02fb25d82868d523791e34f001c41b776e0e6fc319f9fafb41b3f0f9f627c2c3",
 };

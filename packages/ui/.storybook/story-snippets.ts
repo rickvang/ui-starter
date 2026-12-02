@@ -1293,3 +1293,4 @@ export const controlHeightsSnippet = librarySnippet(
 );
 
 export { frenchWeekSnippet, persianDatesSnippet, boundedWeekSnippet } from "./date-time-examples";
+export { teamEstimateSnippet, workshopPlannerSnippet } from "./workshop-planner-example";
