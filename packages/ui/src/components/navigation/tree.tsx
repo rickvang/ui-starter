@@ -140,6 +140,7 @@ export function Tree({ label, nodes, value, defaultValue, defaultExpandedIds = [
                     key={node.id}
                     ref={(element) => { if (element) itemRefs.current.set(node.id, element); else itemRefs.current.delete(node.id); }}
                     role="treeitem"
+                    aria-label={node.label}
                     data-node-id={node.id}
                     aria-level={depth}
                     aria-posinset={row?.position ?? index + 1}
@@ -148,7 +149,11 @@ export function Tree({ label, nodes, value, defaultValue, defaultExpandedIds = [
                     aria-selected={selectedId === node.id}
                     aria-disabled={node.disabled || undefined}
                     tabIndex={!node.disabled && activeId === node.id ? 0 : -1}
-                    onFocus={() => { setActiveId(node.id); hadTreeFocus.current = true; }}
+                    onFocus={(event) => {
+                        if (event.target !== event.currentTarget) return;
+                        setActiveId(node.id);
+                        hadTreeFocus.current = true;
+                    }}
                     className="rounded-sm outline-none focus-visible:focus-ring"
                 >
                     <div
@@ -160,7 +165,18 @@ export function Tree({ label, nodes, value, defaultValue, defaultExpandedIds = [
                         )}
                         style={{ paddingInlineStart: `calc(var(--spacing-03) + ${(depth - 1) * 1.25}rem)` }}
                     >
-                        <span aria-hidden="true" className="inline-flex w-spacing-04 justify-center text-muted">{branch ? expanded ? "▾" : "▸" : ""}</span>
+                        {branch ? (
+                            <button
+                                type="button"
+                                tabIndex={-1}
+                                aria-label={`${expanded ? "Collapse" : "Expand"} ${node.label}`}
+                                aria-expanded={expanded}
+                                onClick={(event) => { event.stopPropagation(); toggleExpanded(node, !expanded); }}
+                                className="inline-flex h-spacing-06 w-spacing-04 shrink-0 items-center justify-center rounded-sm text-muted hover:text-ink"
+                            >
+                                <span aria-hidden="true">{expanded ? "▾" : "▸"}</span>
+                            </button>
+                        ) : <span aria-hidden="true" className="inline-flex w-spacing-04 justify-center text-muted" />}
                         <span>{node.label}</span>
                     </div>
                     {branch && expanded && node.children ? <div role="group" className="flex flex-col gap-spacing-01">{renderNodes(node.children, depth + 1, node.id)}</div> : null}

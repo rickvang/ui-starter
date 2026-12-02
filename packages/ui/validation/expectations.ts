@@ -378,4 +378,11 @@ export const expectations = {
         evidence: ["src/components/navigation/tabs.tsx", "src/components/navigation/use-measured-overflow.ts", "src/components/navigation/tabs.stories.tsx"],
         explanation: "Tabs keeps the selected tab visible and offers other measured-overflow sections in an accessible menu while preserving the existing TabItem API.",
     },
+    "ui-078": {
+        pattern: "repository-review",
+        components: [],
+        evidence: ["src/components/patterns/repository-review.stories.tsx", "src/components/navigation/tree.tsx", "src/components/modules/table/table.tsx", "src/components/layout/splitter.tsx", "src/index.ts"],
+        watchExports: ["RepositoryReview"],
+        explanation: "Repository Review is a copy-and-adapt story composition. Tree owns the keyboard hierarchy, Table displays a caller-prepared one-level directory report, and Splitter resizes the inspector; recursive search pruning, sibling ordering, rollups and repository state belong to the consuming app.",
+    },
 } satisfies Record<CaseId, Expectation>;

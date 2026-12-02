@@ -70,6 +70,7 @@ export const briefs = [
     { id: "ui-059", task: "A labelled toolbar presents document actions with one tab stop. Arrow keys move through enabled actions in the correct direction for the page, and invoking an action calls its callback." },
     { id: "ui-060", task: "A narrow toolbar must measure its available width and keep clipped actions reachable in a More menu. Resize it and continue to operate actions by keyboard with focus restored safely." },
     { id: "ui-061", task: "A long set of peer document-detail tabs should fit a narrow header. Keep one selected tab visible, expose the remaining tabs in an accessible overflow menu, and update the selected panel when one is chosen." },
+    { id: "ui-078", task: "A repository report must preserve a deep folder hierarchy, sort siblings by name or newest descendant revision, prune unrelated branches while searching, show each folder's latest descendant revision, and open a selected file in an adjustable inspector. Choose one ready-made export only if it owns the complete interaction." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -84,7 +85,7 @@ export const patternChoices: readonly string[] = [
     "file-selection", "measured-progress", "range-slider", "date-range", "resize-panes", "searchable-value",
     "attachment-review", "segmented-setting",
     "conversation",
-    "tree", "toolbar", "toolbar-overflow", "tab-overflow",
+    "tree", "toolbar", "toolbar-overflow", "tab-overflow", "repository-review",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { documentLibrarySnippet, docsFromSnippet } from "../../../.storybook/story-snippets";
+import { compositionNote, copyableDocs, documentLibrarySnippet } from "../../../.storybook/story-snippets";
 import { Tabs } from "../navigation/tabs";
 import { Toolbar } from "../navigation/toolbar";
 import { Tree, type TreeNode } from "../navigation/tree";
@@ -94,5 +94,5 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
     name: "Browse and organize documents",
     render: () => <DocumentLibraryExample />,
-    ...docsFromSnippet(documentLibrarySnippet),
+    parameters: { docs: copyableDocs(documentLibrarySnippet, compositionNote) },
 };

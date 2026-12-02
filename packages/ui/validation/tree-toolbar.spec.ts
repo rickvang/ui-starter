@@ -10,6 +10,8 @@ test("ui-058 tree navigates, expands, selects, typeaheads, and clears", async ({
     const operations = tree.locator('[role="treeitem"][data-node-id="operations"]');
 
     await roadmap.focus();
+    await expect(roadmap).toHaveAttribute("tabindex", "0");
+    await expect(tree.locator('[role="treeitem"][tabindex="0"]')).toHaveCount(1);
     await page.keyboard.press("ArrowUp");
     await expect(planning).toBeFocused();
     await expect(planning).toHaveAttribute("aria-expanded", "true");
@@ -36,6 +38,17 @@ test("ui-058 tree navigates, expands, selects, typeaheads, and clears", async ({
     await page.keyboard.press(" ");
     await expect(runbook).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("status")).toHaveText("Selected Runbook.docx.");
+
+    await planning.locator(":scope > div").first().click();
+    await expect(planning).toHaveAttribute("aria-selected", "true");
+    await planning.getByRole("button", { name: /^Collapse Planning$/ }).click();
+    await expect(planning).toHaveAttribute("aria-expanded", "false");
+    await expect(tree.locator('[role="treeitem"][data-node-id="roadmap"]')).toHaveCount(0);
+    await expect(planning).toHaveAttribute("aria-selected", "true");
+    await planning.getByRole("button", { name: /^Expand Planning$/ }).click();
+    await expect(planning).toHaveAttribute("aria-expanded", "true");
+    await expect(roadmap).toBeVisible();
+    await expect(planning).toHaveAttribute("aria-selected", "true");
 
     await page.getByRole("button", { name: "Clear selection" }).click();
     await expect(tree.locator('[role="treeitem"][aria-selected="true"]')).toHaveCount(0);
@@ -111,6 +124,15 @@ test("ui-061 overflow Tabs keeps the selected section visible and updates its pa
     const tabs = page.getByRole("tablist", { name: "Document details" });
     const more = page.getByRole("button", { name: "More sections" });
     await expect(more).toBeVisible();
+    const overview = page.getByRole("tabpanel", { name: "Overview" });
+    await more.focus();
+    await overview.focus();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(more).toHaveCount(0);
+    await expect(overview).toBeFocused();
+    await page.setViewportSize({ width: 375, height: 812 });
+    await expect(more).toBeVisible();
+    await expect(overview).toBeFocused();
     await more.click();
     const menu = page.getByRole("menu", { name: "More sections" });
     await expect(menu.getByRole("menuitem", { name: "Related files" })).toBeVisible();

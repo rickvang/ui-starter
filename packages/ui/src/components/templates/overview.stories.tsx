@@ -43,6 +43,7 @@ export const Overview: Story = {
                         { title: "One object", body: "Use create a record to make it. Use modifying a record to change it. Use a wizard when a later answer depends on an earlier one." },
                         { title: "First run", body: "Use onboarding to name the workspace and offer one invite." },
                         { title: "Files and folders", body: "Use Document Library to find a document and move it. Use Publication board when an editor needs to see the work in each status and move a card between columns." },
+                        { title: "A repository report", body: "Use Repository Review to browse a hierarchy, compare latest-descendant revisions, prune branches by search, and inspect a selected file." },
                         { title: "A queue", body: "Use task management to see status, open one item, and return." },
                         { title: "A set of numbers", body: "Use the visualization page. It stays its own page until there is a chart module." },
                         { title: "A file to import", body: "Use File intake to select, review, cancel, and retry. The application supplies upload or processing." },
