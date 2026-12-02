@@ -100,3 +100,10 @@ export { ShellBar, shellDomainHelp } from "./components/modules/shell-actions";
 export type { ShellDomain } from "./components/modules/shell-actions";
 export { Table } from "./components/modules/table";
 export type { TableColumn, TableItem, TableProps } from "./components/modules/table";
+
+export { Combobox } from "./components/base/combobox";
+export type { ComboboxOption, ComboboxProps } from "./components/base/combobox";
+export { FilterChip } from "./components/base/filter-chip";
+export type { FilterChipProps } from "./components/base/filter-chip";
+export { ValueTokens } from "./components/base/value-tokens";
+export type { ValueTokenItem, ValueTokensProps } from "./components/base/value-tokens";
