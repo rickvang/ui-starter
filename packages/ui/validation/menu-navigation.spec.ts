@@ -70,19 +70,23 @@ test("interactive hover card preserves pointer travel and restores focus on Esca
     await expectWithinViewport(page, "button[aria-haspopup=dialog]");
 });
 
-test("a real touch tap opens the hover card and its interactive action remains usable", async ({ page }) => {
-    test.skip(page.viewportSize()?.width !== 375, "Touch emulation is enabled in the 375px project.");
-    await openStory(page, "layout-hover-card--interactive-details-story");
-    const trigger = page.getByRole("button", { name: "Review request" });
-    await trigger.tap();
+test.describe("Touch input", () => {
+    test.use({ hasTouch: true });
 
-    const dialog = page.getByRole("dialog", { name: "Request details" });
-    await expect(dialog).toBeVisible();
-    await page.waitForTimeout(220);
-    await expect(dialog).toBeVisible();
+    test("a real touch tap opens the hover card and its interactive action remains usable", async ({ page }) => {
+        test.skip(page.viewportSize()?.width !== 375, "Touch emulation is enabled in the 375px project.");
+        await openStory(page, "layout-hover-card--interactive-details-story");
+        const trigger = page.getByRole("button", { name: "Review request" });
+        await trigger.tap();
 
-    await dialog.getByRole("button", { name: "Open review" }).tap();
-    await expect(page.getByRole("status")).toHaveText("Review opened in this local example.");
+        const dialog = page.getByRole("dialog", { name: "Request details" });
+        await expect(dialog).toBeVisible();
+        await page.waitForTimeout(220);
+        await expect(dialog).toBeVisible();
+
+        await dialog.getByRole("button", { name: "Open review" }).tap();
+        await expect(page.getByRole("status")).toHaveText("Review opened in this local example.");
+    });
 });
 
 test("icon toggle and exclusive layout controls expose their state", async ({ page }) => {

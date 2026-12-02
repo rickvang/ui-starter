@@ -1,4 +1,4 @@
-# CWP-66 menu, hover-card and navigation interaction contract
+# Menu, hover-card and navigation interaction contract
 
 ## Purpose and boundaries
 
