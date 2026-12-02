@@ -1,10 +1,11 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { SettingsScreen, type SettingsFacts } from "@ui-starter/ui";
 import { libraryExportNote, settingsScreenSnippet } from "../../../.storybook/story-snippets";
 import { Avatar } from "../base/avatar";
 import { Menu } from "../navigation/menu";
 import { DocCodeSection, DocDemo, DocPage, DocParagraph, DocSection } from "../templates/doc";
-import { SettingsScreen, settingsSections, type SettingsFacts, type SettingsSection } from "./settings-screen";
+import { settingsSections, type SettingsSection } from "./settings-screen";
 import { Shell } from "./shell";
 
 const initialFacts: SettingsFacts = {
@@ -77,7 +78,13 @@ function SectionFrame() {
 
 const meta = {
     title: "Modules/Settings",
-    parameters: { layout: "fullscreen" },
+    component: SettingsScreen,
+    parameters: {
+        layout: "fullscreen",
+        docs: {
+            description: { component: "Product settings for name, invitation access, project creation, and confirmed product removal. The app owns persistence and routing. Use `patterns-product-settings-integration--product-settings-in-shell` for the consumer composition; `patterns-product-settings--product-settings` keeps the full interactive preview." },
+        },
+    },
 } satisfies Meta;
 
 export default meta;
@@ -86,6 +93,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Settings: Story = {
     name: "Settings",
+    args: { facts: initialFacts, removed: false, onChange: () => undefined, onRemove: () => undefined },
     render: () => {
         const [facts, setFacts] = useState(initialFacts);
         const [removed, setRemoved] = useState(false);

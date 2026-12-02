@@ -15,17 +15,27 @@ export const accountLanguages = ["english", "spanish"] as const;
 
 export type AccountLanguage = (typeof accountLanguages)[number];
 
+/** The person-specific values shown and edited by AccountScreen. */
 export type AccountFacts = {
+    /** Name used in the profile and account removal confirmation. */
     name: string;
+    /** Email address used for account sign-in. */
     email: string;
+    /** Whether account email notices are enabled. */
     emailNotices: boolean;
+    /** Preferred account language. */
     language: AccountLanguage;
 };
 
+/** Props for the person's account module. Keep persistence and routing in the consuming app. */
 export type AccountScreenProps = {
+    /** Person's values displayed and edited by the account screen. */
     facts: AccountFacts;
+    /** Show the completed removal state instead of the account controls. */
     removed: boolean;
+    /** Persist the edited account values in the consuming app. */
     onChange: (facts: AccountFacts) => void;
+    /** Run the consuming app's account removal action after confirmation. */
     onRemove: () => void;
 };
 
@@ -295,6 +305,12 @@ function RemoveSection({ name, onRemove }: { name: string; onRemove: () => void 
     );
 }
 
+/**
+ * Account details for a person, independent of the current product or organization.
+ * Import from `@ui-starter/ui`; the app owns persistence and routing.
+ * Consumer shell example: `patterns-account-information-integration--account-information-in-shell`.
+ * Full interactive preview: `patterns-account-information--account-information`.
+ */
 export function AccountScreen({ facts, removed, onChange, onRemove }: AccountScreenProps) {
     const titleId = useId();
 

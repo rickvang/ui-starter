@@ -45,10 +45,15 @@ The catalog is where a screen is tried. The app holds workspaces, clients, and p
 1. Put the story beside its component or workflow pattern. Use the module’s existing `stories/` folder and Storybook title when they fit. For a visual example of covered behavior, reuse the existing tests and open the exact story at 375px and 1440px. Check both themes when appearance changes.
 2. When the story introduces an interaction or state the tests do not cover, extend the closest Playwright spec in `packages/ui/validation/`. Open the exact Storybook ID, perform the user’s action, and assert the visible outcome or focus at both configured widths. The catalog check opens one example per title, so a sibling can pass while the new story is broken.
 3. When a story changes which component someone should choose or fills a known gap, add or revise a neutral brief in `packages/ui/validation/briefs.ts`. Match its stable case ID in `expectations.ts` to the public export and evidence. Run `bun run packages/ui/validation/run.ts coverage` and review affected claims before updating changed source hashes in `reviewed-sources.ts`.
+4. Give each story a `Meta.title` and a named export. Set `name` when its catalog label should differ from the export. Storybook derives its canonical ID from the title and export; never copy an ID. For library examples, use a copyable package snippet with imports from `@ui-starter/ui`. Mark compositions as copy-and-adapt guidance. Attach the consumer example to the exact story with `docsFromSnippet(example)` or display it using `DocCodeSection code={example}`; both readers then see the same code. `bun run validate:ui` checks MCP discoverability and public imports dynamically.
 
 Run `bun run validate:ui` from the repository root.
 
 ### Checking a component choice
+
+Before writing code, use the live Storybook MCP catalog to find candidates: call `docs-list` with `withStoryIds: true`, then look up a promising component/group with `docs-show` and inspect the exact example with `docs-show-story`. Use canonical story IDs from the running Storybook index; a title can contain several stories. Compare package import examples with `packages/ui/src/index.ts`. A story composition is useful guidance to adapt, but it is not a public package export. If the catalog has no ready-made export for the whole request, adapt the closest composition. Add a missing reusable control to the library when needed, then use it in the original screen and verify the complete interaction there.
+
+Start the MCP-enabled local catalog with `bun run storybook:mcp`. Connect an MCP client to `http://127.0.0.1:6026/mcp`. Use `stories-preview` with a discovered story ID to open its exact preview. The server fails if the port is already occupied. Keep it running while using MCP; stop only the process you started.
 
 From the repository root, run `bun run packages/ui/validation/run.ts briefs --pilot` to get the pilot. Use the public entrypoint, component source and stories to decide which ready-made export supplies the full interaction. Enter JSON null for a gap and give the evidence for your choice. Save all answers before scoring them.
 
