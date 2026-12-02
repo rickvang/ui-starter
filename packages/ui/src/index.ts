@@ -63,6 +63,8 @@ export { BottomSheet } from "./components/layout/bottom-sheet";
 export type { BottomSheetProps } from "./components/layout/bottom-sheet";
 export { Popover } from "./components/layout/popover";
 export type { PopoverProps } from "./components/layout/popover";
+export { HoverCard } from "./components/layout/hover-card";
+export type { HoverCardProps } from "./components/layout/hover-card";
 export { Tooltip } from "./components/layout/tooltip";
 export type { TooltipProps } from "./components/layout/tooltip";
 export { Expandable } from "./components/layout/expandable";
@@ -103,7 +105,7 @@ export type { StepsProps } from "./components/navigation/steps";
 export { Tabs } from "./components/navigation/tabs";
 export type { TabItem, TabsProps } from "./components/navigation/tabs";
 export { DestinationNav } from "./components/navigation/destination-nav";
-export type { Destination, DestinationNavProps } from "./components/navigation/destination-nav";
+export type { Destination, DestinationGroup, DestinationNavProps } from "./components/navigation/destination-nav";
 export { SplitButton } from "./components/navigation/split-button";
 export type { SplitButtonProps } from "./components/navigation/split-button";
 

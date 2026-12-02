@@ -1291,3 +1291,5 @@ export const controlHeightsSnippet = librarySnippet(
 );
 
 export { avatarCoverageSnippet, confirmReleaseSnippet } from "./reviewer-examples";
+
+export { buttonGroupSnippet, groupedDestinationNavSnippet, hoverCardSnippet, nestedActionMenuSnippet, workspaceAdminSnippet } from "./navigation-examples";

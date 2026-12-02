@@ -67,7 +67,11 @@ export const briefs = [
     { id: "ui-056", task: "Select precisely one reporting interval using an inline strip of two or three labelled options. Arrow keys must change the submitted setting and skip unavailable choices." },
     { id: "ui-057", task: "Read earlier support messages, send a multiline reply, stop an in-progress response or retry a failed one while keeping an unsent draft and the reader’s place." },
     { id: "ui-069", task: "See which reviewers are available, then expose the names and availability of everyone beyond the first two." },
+    { id: "ui-070", task: "Pin a queue independently, then choose exactly one layout from a labelled keyboard-operable group and observe the applied choice." },
+    { id: "ui-071", task: "Open record actions by touch, keyboard, or the context-menu key. Move into a nested menu, toggle an option, choose one radio action, skip disabled commands, and return focus when done." },
     { id: "ui-072", task: "A dispatcher releasing a reservation must hear why it matters, start on the safe action, and return to the opener on dismissal." },
+    { id: "ui-073", task: "Inspect a short interactive preview on hover, keyboard focus, or touch, use its link, and close it without losing focus." },
+    { id: "ui-074", task: "Reach real workspace administration sections through collapsible grouped side links or a featured multi-column disclosure while retaining usable navigation at mobile width." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -82,7 +86,7 @@ export const patternChoices: readonly string[] = [
     "file-selection", "measured-progress", "range-slider", "date-range", "resize-panes", "searchable-value",
     "attachment-review", "segmented-setting",
     "conversation",
-    "reviewer-group", "urgent-acknowledgement",
+    "reviewer-group", "pressed-exclusive-controls", "urgent-acknowledgement", "interactive-hover-card", "grouped-navigation",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 

@@ -360,10 +360,34 @@ export const expectations = {
         evidence: ["src/components/base/avatar.tsx","src/components/base/avatar.stories.tsx"],
         explanation: "AvatarGroup discloses overflow members and supplies each presence as text.",
     },
+    "ui-070": {
+        pattern: "pressed-exclusive-controls",
+        components: ["Button", "RadioGroup"],
+        evidence: ["src/components/base/button.tsx", "src/components/base/radio.tsx", "src/components/patterns/control-composition.stories.tsx", "validation/menu-navigation.spec.ts"],
+        explanation: "The local composition uses aria-pressed for one independent icon toggle and RadioGroup for one labelled, keyboard-operable exclusive layout setting.",
+    },
+    "ui-071": {
+        pattern: "action-menu",
+        components: ["ActionMenu"],
+        evidence: ["src/components/navigation/action-menu.tsx", "src/components/navigation/action-menu.stories.tsx", "validation/menu-navigation.spec.ts"],
+        explanation: "ActionMenu supports grouped commands, nested submenus, checkable and radio entries, disabled items, context activation and a visible trigger for touch.",
+    },
     "ui-072": {
         pattern: "urgent-acknowledgement",
         components: ["Dialog"],
         evidence: ["src/components/layout/dialog.tsx","src/components/layout/dialog.stories.tsx"],
         explanation: "Dialog exposes alertdialog semantics, focuses Cancel and contains keyboard traversal until dismissal.",
+    },
+    "ui-073": {
+        pattern: "interactive-hover-card",
+        components: ["HoverCard"],
+        evidence: ["src/components/layout/hover-card.tsx", "src/components/layout/hover-card.stories.tsx", "validation/menu-navigation.spec.ts"],
+        explanation: "HoverCard composes Popover for short content with an action, opening on hover, focus or tap and restoring trigger focus on Escape.",
+    },
+    "ui-074": {
+        pattern: "grouped-navigation",
+        components: ["DestinationNav"],
+        evidence: ["src/components/navigation/destination-nav.tsx", "src/components/navigation/destination-nav.stories.tsx", "src/components/patterns/workspace-administration.stories.tsx", "validation/menu-navigation.spec.ts"],
+        explanation: "DestinationNav preserves real anchor navigation while exposing grouped, collapsible side destinations; the workspace story adds featured routes.",
     },
 } satisfies Record<CaseId, Expectation>;
