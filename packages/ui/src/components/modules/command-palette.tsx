@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cx } from "../../utils/cx";
 import { Button } from "../base/button";
@@ -8,6 +8,7 @@ export type CommandPaletteCommand = {
     label: string;
     description?: string;
     keywords?: readonly string[];
+    group?: string;
     disabled?: boolean;
     onSelect: () => void;
 };
@@ -18,6 +19,7 @@ export type CommandPaletteProps = {
     dialogLabel?: string;
     placeholder?: string;
     emptyMessage?: string;
+    footer?: ReactNode;
     className?: string;
 };
 
@@ -47,6 +49,7 @@ export function CommandPalette({
     dialogLabel = "Command palette",
     placeholder = "Search commands…",
     emptyMessage = "No commands found.",
+    footer,
     className,
 }: CommandPaletteProps) {
     const [open, setOpen] = useState(false);
@@ -63,6 +66,14 @@ export function CommandPalette({
     const composing = useRef(false);
 
     const filteredCommands = useMemo(() => filterCommands(commands, query), [commands, query]);
+    const groupedCommands = useMemo(() => {
+        const groups = new Map<string, CommandPaletteCommand[]>();
+        for (const command of filteredCommands) {
+            const label = command.group?.trim() || "Commands";
+            groups.set(label, [...(groups.get(label) ?? []), command]);
+        }
+        return [...groups];
+    }, [filteredCommands]);
     const activeCommand = filteredCommands[activeIndex];
 
     useLayoutEffect(() => {
@@ -194,32 +205,39 @@ export function CommandPalette({
                                 <p role="status" aria-live="polite" className="text-xs text-muted">
                                     {filteredCommands.length ? `${filteredCommands.length} command${filteredCommands.length === 1 ? "" : "s"}` : emptyMessage}
                                 </p>
-                                <div id={listboxId} role="listbox" aria-label="Commands" className="flex max-h-[50vh] flex-col gap-spacing-01 overflow-y-auto">
-                                    {filteredCommands.map((command, index) => {
-                                        const active = index === activeIndex && !command.disabled;
-                                        return (
-                                            <div
-                                                key={command.id}
-                                                id={`${instanceId}-option-${command.id}`}
-                                                ref={active ? activeOptionRef : undefined}
-                                                role="option"
-                                                aria-selected={active}
-                                                aria-disabled={command.disabled || undefined}
-                                                onMouseMove={() => { if (!command.disabled) setActiveIndex(index); }}
-                                                onMouseDown={(event) => event.preventDefault()}
-                                                onClick={() => runCommand(command)}
-                                                className={cx(
-                                                    "flex cursor-pointer flex-col gap-spacing-01 rounded-sm px-spacing-03 py-spacing-02 text-sm text-ink",
-                                                    active ? "bg-selected" : "hover:bg-canvas",
-                                                    command.disabled ? "cursor-not-allowed opacity-50" : undefined,
-                                                )}
-                                            >
-                                                <span className="font-medium">{command.label}</span>
-                                                {command.description ? <span className="text-xs text-muted">{command.description}</span> : null}
-                                            </div>
-                                        );
-                                    })}
+                                <div id={listboxId} role="listbox" aria-label="Commands" className="flex max-h-[50vh] flex-col gap-spacing-02 overflow-y-auto">
+                                    {groupedCommands.map(([group, groupCommands]) => (
+                                        <div key={group} role="group" aria-label={group} className="flex flex-col gap-spacing-01">
+                                            {groupedCommands.length > 1 || group !== "Commands" ? <span aria-hidden="true" className="px-spacing-03 pt-spacing-02 text-xs font-medium text-muted">{group}</span> : null}
+                                            {groupCommands.map((command) => {
+                                                const index = filteredCommands.indexOf(command);
+                                                const active = index === activeIndex && !command.disabled;
+                                                return (
+                                                    <div
+                                                        key={command.id}
+                                                        id={`${instanceId}-option-${command.id}`}
+                                                        ref={active ? activeOptionRef : undefined}
+                                                        role="option"
+                                                        aria-selected={active}
+                                                        aria-disabled={command.disabled || undefined}
+                                                        onMouseMove={() => { if (!command.disabled) setActiveIndex(index); }}
+                                                        onMouseDown={(event) => event.preventDefault()}
+                                                        onClick={() => runCommand(command)}
+                                                        className={cx(
+                                                            "flex cursor-pointer flex-col gap-spacing-01 rounded-sm px-spacing-03 py-spacing-02 text-sm text-ink",
+                                                            active ? "bg-selected" : "hover:bg-canvas",
+                                                            command.disabled ? "cursor-not-allowed opacity-50" : undefined,
+                                                        )}
+                                                    >
+                                                        <span className="font-medium">{command.label}</span>
+                                                        {command.description ? <span className="text-xs text-muted">{command.description}</span> : null}
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    ))}
                                 </div>
+                                {footer ? <div className="border-t border-line px-spacing-04 py-spacing-03 text-xs text-muted">{footer}</div> : null}
                             </div>
                         </div>
                     </div>

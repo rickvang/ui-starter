@@ -1265,6 +1265,8 @@ export function DispatchPeriod() {
 
 export { conversationSnippet } from "./conversation-examples";
 
+export { asyncRouteComboboxSnippet, groupedShipmentCommandsSnippet, shipmentInvestigationSnippet } from "./structured-search-examples";
+
 export const focusRingSnippet = librarySnippet(
     "Button",
     `<div className="flex gap-spacing-04">

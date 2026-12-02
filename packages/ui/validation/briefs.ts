@@ -66,6 +66,10 @@ export const briefs = [
     { id: "ui-055", task: "Review a shipment’s label and signed receipt at a readable size. Move between the attachments with the keyboard, close the expanded viewer, and return to the opener." },
     { id: "ui-056", task: "Select precisely one reporting interval using an inline strip of two or three labelled options. Arrow keys must change the submitted setting and skip unavailable choices." },
     { id: "ui-057", task: "Read earlier support messages, send a multiline reply, stop an in-progress response or retry a failed one while keeping an unsent draft and the reader’s place." },
+    { id: "ui-062", task: "A shipment route field uses caller-controlled remote suggestions with descriptions, loading and error states; the application supplies requests and stale responses must not replace newer results." },
+    { id: "ui-063", task: "A searchable command dialog groups related shipment actions under accessible names and keeps a keyboard hint footer visible." },
+    { id: "ui-064", task: "A selectable report needs custom shipment cells and a summary footer whose values align with the visible table columns and reflect filtered records." },
+    { id: "ui-065", task: "Investigate shipments with named text and route queries, independent status filters, accessible result counts, report loading/error retry, and native multi-select review actions." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -80,6 +84,7 @@ export const patternChoices: readonly string[] = [
     "file-selection", "measured-progress", "range-slider", "date-range", "resize-panes", "searchable-value",
     "attachment-review", "segmented-setting",
     "conversation",
+    "async-suggestions", "grouped-commands", "table-summary-footer", "structured-search",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 

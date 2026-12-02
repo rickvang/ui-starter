@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { commandPaletteSnippet, docsFromSnippet } from "../../../.storybook/story-snippets";
+import { commandPaletteSnippet, docsFromSnippet, groupedShipmentCommandsSnippet } from "../../../.storybook/story-snippets";
 import { CommandPalette } from "./command-palette";
 
 function CommandPaletteExample() {
@@ -47,4 +47,28 @@ export const Default: Story = {
     name: "Search and run commands",
     render: () => <CommandPaletteExample />,
     ...docsFromSnippet(commandPaletteSnippet),
+};
+
+function GroupedShipmentCommands() {
+    const [result, setResult] = useState("Choose a shipment action.");
+    return (
+        <div className="flex flex-col items-start gap-spacing-03">
+            <CommandPalette
+                dialogLabel="Shipment commands"
+                commands={[
+                    { id: "open-review", group: "Shipment", label: "Review selected shipments", description: "Open the selected records for review.", onSelect: () => setResult("Shipment review opened") },
+                    { id: "open-exceptions", group: "Shipment", label: "Show exceptions", keywords: ["delayed", "hold"], onSelect: () => setResult("Shipment exceptions shown") },
+                    { id: "export-report", group: "Report", label: "Export report", description: "Prepare a local report export.", onSelect: () => setResult("Report prepared") },
+                ]}
+                footer="Type to search · ↑↓ move · Enter run · Esc close"
+            />
+            <p role="status" className="text-sm text-muted">{result}</p>
+        </div>
+    );
+}
+
+export const GroupedShipmentActions: Story = {
+    name: "Grouped actions and footer",
+    render: () => <GroupedShipmentCommands />,
+    ...docsFromSnippet(groupedShipmentCommandsSnippet),
 };

@@ -354,4 +354,29 @@ export const expectations = {
         evidence: ["src/components/modules/conversation.tsx","src/components/patterns/support-conversation.stories.tsx"],
         explanation: "Conversation provides the transcript, draft composer and status actions. The caller owns messages, delivery, errors and retry, as demonstrated in the local support pattern.",
     },
+    "ui-062": {
+        pattern: "async-suggestions",
+        components: ["Combobox"],
+        evidence: ["src/components/base/combobox.tsx", "src/components/base/combobox.stories.tsx", "src/components/modules/table/stories/shipment-investigation.stories.tsx"],
+        explanation: "Combobox accepts controlled query, caller-supplied descriptions, loading and error state. The caller owns requests and protects against stale results, as shown by the deterministic local shipment fixture.",
+    },
+    "ui-063": {
+        pattern: "grouped-commands",
+        components: ["CommandPalette"],
+        evidence: ["src/components/modules/command-palette.tsx", "src/components/modules/command-palette.stories.tsx"],
+        explanation: "Commands can be grouped by accessible labels, while the optional footer remains visible below the searchable results.",
+    },
+    "ui-064": {
+        pattern: "table-summary-footer",
+        components: ["Table"],
+        evidence: ["src/components/modules/table/types.ts", "src/components/modules/table/table.tsx", "src/components/modules/table/stories/shipment-investigation.stories.tsx"],
+        explanation: "Table's custom cell renderer and aligned summary-cell slot use its current visible columns and the filtered, sorted items; native row checkboxes and bulk actions remain available.",
+    },
+    "ui-065": {
+        pattern: "structured-search",
+        components: [],
+        evidence: ["src/components/modules/table/stories/shipment-investigation.stories.tsx"],
+        explanation: "The local shipment investigation composes search, remote-suggestion state, filter chips, retry, counts and the existing Table selection bar. The app owns this workflow and its shipment data.",
+        watchExports: ["StructuredSearch"],
+    },
 } satisfies Record<CaseId, Expectation>;
