@@ -1264,6 +1264,7 @@ export function DispatchPeriod() {
 }`;
 
 export { conversationSnippet } from "./conversation-examples";
+export { treeSnippet, toolbarSnippet, overflowTabsSnippet, documentLibrarySnippet } from "./document-navigation-examples";
 
 export const focusRingSnippet = librarySnippet(
     "Button",
