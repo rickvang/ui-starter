@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Button, Select, TextField } from "@ui-starter/ui";
+import { docsFromSnippet, controlHeightsSnippet } from "../../../.storybook/story-snippets";
 import { FoundationPage } from "./catalog";
 import { SizingExamples } from "./sizing-examples";
 import { spacingScale } from "./spacing-scale";
@@ -31,6 +33,24 @@ export const Examples: Story = {
     render: () => (
         <FoundationPage title="Sizing examples">
             <SizingExamples />
+        </FoundationPage>
+    ),
+};
+
+export const ControlHeights: Story = {
+    ...docsFromSnippet(controlHeightsSnippet),
+    render: () => (
+        <FoundationPage title="Control height" intro="Buttons, text fields and selects use the same height for each density.">
+            <div className="grid gap-spacing-06">
+                {(["dense", "standard", "wide"] as const).map((density) => (
+                    <fieldset key={density} className="grid items-end gap-spacing-04 sm:grid-cols-3">
+                        <legend className="font-mono text-sm">{density}</legend>
+                        <Button size={density} variant="secondary">Review</Button>
+                        <TextField density={density} label="Name" />
+                        <Select density={density} label="Status" options={[{ value: "open", label: "Open" }]} />
+                    </fieldset>
+                ))}
+            </div>
         </FoundationPage>
     ),
 };

@@ -11,6 +11,8 @@ import {
     projectFormSnippet,
 } from "./copyable-snippets";
 
+export { emptyMediaGallerySnippet, mediaGallerySnippet, reviewAttachmentsSnippet, singleMediaGallerySnippet } from "./media-examples";
+
 export { catalogSetupSnippet, compositionNote, drawerCompositionSnippet, libraryExportNote, membersTableSnippet } from "./copyable-snippets";
 
 export function docsFromSnippet(code: string) {
@@ -160,6 +162,85 @@ export const textFieldSnippet = librarySnippet(
     "ProjectName",
 );
 
+export const progressBarSnippet = librarySnippet(
+    "ProgressBar",
+    '<>\n    <ProgressBar label="Importing members" />\n    <ProgressBar label="Processing records" value={42} />\n</>',
+    "ImportProgress",
+);
+
+export const requiredFileFieldSnippet = librarySnippet(
+    "FileField",
+    '<FileField label="Choose a source file" accept=".csv,text/csv" required error="Select a file to continue." hint="CSV files up to 10 MB." />',
+    "RequiredSourceFile",
+);
+
+export const frequencySliderSnippet = librarySnippet(
+    "Slider",
+    '<Slider label="Notification frequency" min={1} max={10} defaultValue={4} hint="Choose a value from 1 to 10." />',
+    "NotificationFrequency",
+);
+
+export const sliderSnippet = librarySnippet(
+    "Slider",
+    '<Slider label="Volume" min={0} max={100} defaultValue={65} />',
+    "VolumeControl",
+);
+
+export const fileFieldSnippet = librarySnippet(
+    "FileField",
+    '<FileField label="Choose a CSV file" accept=".csv,text/csv" hint="CSV files up to 10 MB." />',
+    "CsvUploadField",
+);
+
+export const fileIntakeSnippet = `${catalogSetupSnippet}
+import { useEffect, useRef, useState } from "react";
+import { Badge, Button, FileField, ProgressBar } from "@ui-starter/ui";
+
+// Pattern composition — this example simulates local processing only.
+export function FileIntake() {
+    const [file, setFile] = useState<File | null>(null);
+    const [progress, setProgress] = useState<number | undefined>();
+    const [status, setStatus] = useState<"idle" | "running" | "cancelled" | "complete">("idle");
+    const timer = useRef<number | undefined>(undefined);
+
+    useEffect(() => () => window.clearInterval(timer.current), []);
+
+    function start() {
+        if (!file) return;
+        window.clearInterval(timer.current);
+        setProgress(0);
+        setStatus("running");
+        let next = 0;
+        timer.current = window.setInterval(() => {
+            next += 25;
+            setProgress(next);
+            if (next >= 100) {
+                window.clearInterval(timer.current);
+                setStatus("complete");
+            }
+        }, 250);
+    }
+
+    function cancel() {
+        window.clearInterval(timer.current);
+        setStatus("cancelled");
+    }
+
+    return (
+        <div className="flex max-w-xl flex-col gap-spacing-05">
+            <FileField label="Choose a file" accept=".csv,text/csv" onChange={(event) => { window.clearInterval(timer.current); setFile(event.currentTarget.files?.[0] ?? null); setProgress(undefined); setStatus("idle"); }} />
+            {file && <p className="text-sm text-ink">Selected: {file.name}</p>}
+            {status === "running" && <ProgressBar label="Importing file" value={progress} />}
+            {status === "complete" && <Badge variant="success">File imported locally</Badge>}
+            {status === "cancelled" && <p role="status" className="text-sm text-muted">Import cancelled. You can try again.</p>}
+            <div className="flex flex-wrap gap-spacing-03">
+                <Button disabled={!file || status === "running"} onClick={start}>{status === "cancelled" ? "Retry import" : "Start import"}</Button>
+                {status === "running" && <Button variant="secondary" onClick={cancel}>Cancel import</Button>}
+            </div>
+        </div>
+    );
+}`;
+
 export const anchorSnippet = librarySnippet(
     "Anchor",
     `<Anchor
@@ -187,6 +268,48 @@ export const dropdownSnippet = librarySnippet(
     `<Dropdown label="Actions" items={["Edit", "Remove"]} />`,
     "RowActionsDropdown",
 );
+
+export const actionMenuSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { ActionMenu } from "@ui-starter/ui";
+
+export function ProjectActions() {
+    const [showLabels, setShowLabels] = useState(false);
+    const [result, setResult] = useState("Choose an action.");
+
+    return (
+        <div className="flex flex-col items-start gap-spacing-03">
+            <ActionMenu
+                label="Project actions"
+                items={[
+                    { kind: "action", id: "rename", label: "Rename", onSelect: () => setResult("Rename project") },
+                    { kind: "action", id: "duplicate", label: "Duplicate", onSelect: () => setResult("Duplicate project") },
+                    { kind: "checkable", id: "labels", label: "Show labels", checked: showLabels, onCheckedChange: setShowLabels },
+                ]}
+            />
+            <p role="status" className="text-sm text-muted">{showLabels ? "Labels are visible." : result}</p>
+        </div>
+    );
+}`;
+
+export const commandPaletteSnippet = `${catalogSetupSnippet}
+import { useState } from "react";
+import { CommandPalette } from "@ui-starter/ui";
+
+export function WorkspaceCommands() {
+    const [result, setResult] = useState("No command has run.");
+    const commands = [
+        { id: "create-project", label: "Create project", onSelect: () => setResult("Create project") },
+        { id: "invite-member", label: "Invite member", keywords: ["people"], onSelect: () => setResult("Invite member") },
+    ];
+
+    return (
+        <div className="flex flex-col items-start gap-spacing-03">
+            <CommandPalette commands={commands} />
+            <p role="status" className="text-sm text-muted">{result}</p>
+        </div>
+    );
+}`;
 
 export const menuSnippet = librarySnippet(
     "Menu",
@@ -1049,3 +1172,120 @@ export function StarterForm() {
     </form>
   );
 }`;
+
+export const destinationNavSnippet = `import { DestinationNav } from "@ui-starter/ui";
+
+export function WorkspaceDestinations({ currentHref }: { currentHref: string }) {
+    return <DestinationNav label="Workspace" currentHref={currentHref} destinations={[
+        { href: "/inbox", label: "Inbox" }, { href: "/review", label: "Review" },
+    ]} />;
+}`;
+
+export const workspaceNavSnippet = `import { DestinationNav, Tabs } from "@ui-starter/ui";
+
+export function ReviewPage({ currentHref }: { currentHref: string }) {
+    return (
+        <div className="grid gap-4 pb-24 sm:grid-cols-[10rem_minmax(0,1fr)] sm:pb-0">
+            <DestinationNav label="Workspace" currentHref={currentHref} destinations={[
+                { href: "/inbox", label: "Inbox" }, { href: "/review", label: "Review" },
+            ]} />
+            <main>
+                <h1>Review</h1>
+                <Tabs label="Review queue" items={[
+                    { value: "assigned", label: "Assigned to me", content: "Review the purchasing policy." },
+                    { value: "team", label: "Team queue", content: "Three team requests." },
+                ]} />
+            </main>
+        </div>
+    );
+}`;
+
+export const adjustableSplitterSnippet = `import { Splitter } from "@ui-starter/ui";
+
+export function DocumentPreview() {
+    return <Splitter
+        start={<h2>Documents</h2>}
+        end={<article><h2>Purchase request</h2><p>Approval is due on Friday.</p></article>}
+        resize={{ label: "Documents", defaultValue: 35, min: 20, max: 70 }}
+    />;
+}`;
+
+export const dateRangeSnippet = `import { useState } from "react";
+import { DateRangeField, type DateRange } from "@ui-starter/ui";
+
+export function ReportingPeriod() {
+    const [value, setValue] = useState<DateRange>({ start: "", end: "" });
+    return <DateRangeField label="Reporting period" required
+        startName="start" endName="end" value={value} onChange={setValue} />;
+}`;
+
+export const reportingPeriodSnippet = `import { useState } from "react";
+import { Button, DateRangeField, type DateRange } from "@ui-starter/ui";
+
+export function ReportFilters({ initial, onApply }: { initial: DateRange; onApply: (range: DateRange) => void }) {
+    const [draft, setDraft] = useState(initial);
+    return <form onSubmit={(event) => { event.preventDefault(); onApply(draft); }}>
+        <DateRangeField label="Reporting period" value={draft} onChange={setDraft} required />
+        <Button type="submit">Apply dates</Button>
+    </form>;
+}`;
+
+export const splitActionSnippet = `import { SplitButton } from "@ui-starter/ui";
+
+export function ReportExport({ onExport }: { onExport: (format: "csv" | "json") => void }) {
+    return <SplitButton label="Export CSV" menuLabel="Other formats" onAction={() => onExport("csv")}
+        items={[{ id: "json", kind: "action", label: "Export JSON", onSelect: () => onExport("json") }]} />;
+}`;
+
+export const readingReportSnippet = `import { Badge } from "@ui-starter/ui";
+
+export function IncidentSummary() {
+    return <article className="space-y-4 text-ink">
+        <Badge variant="success">Resolved</Badge>
+        <h1 className="text-xl font-semibold">Delayed delivery notifications</h1>
+        <p>Closed <time dateTime="2026-12-02">December 2</time>.</p>
+        <blockquote><p>Three updates arrived late.</p><cite><a href="#note">Dispatch handoff</a></cite></blockquote>
+        <section id="note"><h2>Evidence</h2><details><summary>View delivery log</summary>
+            <pre><code>pending=0</code></pre>
+        </details></section>
+    </article>;
+}`;
+
+export { comboboxSnippet, filterChipSnippet, recipientPickerSnippet, valueTokensSnippet } from "./selection-examples";
+
+export const segmentedRadioSnippet = `import { RadioGroup } from "@ui-starter/ui";
+
+export function DispatchPeriod() {
+  return <RadioGroup label="Dispatch period" name="period" appearance="segmented"
+    defaultValue="week" options={[
+      { value: "week", label: "Week" }, { value: "closed", label: "Closed", disabled: true },
+      { value: "month", label: "Month" },
+    ]} />;
+}`;
+
+export { conversationSnippet } from "./conversation-examples";
+
+export const focusRingSnippet = librarySnippet(
+    "Button",
+    `<div className="flex gap-spacing-04">
+    <Button variant="secondary">Review changes</Button>
+    <a href="#notes" className="focus-visible:focus-ring text-accent underline">Review notes</a>
+    <p id="notes">Payment terms updated.</p>
+</div>`,
+    "KeyboardFocus",
+);
+
+export const controlHeightsSnippet = librarySnippet(
+    "Button, Select, TextField",
+    `<div className="grid gap-spacing-04">
+    {(["dense", "standard", "wide"] as const).map((density) => (
+        <fieldset key={density} className="flex flex-wrap items-end gap-spacing-03">
+            <legend>{density}</legend>
+            <Button size={density}>Review</Button>
+            <TextField density={density} label="Name" />
+            <Select density={density} label="Status" options={[{ value: "open", label: "Open" }]} />
+        </fieldset>
+    ))}
+</div>`,
+    "ControlHeights",
+);

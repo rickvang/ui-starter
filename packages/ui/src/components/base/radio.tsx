@@ -7,6 +7,7 @@ import { fieldDescribedBy } from "./field";
 export type RadioOption = {
     value: string;
     label: string;
+    disabled?: boolean;
 };
 
 export type RadioGroupProps = {
@@ -22,6 +23,7 @@ export type RadioGroupProps = {
     required?: boolean;
     density?: Density;
     layout?: "stacked" | "horizontal";
+    appearance?: "radio" | "segmented";
 };
 
 const groupClass: Record<Density, string> = {
@@ -84,7 +86,7 @@ const horizontalOptions: Record<Density, string> = {
     wide: "mt-spacing-03",
 };
 
-export function RadioGroup({ label, name, options, defaultValue, value, onValueChange, className, hint, error, required, density, layout = "stacked" }: RadioGroupProps) {
+export function RadioGroup({ label, name, options, defaultValue, value, onValueChange, className, hint, error, required, density, layout = "stacked", appearance = "radio" }: RadioGroupProps) {
     const resolved = useDensity(density);
     const generatedId = useId();
     const groupName = name ?? generatedId;
@@ -115,27 +117,45 @@ export function RadioGroup({ label, name, options, defaultValue, value, onValueC
             ) : null}
         </>
     );
+    const segmented = appearance === "segmented";
+    const segmentHeight: Record<Density, string> = { dense: "min-h-control-dense", standard: "min-h-control-standard", wide: "min-h-control-wide" };
     const optionList = (
-        <div className={cx(groupClass[resolved], layout === "horizontal" ? horizontalOptions[resolved] : undefined)}>
-            {options.map((option) => (
-                <label key={option.value} className={optionClass[resolved]}>
-                    <span className={cx("relative inline-flex shrink-0", controlSize[resolved])}>
-                        <input
-                            type="radio"
-                            name={groupName}
-                            value={option.value}
-                            checked={value === undefined ? undefined : option.value === value}
-                            defaultChecked={value === undefined && option.value === defaultValue ? true : undefined}
-                            required={required || undefined}
-                            onChange={() => onValueChange?.(option.value)}
-                            className="peer absolute inset-0 z-10 cursor-pointer opacity-0"
-                        />
-                        <span aria-hidden="true" className={cx("pointer-events-none absolute inset-0 rounded-full border bg-surface peer-checked:border-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-spacing-01 peer-focus-visible:outline-focus peer-disabled:opacity-50", error ? "border-danger" : "border-line")} />
-                        <span aria-hidden="true" className={dotClass[resolved]} />
-                    </span>
-                    {option.label}
-                </label>
-            ))}
+        <div className={cx(segmented ? "inline-flex w-fit max-w-full flex-wrap gap-px rounded-md border border-line bg-line" : groupClass[resolved], layout === "horizontal" ? horizontalOptions[resolved] : undefined)}>
+            {options.map((option) => {
+                const control = (
+                    <input
+                        type="radio"
+                        name={groupName}
+                        value={option.value}
+                        checked={value === undefined ? undefined : option.value === value}
+                        defaultChecked={value === undefined && option.value === defaultValue ? true : undefined}
+                        required={required || undefined}
+                        disabled={option.disabled}
+                        onChange={() => onValueChange?.(option.value)}
+                        className="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+                    />
+                );
+                if (segmented) {
+                    return (
+                        <label key={option.value} className="relative inline-flex min-w-0 flex-1">
+                            {control}
+                            <span className={cx("flex w-full items-center justify-center rounded-sm border border-transparent bg-surface px-spacing-03 text-center text-ink peer-checked:border-accent peer-checked:bg-selected peer-checked:font-semibold peer-focus-visible:z-20 peer-focus-visible:focus-ring peer-disabled:opacity-50", segmentHeight[resolved], resolved === "dense" ? "text-xs" : "text-sm")}>
+                                {option.label}
+                            </span>
+                        </label>
+                    );
+                }
+                return (
+                    <label key={option.value} className={optionClass[resolved]}>
+                        <span className={cx("relative inline-flex shrink-0", controlSize[resolved])}>
+                            {control}
+                            <span aria-hidden="true" className={cx("pointer-events-none absolute inset-0 rounded-full border bg-surface peer-checked:border-accent peer-focus-visible:focus-ring peer-disabled:opacity-50", error ? "border-danger" : "border-line")} />
+                            <span aria-hidden="true" className={dotClass[resolved]} />
+                        </span>
+                        {option.label}
+                    </label>
+                );
+            })}
         </div>
     );
 

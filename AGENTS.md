@@ -15,7 +15,7 @@
 | Hold a workspace, client, or project | `apps/web/src/areas.ts` | Add one entry to `areas`. Add its page only when asked |
 | Show one of those areas | `apps/web/src/area-pages.tsx` | Register a page there when one is requested. The URL is `/<kind>/<id>` |
 
-Workflows in `Patterns/Overview`: navigating domains, switching organizations, product settings, account information, create a record, modifying a record, wizard, onboarding, task management, visualization page.
+The workflow chooser in `Patterns/Overview` maps user tasks to their story. Keep it current when adding a distinct workflow.
 
 ## Use the space
 
@@ -45,7 +45,7 @@ The catalog is where a screen is tried. The app holds workspaces, clients, and p
 1. Put the story beside its component or workflow pattern. Use the module’s existing `stories/` folder and Storybook title when they fit. For a visual example of covered behavior, reuse the existing tests and open the exact story at 375px and 1440px. Check both themes when appearance changes.
 2. When the story introduces an interaction or state the tests do not cover, extend the closest Playwright spec in `packages/ui/validation/`. Open the exact Storybook ID, perform the user’s action, and assert the visible outcome or focus at both configured widths. The catalog check opens one example per title, so a sibling can pass while the new story is broken.
 3. When a story changes which component someone should choose or fills a known gap, add or revise a neutral brief in `packages/ui/validation/briefs.ts`. Match its stable case ID in `expectations.ts` to the public export and evidence. Run `bun run packages/ui/validation/run.ts coverage` and review affected claims before updating changed source hashes in `reviewed-sources.ts`.
-4. Give each story a `Meta.title` and a named export. Set `name` when its catalog label should differ from the export. Storybook derives its canonical ID from the title and export; never copy an ID. For library examples, use a copyable package snippet with imports from `@ui-starter/ui`. Mark compositions as copy-and-adapt guidance. Attach the consumer example to the exact story with `docsFromSnippet(example)` or display it using `DocCodeSection code={example}`; both readers then see the same code. `bun run validate:ui` checks MCP discoverability and public imports dynamically.
+4. Give each story a `Meta.title` and a named export. Set `name` when its catalog label should differ from the export. Storybook derives its canonical ID from the title and export; never copy an ID. For library examples, export a copyable constant ending in `Snippet` through `.storybook/story-snippets.ts` or `.storybook/copyable-snippets.ts` and import it from that same module in the story. The snippet compiler checks these named exports against `@ui-starter/ui`. Mark compositions as copy-and-adapt guidance. Attach the consumer example to the exact story with `docsFromSnippet(example)` or display it using `DocCodeSection code={example}`; both readers then see the same code. `bun run validate:ui` checks MCP discoverability and public imports dynamically.
 
 Run `bun run validate:ui` from the repository root.
 

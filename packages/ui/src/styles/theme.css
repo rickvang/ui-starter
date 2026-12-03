@@ -82,6 +82,11 @@
     --success: var(--success-700);
     --success-subtle: var(--success-100);
     --focus: var(--brand-500);
+    --focus-ring-width: 2px;
+    --focus-ring-offset: 0.125rem;
+    --control-height-dense: var(--spacing-spacing-06, 1.5rem);
+    --control-height-standard: var(--spacing-spacing-07, 2rem);
+    --control-height-wide: var(--spacing-spacing-08, 2.5rem);
     --overlay: oklch(0.17 0.012 80 / 0.72);
 
     /* Motion primitives. Fixed in light and dark. Semantic roles point here. */
@@ -235,6 +240,10 @@
     --color-success-900: var(--success-900);
     --color-success-950: var(--success-950);
 
+    --spacing-control-dense: var(--control-height-dense);
+    --spacing-control-standard: var(--control-height-standard);
+    --spacing-control-wide: var(--control-height-wide);
+
     --color-canvas: var(--canvas);
     --color-surface: var(--surface);
     --color-ink: var(--ink);
@@ -381,4 +390,9 @@
     --tw-ease: var(--motion-fade-ease);
     transition-duration: var(--motion-fade-duration);
     transition-timing-function: var(--motion-fade-ease);
+}
+
+@utility focus-ring {
+    outline: var(--focus-ring-width) solid var(--focus);
+    outline-offset: var(--focus-ring-offset);
 }
