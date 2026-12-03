@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { fileURLToPath } from "node:url";
 import { briefs, getBriefs, patternChoices, pilotIds, type CaseId } from "./briefs";
 import { expectations } from "./expectations";
 import { reviewedSources } from "./reviewed-sources";
@@ -28,6 +29,28 @@ const wrongControlExamples: readonly { id: CaseId; component: string; reason: st
 ];
 
 describe("selection cases", () => {
+    test("only the opt-in entry requests the Markdown renderer", async () => {
+        const entries = ["../src/index.ts", "../src/optional/rich-content/index.ts"];
+        const includesRenderer: boolean[] = [];
+        for (const entry of entries) {
+            let requested = false;
+            const result = await Bun.build({
+                entrypoints: [fileURLToPath(new URL(entry, import.meta.url))],
+                external: ["react", "react-dom", "react/jsx-runtime", "tailwind-merge"],
+                plugins: [{ name: "observe-renderer", setup(build) {
+                    build.onResolve({ filter: /^markdown-to-jsx$/ }, () => {
+                        requested = true;
+                        return { path: "markdown-to-jsx", external: true };
+                    });
+                } }],
+            });
+            expect(result.success).toBe(true);
+            includesRenderer.push(requested);
+        }
+        expect(includesRenderer).toEqual([false, true]);
+        expect(publicExports.has("MarkdownNoteEditor")).toBe(false);
+    });
+
     test("keeps the sealed pilot prompts and IDs unchanged", () => {
         expect([...pilotIds]).toEqual(["ui-001", "ui-002", "ui-003"]);
         expect(pilot).toEqual([

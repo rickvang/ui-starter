@@ -82,6 +82,8 @@
     --success: var(--success-700);
     --success-subtle: var(--success-100);
     --focus: var(--brand-500);
+    --syntax-property: var(--brand-700);
+    --syntax-value: var(--danger-700);
     --focus-ring-width: 2px;
     --focus-ring-offset: 0.125rem;
     --control-height-dense: var(--spacing-spacing-06, 1.5rem);
@@ -123,6 +125,8 @@
 }
 
 .dark {
+    --syntax-property: var(--brand-300);
+    --syntax-value: var(--danger-300);
     --series-first: var(--brand-300);
     --series-second: var(--warning-300);
     --canvas: var(--neutral-950);
@@ -267,6 +271,8 @@
     --color-warning-subtle: var(--warning-subtle);
     --color-success: var(--success);
     --color-success-subtle: var(--success-subtle);
+    --color-syntax-property: var(--syntax-property);
+    --color-syntax-value: var(--syntax-value);
     --color-focus: var(--focus);
     --color-overlay: var(--overlay);
 

@@ -422,6 +422,18 @@ export const expectations = {
         explanation: "No single export owns an appointment workflow. The local story composes Calendar, DateRangeField, native time TextFields and Timer; the confirmed window remains a snapshot while edits are a separate draft. A consuming app still owns timezone resolution, availability and booking persistence.",
         watchExports: ["AppointmentWindow"],
     },
+    "ui-075": {
+        pattern: "edit-markdown-note",
+        components: ["@ui-starter/ui/rich-content#MarkdownNoteEditor"],
+        evidence: ["src/optional/rich-content/index.ts","src/optional/rich-content/markdown-note-editor.tsx","src/components/patterns/support-handoff.stories.tsx"],
+        explanation: "The optional editor preserves the source draft, wraps the selected text, validates links and offers a separate reading preview.",
+    },
+    "ui-076": {
+        pattern: "read-markdown-note",
+        components: ["@ui-starter/ui/rich-content#MarkdownNote"],
+        evidence: ["src/optional/rich-content/index.ts","src/optional/rich-content/markdown-note.tsx","src/optional/rich-content/note.stories.tsx"],
+        explanation: "Import the reader from the optional rich-content entry point. It renders Markdown and uses the library’s syntax roles for JSON.",
+    },
     "ui-077": {
         pattern: "compare-series",
         components: ["ComparisonBars"],
@@ -448,6 +460,20 @@ export const expectations = {
         evidence: ["src/components/patterns/dispatch-health.stories.tsx", ".storybook/comparison-examples.ts", "validation/carrier-cohort-interaction.spec.ts", "src/components/templates/overview.stories.tsx"],
         explanation: "The existing Dispatch health workflow adds an age-by-booking-cohort table with filtered denominators, visible counts and percentages, and text values that do not depend on color. It is a dashboard composition, not a reusable cohort component.",
         watchExports: ["CohortMatrix"],
+    },
+    "ui-081": {
+        pattern: "page-guide-authoring",
+        components: [],
+        evidence: ["src/components/patterns/page-guide-authoring.stories.tsx", ".storybook/rich-workflow-examples.ts", "src/optional/rich-content/index.ts", "src/optional/rich-content/markdown-note-editor.tsx", "src/optional/rich-content/markdown-note.tsx"],
+        explanation: "Page Guide Authoring is an application-owned composition: the story owns block state and ordering, while MarkdownNoteEditor preserves and edits source and MarkdownNote renders the preview. The optional rich-content exports do not own block selection or page-builder behavior.",
+        watchExports: ["PageGuideEditor"],
+    },
+    "ui-082": {
+        pattern: "message-inbox",
+        components: [],
+        evidence: ["src/components/patterns/message-inbox.stories.tsx", ".storybook/rich-workflow-examples.ts", "src/components/modules/conversation.tsx", "src/components/layout/splitter.tsx"],
+        explanation: "Message Inbox is an application-owned composition. The story owns the selectable thread list, per-thread drafts and local reply state; Conversation provides a controlled transcript/composer and Splitter provides the adjustable desktop reading pane.",
+        watchExports: ["MessageInbox"],
     },
     "ui-083": {
         pattern: "workshop-study-plan",
