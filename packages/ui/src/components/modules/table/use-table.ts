@@ -131,6 +131,8 @@ export function useTable(props: TableProps) {
     }
 
     function onRowKey(event: KeyboardEvent<HTMLElement>, row: FlatRow) {
+        // Buttons and links inside a custom cell keep their native keyboard behavior.
+        if (event.target !== event.currentTarget || event.defaultPrevented) return;
         const enabled = flat.filter((item) => !item.item.disabled);
         const index = enabled.findIndex((item) => item.item.id === row.item.id);
         if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "Home" || event.key === "End") {

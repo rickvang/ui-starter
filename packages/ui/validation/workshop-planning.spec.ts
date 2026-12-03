@@ -1,0 +1,58 @@
+import { expect, test } from "@playwright/test";
+import { openStory } from "./interaction-helpers";
+
+test("find a workshop, calculate a study plan, and return to the filtered catalog", async ({ page }) => {
+    await openStory(page, "patterns-workshop-planning--find-and-plan");
+    const search = page.getByRole("searchbox", { name: "Search workshops" });
+    await search.fill("missing");
+    await expect(page.getByRole("status")).toContainText("No workshops");
+    await page.getByRole("button", { name: "Clear filters" }).click();
+    await page.getByRole("radio", { name: "Dispatch" }).check();
+    await expect(page.getByRole("list", { name: "Workshops" }).getByRole("listitem")).toHaveCount(2);
+    const open = page.getByRole("button", { name: "View workshop: Plan a delivery route" });
+    await open.press("Enter");
+    await expect(page.getByRole("heading", { name: "Plan a delivery route" })).toBeFocused();
+    await page.getByText("Read a route sheet", { exact: true }).press("Enter");
+    await expect(page.getByText("Module 1 of 3", { exact: false })).toBeVisible();
+    await expect(page.locator("time")).toHaveAttribute("datetime", "2027-01-31");
+    const pace = page.getByRole("slider", { name: "Study hours per week" });
+    await pace.focus();
+    await pace.press("ArrowRight");
+    await expect(page.locator("time")).toHaveAttribute("datetime", "2027-01-24");
+    await page.getByRole("button", { name: "Save study plan" }).click();
+    await expect(page.getByRole("status", { name: "Saved study plan" })).toContainText("4 hours per week · Finish by January 24, 2027");
+    const savedPlan = page.getByRole("status", { name: "Saved study plan" });
+    await savedPlan.scrollIntoViewIfNeeded();
+    await expect(savedPlan).toBeInViewport();
+    const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(pageWidth).toBeLessThanOrEqual(page.viewportSize()!.width);
+    await page.getByRole("button", { name: "Back to workshops" }).click();
+    await expect(open).toBeFocused();
+    await expect(page.getByRole("radio", { name: "Dispatch" })).toBeChecked();
+    await open.press("Enter");
+    await expect(pace).toHaveValue("4");
+    await expect(savedPlan).toContainText("Finish by January 24, 2027");
+});
+
+test("team seat totals recalculate and a reviewed estimate can be edited before saving", async ({ page }) => {
+    await openStory(page, "patterns-workshop-planning--review-team-estimate");
+    const trigger = page.getByRole("button", { name: "Estimate team seats" });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", { name: "Estimate team seats" });
+    const seats = dialog.getByRole("spinbutton", { name: "Number of seats" });
+    const review = dialog.getByRole("button", { name: "Review estimate" });
+    await seats.fill("0");
+    await expect(review).toBeDisabled();
+    await seats.fill("3");
+    await dialog.getByRole("radio", { name: "With coaching" }).check();
+    await expect(dialog.getByLabel("Estimated total")).toHaveText("3 seats × $65 = $195");
+    await review.press("Enter");
+    await expect(dialog.getByRole("heading", { name: "Review your estimate" })).toBeFocused();
+    await dialog.getByRole("button", { name: "Edit seats" }).press("Enter");
+    await expect(seats).toBeFocused();
+    await seats.fill("4");
+    await review.click();
+    await dialog.getByRole("button", { name: "Save estimate" }).click();
+    await expect(page.getByRole("status")).toContainText("4 seats × $65 = $260");
+    await expect(trigger).toBeFocused();
+});

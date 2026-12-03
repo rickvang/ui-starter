@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import * as ui from "@ui-starter/ui";
+import * as richContent from "@ui-starter/ui/rich-content";
 import { briefs, patternChoices, type CaseId } from "./briefs";
 import { expectations, type Expectation } from "./expectations";
 import { reviewedSources } from "./reviewed-sources";
@@ -17,20 +18,24 @@ type Brief = (typeof briefs)[number];
 type Verdict = "match" | "mismatch" | "needs-review";
 const rules: Record<CaseId, Expectation> = expectations;
 export const publicExports = new Set(Object.keys(ui));
+const richEntry = "@ui-starter/ui/rich-content";
+const optionalNames = Object.keys(richContent).map(name => richEntry + "#" + name);
+const selectableExports = new Set([...publicExports, ...optionalNames]);
 
 /** Inventory of selection evidence. The Playwright specs own the separate behavior evidence. */
 export function selectionCoverage() {
     const changes = changedSources();
     const cases = briefs.map(({ id }) => {
         const rule = rules[id];
-        const needsReview = reviewTriggers(rule, publicExports, changes).length > 0;
+        const needsReview = reviewTriggers(rule, selectableExports, changes).length > 0;
         return { id, pattern: rule.pattern, components: rule.components, needsReview, evidence: rule.evidence };
     });
     const exports = [...publicExports].sort().map((name) => ({
         name,
         cases: cases.filter((item) => item.components.includes(name)).map(({ id }) => id),
     }));
-    return { cases, exports };
+    const optionalExports = optionalNames.map(name => ({ name, entryPoint: richEntry, cases: cases.filter(item => item.components.includes(name)).map(item => item.id) }));
+    return { cases, exports, optionalExports };
 }
 
 function sourcePath(path: string): string {
@@ -59,7 +64,7 @@ export function validateCatalog(): void {
             throw new Error(id + ": incomplete grading key");
         }
         for (const name of rule.components) {
-            if (!publicExports.has(name)) throw new Error(id + ": missing public export " + name);
+            if (!selectableExports.has(name)) throw new Error(id + ": missing public export " + name);
         }
         for (const path of rule.evidence) {
             if (!existsSync(sourcePath(path))) throw new Error(id + ": missing evidence " + path);
@@ -104,7 +109,7 @@ function reviewTriggers(rule: Expectation, exports: ReadonlySet<string>, changes
 export function scoreAnswers(
     input: unknown,
     cases: readonly Brief[] = briefs,
-    exports: ReadonlySet<string> = publicExports,
+    exports: ReadonlySet<string> = selectableExports,
     changes: ReadonlySet<string> = changedSources(),
 ) {
     const answers = parseAnswers(input, cases);

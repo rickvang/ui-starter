@@ -32,7 +32,10 @@ test("a published example renders for every Storybook title", async ({ page, req
     for (const [title, story] of examples) {
         await test.step(title, async () => {
             await page.goto("/iframe.html?viewMode=story&id=" + encodeURIComponent(story.id), { waitUntil: "domcontentloaded" });
-            await expect(page.locator("body")).toHaveClass(/\bsb-show-main\b/);
+            // Vite may still be compiling a new story when the preview document is ready.
+            const rendered = page.locator("body.sb-show-main, body.sb-show-errordisplay, body.sb-show-nopreview");
+            await expect(rendered, `Storybook did not finish preparing ${story.id}`).toBeAttached({ timeout: 30_000 });
+            expect(await rendered.getAttribute("class"), `Unable to render ${story.id}`).toMatch(/\bsb-show-main\b/);
             await expect(page.locator("#storybook-root")).not.toBeEmpty();
         });
     }

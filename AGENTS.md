@@ -49,6 +49,8 @@ The catalog is where a screen is tried. The app holds workspaces, clients, and p
 
 Run `bun run validate:ui` from the repository root.
 
+The optional Markdown reader and editor are imported from `@ui-starter/ui/rich-content`. Consumers that use that entry install its declared Markdown renderer peer. The core entry has an independent dependency graph. Search for Modules/Markdown note or Patterns/Support handoff for keyboard interaction, paste behavior and app-owned saving.
+
 ### Checking a component choice
 
 Before writing code, use the live Storybook MCP catalog to find candidates: call `docs-list` with `withStoryIds: true`, then look up a promising component/group with `docs-show` and inspect the exact example with `docs-show-story`. Use canonical story IDs from the running Storybook index; a title can contain several stories. Compare package import examples with `packages/ui/src/index.ts`. A story composition is useful guidance to adapt, but it is not a public package export. If the catalog has no ready-made export for the whole request, adapt the closest composition. Add a missing reusable control to the library when needed, then use it in the original screen and verify the complete interaction there.

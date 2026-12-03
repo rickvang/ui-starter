@@ -11,6 +11,8 @@ import {
     projectFormSnippet,
 } from "./copyable-snippets";
 
+export { appointmentWindowNote, appointmentWindowSnippet, boundedInitialCalendarSnippet, calendarSnippet, deadlineTimerSnippet, multipleCalendarSnippet, rtlCalendarSnippet, singleCalendarSnippet, timerSnippet } from "./date-time-examples";
+
 export { emptyMediaGallerySnippet, mediaGallerySnippet, reviewAttachmentsSnippet, singleMediaGallerySnippet } from "./media-examples";
 
 export { catalogSetupSnippet, compositionNote, copyableDocs, drawerCompositionSnippet, libraryExportNote, membersTableSnippet } from "./copyable-snippets";
@@ -1266,6 +1268,8 @@ export function DispatchPeriod() {
 export { conversationSnippet } from "./conversation-examples";
 export { treeSnippet, toolbarSnippet, overflowTabsSnippet, documentLibrarySnippet } from "./document-navigation-examples";
 
+export { asyncRouteComboboxSnippet, groupedShipmentCommandsSnippet, shipmentInvestigationSnippet } from "./structured-search-examples";
+
 export const focusRingSnippet = librarySnippet(
     "Button",
     `<div className="flex gap-spacing-04">
@@ -1291,8 +1295,18 @@ export const controlHeightsSnippet = librarySnippet(
     "ControlHeights",
 );
 
+export { carrierOfferComparisonSnippet, comparisonBarsSnippet, shipmentComparisonSnippet } from "./comparison-examples";
+
+export { dispatchHealthSnippet } from "./comparison-examples";
+export { noteReadingSnippet, noteEditingSnippet, supportToolsSnippet } from "./note-examples";
+
+export { dockLabelLayoutSnippet, configurationReviewSnippet, incidentTriageSnippet } from "./workbench-examples";
+
 export { avatarCoverageSnippet, confirmReleaseSnippet } from "./reviewer-examples";
 
 export { buttonGroupSnippet, groupedDestinationNavSnippet, hoverCardSnippet, nestedActionMenuSnippet, workspaceAdminSnippet } from "./navigation-examples";
 export { publicationBoardSnippet } from "./publication-examples";
+export { frenchWeekSnippet, persianDatesSnippet, boundedWeekSnippet } from "./date-time-examples";
 export { repositoryReviewSnippet } from "./repository-review-examples";
+export { teamEstimateSnippet, workshopPlannerSnippet } from "./workshop-planner-example";
+export { pageGuideSnippet, messageInboxSnippet } from "./rich-workflow-examples";

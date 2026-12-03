@@ -8,7 +8,11 @@
             "types": "./src/index.ts",
             "default": "./src/index.ts"
         },
-        "./theme.css": "./src/styles/theme.css"
+        "./theme.css": "./src/styles/theme.css",
+        "./rich-content": {
+            "types": "./src/optional/rich-content/index.ts",
+            "default": "./src/optional/rich-content/index.ts"
+        }
     },
     "scripts": {
         "storybook": "storybook dev -p 6006 --no-open",
@@ -18,7 +22,8 @@
     },
     "peerDependencies": {
         "react": "^19.2.0",
-        "react-dom": "^19.2.0"
+        "react-dom": "^19.2.0",
+        "markdown-to-jsx": "^9.11.0"
     },
     "dependencies": {
         "tailwind-merge": "^3.4.0"
@@ -37,6 +42,12 @@
         "storybook": "^10.2.0",
         "tailwindcss": "^4.2.0",
         "typescript": "^5.9.0",
-        "vite": "^7.2.0"
+        "vite": "^7.2.0",
+        "markdown-to-jsx": "9.11.0"
+    },
+    "peerDependenciesMeta": {
+        "markdown-to-jsx": {
+            "optional": true
+        }
     }
 }

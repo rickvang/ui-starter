@@ -60,6 +60,8 @@ export type TableProps = {
     expansion?: "single" | "multiple";
     renderDetail?: (item: TableItem) => ReactNode;
     renderCell?: (column: TableColumn, item: TableItem) => ReactNode;
+    /** Render one summary cell beneath the currently filtered and sorted rows. */
+    renderFooterCell?: (column: TableColumn, items: readonly TableItem[]) => ReactNode;
     rowActions?: readonly TableAction[];
     onRowAction?: (actionId: string, item: TableItem) => void;
     bulkActions?: readonly TableAction[];

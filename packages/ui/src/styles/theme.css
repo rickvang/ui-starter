@@ -82,12 +82,17 @@
     --success: var(--success-700);
     --success-subtle: var(--success-100);
     --focus: var(--brand-500);
+    --syntax-property: var(--brand-700);
+    --syntax-value: var(--danger-700);
     --focus-ring-width: 2px;
     --focus-ring-offset: 0.125rem;
     --control-height-dense: var(--spacing-spacing-06, 1.5rem);
     --control-height-standard: var(--spacing-spacing-07, 2rem);
     --control-height-wide: var(--spacing-spacing-08, 2.5rem);
     --overlay: oklch(0.17 0.012 80 / 0.72);
+
+    --series-first: var(--brand-700);
+    --series-second: var(--warning-700);
 
     /* Motion primitives. Fixed in light and dark. Semantic roles point here. */
     --motion-duration-100: 100ms;
@@ -120,6 +125,10 @@
 }
 
 .dark {
+    --series-first: var(--brand-300);
+    --series-second: var(--warning-300);
+    --syntax-property: var(--brand-300);
+    --syntax-value: var(--danger-300);
     --canvas: var(--neutral-950);
     --surface: var(--neutral-900);
     --ink: var(--neutral-50);
@@ -249,6 +258,8 @@
     --color-ink: var(--ink);
     --color-muted: var(--muted);
     --color-line: var(--line);
+    --color-series-first: var(--series-first);
+    --color-series-second: var(--series-second);
     --color-selected: var(--selected);
     --color-accent: var(--accent);
     --color-accent-hover: var(--accent-hover);
@@ -260,6 +271,8 @@
     --color-warning-subtle: var(--warning-subtle);
     --color-success: var(--success);
     --color-success-subtle: var(--success-subtle);
+    --color-syntax-property: var(--syntax-property);
+    --color-syntax-value: var(--syntax-value);
     --color-focus: var(--focus);
     --color-overlay: var(--overlay);
 
