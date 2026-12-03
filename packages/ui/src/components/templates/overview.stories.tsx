@@ -42,6 +42,8 @@ export const Overview: Story = {
                         { title: "The person's account", body: "Use account information. The screen holds the profile, the password, notices, and removing the account. The domain and the organization stay." },
                         { title: "One object", body: "Use create a record to make it. Use modifying a record to change it. Use a wizard when a later answer depends on an earlier one." },
                         { title: "First run", body: "Use onboarding to name the workspace and offer one invite." },
+                        { title: "Files and folders", body: "Use Document Library to find a document and move it. Use Publication board when an editor needs to see the work in each status and move a card between columns." },
+                        { title: "A repository report", body: "Use Repository Review to browse a hierarchy, compare latest-descendant revisions, prune branches by search, and inspect a selected file." },
                         { title: "An exception in a shipment report", body: "Use Shipment investigation to narrow the grid by route and status, check its filtered total, and mark selected shipments for review." },
                         { title: "Several carrier offers", body: "Use Carrier offer comparison to compare grouped criteria across carriers, add or reorder offers, and mark tied or missing values clearly." },
                         { title: "A queue", body: "Use task management to see status, open one item, and return." },

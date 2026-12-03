@@ -17,6 +17,8 @@ export type ActionMenuProps = {
     items: readonly ActionMenuItem[];
     className?: string;
     triggerClassName?: string;
+    triggerTabIndex?: number;
+    onTriggerFocus?: () => void;
     align?: "start" | "end";
 };
 
@@ -28,7 +30,7 @@ function enabledIndex(items: readonly ActionMenuItem[], from: number, direction:
     return undefined;
 }
 
-export function ActionMenu({ label, items, className, triggerClassName, align = "start" }: ActionMenuProps) {
+export function ActionMenu({ label, items, className, triggerClassName, triggerTabIndex, onTriggerFocus, align = "start" }: ActionMenuProps) {
     const [open, setOpen] = useState(false);
     const [activeIndex, setActiveIndex] = useState(0);
     const menuId = useId();
@@ -106,6 +108,8 @@ export function ActionMenu({ label, items, className, triggerClassName, align = 
                 ref={triggerRef}
                 variant="secondary"
                 className={triggerClassName}
+                tabIndex={triggerTabIndex}
+                onFocus={onTriggerFocus}
                 aria-haspopup="menu"
                 aria-expanded={open}
                 aria-controls={menuId}
