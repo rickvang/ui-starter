@@ -125,10 +125,10 @@
 }
 
 .dark {
-    --syntax-property: var(--brand-300);
-    --syntax-value: var(--danger-300);
     --series-first: var(--brand-300);
     --series-second: var(--warning-300);
+    --syntax-property: var(--brand-300);
+    --syntax-value: var(--danger-300);
     --canvas: var(--neutral-950);
     --surface: var(--neutral-900);
     --ink: var(--neutral-50);

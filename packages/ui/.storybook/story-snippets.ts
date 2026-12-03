@@ -1295,15 +1295,18 @@ export const controlHeightsSnippet = librarySnippet(
     "ControlHeights",
 );
 
+export { carrierOfferComparisonSnippet, comparisonBarsSnippet, shipmentComparisonSnippet } from "./comparison-examples";
+
+export { dispatchHealthSnippet } from "./comparison-examples";
 export { noteReadingSnippet, noteEditingSnippet, supportToolsSnippet } from "./note-examples";
 
 export { dockLabelLayoutSnippet, configurationReviewSnippet, incidentTriageSnippet } from "./workbench-examples";
 
-export { publicationBoardSnippet } from "./publication-examples";
-export { repositoryReviewSnippet } from "./repository-review-examples";
-export { pageGuideSnippet, messageInboxSnippet } from "./rich-workflow-examples";
-export { frenchWeekSnippet, persianDatesSnippet, boundedWeekSnippet } from "./date-time-examples";
-export { teamEstimateSnippet, workshopPlannerSnippet } from "./workshop-planner-example";
-export { carrierOfferComparisonSnippet, comparisonBarsSnippet, shipmentComparisonSnippet } from "./comparison-examples";
+export { avatarCoverageSnippet, confirmReleaseSnippet } from "./reviewer-examples";
 
-export { dispatchHealthSnippet } from "./comparison-examples";
+export { buttonGroupSnippet, groupedDestinationNavSnippet, hoverCardSnippet, nestedActionMenuSnippet, workspaceAdminSnippet } from "./navigation-examples";
+export { publicationBoardSnippet } from "./publication-examples";
+export { frenchWeekSnippet, persianDatesSnippet, boundedWeekSnippet } from "./date-time-examples";
+export { repositoryReviewSnippet } from "./repository-review-examples";
+export { teamEstimateSnippet, workshopPlannerSnippet } from "./workshop-planner-example";
+export { pageGuideSnippet, messageInboxSnippet } from "./rich-workflow-examples";

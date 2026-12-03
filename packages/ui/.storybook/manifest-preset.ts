@@ -62,6 +62,11 @@ const supplementaryExports = {
             description: "Popover overlay exported by the UI package.",
         },
         {
+            name: "HoverCard",
+            path: "./src/components/layout/hover-card.tsx",
+            description: "Focusable interactive details card that composes Popover; use it only when the content has actions or links.",
+        },
+        {
             name: "Expandable",
             path: "./src/components/layout/expandable.tsx",
             description: "Expandable disclosure control exported by the UI package.",
