@@ -24,7 +24,7 @@ type Story = StoryObj<typeof meta>;
 export const VisualizationPage: Story = {
     name: "Visualization page",
     render: () => (
-        <DocPage title="Visualization page" intro="A visualization page helps someone read a set of numbers, see the trend, and decide. The summary comes first. The detail opens only when they ask. It stays its own page until there is a chart module.">
+        <DocPage title="Visualization page" intro="A visualization page helps someone read a set of numbers, see the trend, and decide. The summary comes first. The detail opens only when they ask. Use ComparisonBars for paired measurements. Dispatch health connects each summary to its underlying shipment records.">
             <DocCodeSection note={compositionNote} code={visualizationPageSnippet} />
             <DocSection title="When to use">
                 <DocList

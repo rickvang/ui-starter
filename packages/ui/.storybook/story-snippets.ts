@@ -1266,6 +1266,8 @@ export function DispatchPeriod() {
 export { conversationSnippet } from "./conversation-examples";
 export { treeSnippet, toolbarSnippet, overflowTabsSnippet, documentLibrarySnippet } from "./document-navigation-examples";
 
+export { asyncRouteComboboxSnippet, groupedShipmentCommandsSnippet, shipmentInvestigationSnippet } from "./structured-search-examples";
+
 export const focusRingSnippet = librarySnippet(
     "Button",
     `<div className="flex gap-spacing-04">
@@ -1293,3 +1295,6 @@ export const controlHeightsSnippet = librarySnippet(
 
 export { publicationBoardSnippet } from "./publication-examples";
 export { repositoryReviewSnippet } from "./repository-review-examples";
+export { carrierOfferComparisonSnippet, comparisonBarsSnippet, shipmentComparisonSnippet } from "./comparison-examples";
+
+export { dispatchHealthSnippet } from "./comparison-examples";

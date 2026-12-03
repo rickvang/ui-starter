@@ -4,6 +4,7 @@ import { cx } from "../../../utils/cx";
 import { TableHeaderRow } from "./table-header";
 import { renderTableBlock } from "./table-rows";
 import { TableToolbar } from "./table-toolbar";
+import { alignClass } from "./table-layout";
 import type { TableProps } from "./types";
 import { useTable } from "./use-table";
 
@@ -19,6 +20,7 @@ export function Table(props: TableProps) {
         expandable = false,
         renderDetail,
         renderCell,
+        renderFooterCell,
         rowActions,
         onRowAction,
         bulkActions,
@@ -183,6 +185,17 @@ export function Table(props: TableProps) {
                         />
                     ) : null}
                     {body}
+                    {withActions && renderFooterCell && !loading && !error && flat.length > 0 ? (
+                        <div role="row" aria-label={`${label} summary`} className="col-span-full grid items-center border-t border-line bg-canvas font-medium text-ink" style={{ gridTemplateColumns: "subgrid" }}>
+                            {multiple ? <span aria-hidden /> : null}
+                            {expandable ? <span aria-hidden /> : null}
+                            {withActions.map((column) => (
+                                <span key={column.id} role="gridcell" className={cx("min-w-0 py-spacing-02 text-xs", alignClass(column, filterable && column.kind === "status"))}>
+                                    {renderFooterCell(column, sorted)}
+                                </span>
+                            ))}
+                        </div>
+                    ) : null}
                 </div>
             </div>
             {size && sorted.length > size ? <Pagination total={count} page={currentPage} onPageChange={setPage} /> : null}

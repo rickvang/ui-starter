@@ -70,7 +70,14 @@ export const briefs = [
     { id: "ui-059", task: "A labelled toolbar presents document actions with one tab stop. Arrow keys move through enabled actions in the correct direction for the page, and invoking an action calls its callback." },
     { id: "ui-060", task: "A narrow toolbar must measure its available width and keep clipped actions reachable in a More menu. Resize it and continue to operate actions by keyboard with focus restored safely." },
     { id: "ui-061", task: "A long set of peer document-detail tabs should fit a narrow header. Keep one selected tab visible, expose the remaining tabs in an accessible overflow menu, and update the selected panel when one is chosen." },
+    { id: "ui-062", task: "A shipment route field uses caller-controlled remote suggestions with descriptions, loading and error states; the application supplies requests and stale responses must not replace newer results." },
+    { id: "ui-063", task: "A searchable command dialog groups related shipment actions under accessible names and keeps a keyboard hint footer visible." },
+    { id: "ui-064", task: "A selectable report needs custom shipment cells and a summary footer whose values align with the visible table columns and reflect filtered records." },
+    { id: "ui-065", task: "Investigate shipments with named text and route queries, independent status filters, accessible result counts, report loading/error retry, and native multi-select review actions." },
+    { id: "ui-077", task: "Compare two sites’ signed counts in the same time window, see an exact numeric alternative, and distinguish missing measurements from zero." },
     { id: "ui-078", task: "A repository report must preserve a deep folder hierarchy, sort siblings by name or newest descendant revision, prune unrelated branches while searching, show each folder's latest descendant revision, and open a selected file in an adjustable inspector. Choose one ready-made export only if it owns the complete interaction." },
+    { id: "ui-079", task: "Compare several carrier offers in a transposed table with carriers as columns and grouped route criteria as rows. Add and reorder offers, identify ties, and keep unavailable values distinct from zero." },
+    { id: "ui-080", task: "Review a dispatch dashboard’s aging shipment distribution by booking cohort. Read each age-band count against the cohort denominator and keep the values understandable without color." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -86,6 +93,7 @@ export const patternChoices: readonly string[] = [
     "attachment-review", "segmented-setting",
     "conversation",
     "tree", "toolbar", "toolbar-overflow", "tab-overflow", "repository-review",
+    "async-suggestions", "grouped-commands", "table-summary-footer", "structured-search", "compare-series", "comparison-table", "cohort-matrix",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 
