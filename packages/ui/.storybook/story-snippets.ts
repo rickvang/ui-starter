@@ -11,6 +11,8 @@ import {
     projectFormSnippet,
 } from "./copyable-snippets";
 
+export { appointmentWindowNote, appointmentWindowSnippet, boundedInitialCalendarSnippet, calendarSnippet, deadlineTimerSnippet, multipleCalendarSnippet, rtlCalendarSnippet, singleCalendarSnippet, timerSnippet } from "./date-time-examples";
+
 export { emptyMediaGallerySnippet, mediaGallerySnippet, reviewAttachmentsSnippet, singleMediaGallerySnippet } from "./media-examples";
 
 export { catalogSetupSnippet, compositionNote, copyableDocs, drawerCompositionSnippet, libraryExportNote, membersTableSnippet } from "./copyable-snippets";
@@ -1293,6 +1295,8 @@ export const controlHeightsSnippet = librarySnippet(
     "ControlHeights",
 );
 
+export { frenchWeekSnippet, persianDatesSnippet, boundedWeekSnippet } from "./date-time-examples";
+export { teamEstimateSnippet, workshopPlannerSnippet } from "./workshop-planner-example";
 export { publicationBoardSnippet } from "./publication-examples";
 export { repositoryReviewSnippet } from "./repository-review-examples";
 export { carrierOfferComparisonSnippet, comparisonBarsSnippet, shipmentComparisonSnippet } from "./comparison-examples";

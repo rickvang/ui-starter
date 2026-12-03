@@ -74,10 +74,15 @@ export const briefs = [
     { id: "ui-063", task: "A searchable command dialog groups related shipment actions under accessible names and keeps a keyboard hint footer visible." },
     { id: "ui-064", task: "A selectable report needs custom shipment cells and a summary footer whose values align with the visible table columns and reflect filtered records." },
     { id: "ui-065", task: "Investigate shipments with named text and route queries, independent status filters, accessible result counts, report loading/error retry, and native multi-select review actions." },
+    { id: "ui-066", task: "Choose dates in a locale-aware month calendar using single, multiple, or range selection. Keep dates date-only, enforce disabled and min/max days, and navigate the grid by arrows, Home/End, PageUp/PageDown and year jumps while focus follows across month boundaries." },
+    { id: "ui-067", task: "Display elapsed time from an app-owned start or time remaining to an app-owned deadline. Announce threshold and completion changes, never announce every second, and respect reduced motion." },
+    { id: "ui-068", task: "Compose an appointment window from a calendar, typed local dates and wall-clock times. Accept a valid cross-midnight window, reject a reversed date/time range, report the local outcome and start an app-owned elapsed timer without claiming a booking or resolving timezone rules." },
     { id: "ui-077", task: "Compare two sites’ signed counts in the same time window, see an exact numeric alternative, and distinguish missing measurements from zero." },
     { id: "ui-078", task: "A repository report must preserve a deep folder hierarchy, sort siblings by name or newest descendant revision, prune unrelated branches while searching, show each folder's latest descendant revision, and open a selected file in an adjustable inspector. Choose one ready-made export only if it owns the complete interaction." },
     { id: "ui-079", task: "Compare several carrier offers in a transposed table with carriers as columns and grouped route criteria as rows. Add and reorder offers, identify ties, and keep unavailable values distinct from zero." },
     { id: "ui-080", task: "Review a dispatch dashboard’s aging shipment distribution by booking cohort. Read each age-band count against the cohort denominator and keep the values understandable without color." },
+    { id: "ui-083", task: "Find a workshop by search and track, review a syllabus, then choose a study start and weekly pace to calculate and save a finish date. Returning to the catalog must keep the filters and focus." },
+    { id: "ui-084", task: "Estimate seats for a team workshop in a two-step dialog. Recalculate the total as quantity and format change, prevent invalid quantities, review and edit, then save the estimate locally and restore focus." },
 ] as const;
 
 export type CaseId = (typeof briefs)[number]["id"];
@@ -91,9 +96,8 @@ export const patternChoices: readonly string[] = [
     "removable-token", "split-button", "mobile-destination-bar", "table-view-options", "roving-tabs", "checkable-menu",
     "file-selection", "measured-progress", "range-slider", "date-range", "resize-panes", "searchable-value",
     "attachment-review", "segmented-setting",
-    "conversation",
-    "tree", "toolbar", "toolbar-overflow", "tab-overflow", "repository-review",
-    "async-suggestions", "grouped-commands", "table-summary-footer", "structured-search", "compare-series", "comparison-table", "cohort-matrix",
+    "conversation", "calendar-selection", "elapsed-timer", "appointment-window", "workshop-study-plan", "review-team-estimate",
+    "tree", "toolbar", "toolbar-overflow", "tab-overflow", "repository-review", "async-suggestions", "grouped-commands", "table-summary-footer", "structured-search", "compare-series", "comparison-table", "cohort-matrix",
 ];
 export const pilotIds: ReadonlySet<CaseId> = new Set(["ui-001", "ui-002", "ui-003"]);
 

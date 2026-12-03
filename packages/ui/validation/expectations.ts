@@ -403,6 +403,25 @@ export const expectations = {
         explanation: "The local shipment investigation composes search, remote-suggestion state, filter chips, retry, counts and the existing Table selection bar. The app owns this workflow and its shipment data.",
         watchExports: ["StructuredSearch"],
     },
+    "ui-066": {
+        pattern: "calendar-selection",
+        components: ["Calendar"],
+        evidence: ["src/index.ts", "src/components/modules/calendar.tsx", "src/components/modules/calendar.stories.tsx", "validation/calendar-timer.spec.ts"],
+        explanation: "Calendar supplies controlled single, multiple and range selection, locale-derived weekday order, bounded date-only navigation, and one enabled roving tab stop when a visible date is available. Stories and focused checks cover leap-day, disabled-month, RTL and out-of-range initial-date edges.",
+    },
+    "ui-067": {
+        pattern: "elapsed-timer",
+        components: ["Timer"],
+        evidence: ["src/index.ts", "src/components/modules/timer.tsx", "src/components/modules/timer.stories.tsx", "validation/calendar-timer.spec.ts"],
+        explanation: "Timer derives elapsed or remaining time from caller-owned epoch anchors. Its timer output is aria-live off while a separate status reports threshold or completion changes.",
+    },
+    "ui-068": {
+        pattern: "appointment-window",
+        components: [],
+        evidence: ["src/components/patterns/appointment-window.stories.tsx", "src/components/templates/overview.stories.tsx", ".storybook/date-time-examples.ts", "validation/calendar-timer.spec.ts"],
+        explanation: "No single export owns an appointment workflow. The local story composes Calendar, DateRangeField, native time TextFields and Timer; the confirmed window remains a snapshot while edits are a separate draft. A consuming app still owns timezone resolution, availability and booking persistence.",
+        watchExports: ["AppointmentWindow"],
+    },
     "ui-077": {
         pattern: "compare-series",
         components: ["ComparisonBars"],
@@ -429,5 +448,19 @@ export const expectations = {
         evidence: ["src/components/patterns/dispatch-health.stories.tsx", ".storybook/comparison-examples.ts", "validation/carrier-cohort-interaction.spec.ts", "src/components/templates/overview.stories.tsx"],
         explanation: "The existing Dispatch health workflow adds an age-by-booking-cohort table with filtered denominators, visible counts and percentages, and text values that do not depend on color. It is a dashboard composition, not a reusable cohort component.",
         watchExports: ["CohortMatrix"],
+    },
+    "ui-083": {
+        pattern: "workshop-study-plan",
+        components: [],
+        evidence: ["src/components/patterns/workshop-planning.stories.tsx", ".storybook/workshop-planner-example.ts", "validation/workshop-planning.spec.ts", "src/components/templates/overview.stories.tsx"],
+        explanation: "Compose TextField and RadioGroup for workshop discovery, then Calendar and Slider for a date-only study plan. The catalog owns filtering, duration math, saved session state and focus on return.",
+        watchExports: ["WorkshopPlanner"],
+    },
+    "ui-084": {
+        pattern: "review-team-estimate",
+        components: [],
+        evidence: ["src/components/patterns/workshop-planning.stories.tsx", ".storybook/workshop-planner-example.ts", "validation/workshop-planning.spec.ts"],
+        explanation: "Compose Dialog, TextField and RadioGroup with caller-owned price and review state. The local estimate validates quantities and restores focus. Payment and enrollment belong to the application.",
+        watchExports: ["CheckoutWizard"],
     },
 } satisfies Record<CaseId, Expectation>;
